@@ -24,6 +24,16 @@ the installer (`2574f54c`). Native clean-machine trials remain open,
 order 5; these are separate from the Windows bundle installer of 5d
 (4.97.0).
 
+## Decisions 140 and 141
+
+Answered by the user on **2026-11-30**, both with **B**. A planning update
+at 4.98.0; nothing shipped yet.
+
+| No. | Decision | State |
+| --- | --- | --- |
+| 140 | WebAssembly in the browser: the core runs in Pyodide, a static page (no server), the interface rewritten in HTML and JavaScript. Streaming the desktop window (A) and "A then B" were not selected. | Open, order 6 (40b) and 7 (40c) ([plan 40](docs/plans/40-web-browser.md)). |
+| 141 | Split: the core's browser build (`__EMSCRIPTEN__` paths, ES shaders, the wasm wheel in CI) stays in this repository; the page lives in the user's new repository [pymolish-wasm](https://github.com/adrian-jasinski/pymolish-wasm). Everything in one repository was not selected. | Open, with 140. |
+
 ## Decision 139
 
 Answered by the user on **2026-11-26** by asking to implement "15q, 15r —

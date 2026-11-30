@@ -2,6 +2,14 @@
 
 [Roadmap](../../PLAN.md) · requested 2026-11-27
 
+## Answers 2026-11-30 — 140 B, 141 B
+
+The user chose **B**, WebAssembly, "with static interface (rewritten for
+HTML/js)", and the new repository [pymolish-wasm](https://github.com/adrian-jasinski/pymolish-wasm).
+Read as: a static page, no server; plain HTML and JavaScript, no
+TypeScript or npm build step (my reading of "HTML/js"); the core's
+browser build stays here (141 as recommended for B). Next slice: 40b.
+
 ## Result 2026-11-27 — research only, no version
 
 Nothing is built. This page compares the ways to run pymolish in a browser
