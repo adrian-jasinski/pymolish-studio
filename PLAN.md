@@ -38,6 +38,12 @@ note at the top of [plan 5](docs/plans/05-builds-binaries.md).
 Keep Qt Widgets with PySide6. Follow [AGENTS.md](AGENTS.md): smaller,
 faster, simpler, prettier.
 
+**Tasks planned 2026-11-30:** new [step 41](docs/plans/41-tasks.md), order 7,
+adds the requested menu/toolbar entry, folding (Boltz-2, LocalFold, ESMFold,
+OpenFold) and a structure-preparation workflow. Research and planning only;
+4.98.2 is unchanged. Questions 143–147 cover code ownership, naming,
+delivery order, LocalFold integration and preparation depth.
+
 | Read more | Contents |
 | --- | --- |
 | [Shipped state](PLAN-STATE.md) | Released versions and current capabilities. |
@@ -59,7 +65,8 @@ in `AGENTS.md`; documentation alone takes no version.
 | 3 | **38 rest** — [Documentation and demos](docs/plans/38-documentation.md) | Verify MP4 playback from GitHub posters after pushing; add a finished Chat turn picture/clip after order 2; complete the checklist's manual, platform and new-reader checks. | Clips play or fallback links are documented; the Chat picture is in `docs/assistant.md`; outstanding checks are recorded. |
 | 4 | **5d trial** — [Windows installer](docs/plans/05-builds-binaries.md#5d--windows-installer-and-code-signing) | Installer built in 4.97.0; CI installs, upgrades, launches headless and uninstalls it on a runner. Try the downloaded installer by hand on a clean Windows desktop. Signing waits for question 138. | The downloaded installer installs, opens a real window, upgrades and uninstalls on clean Windows with protections on; checksums verify. The expected "unknown publisher" SmartScreen prompt is recorded, not hidden. |
 | 5 | **39 trials** — [Install after cloning](docs/plans/39-source-install.md) | Scripts implemented in 4.96.1. Try complete installations on clean Debian/Ubuntu, Fedora, Windows x64 and Apple silicon, including the Linux Pixi fallback. | Record actual system-package installation, compiler/Pixi bootstrap, core/extras, rerun and a real Qt window on each system. Command simulations and a local Linux build already pass. |
-| 6 | **40c** — [Browser interface](docs/plans/40-web-browser.md#slices) | 40b shipped in 4.98.1 and 4.98.2 (one view, a command line). Next: the panels in HTML and JavaScript in `pymolish-wasm`, the Objects panel first; publishing the page waits for question 142. | Each panel works on the static page with the pinned wheel; `npm test` in `pymolish-wasm` passes. |
+| 6 | **40c** — [Browser interface](docs/plans/40-web-browser.md#slices-if-chosen) | 40b shipped in 4.98.1 and 4.98.2 (one view, a command line). Next: the panels in HTML and JavaScript in `pymolish-wasm`, the Objects panel first; publishing the page waits for question 142. | Each panel works on the static page with the pinned wheel; `npm test` in `pymolish-wasm` passes. |
+| 7 | **41** — [Tasks: folding and structure preparation](docs/plans/41-tasks.md) | Plan only. Native Tasks menu between Setting and Scene, icon/text after Presets; isolated folding tools, explicit MSA consent, LocalFold browser route and preparation built on existing chemistry extras. Questions 143–147 are open; proposed slices 41a–g retain all requested engines and advanced preparation. | Each selected slice passes its input, consent, result-preservation and real-backend checks; unsupported chemistry/platforms are explicit. No scientific engine or new dependency is added by the plan. |
 | any time | **1b** — [Measured performance work](docs/plans/01-performance-gpu.md) | Profile surface triangulation and sticks/lines drawn as triangles on a quiet machine; driver comparisons also need Windows/macOS. | Each change has before/after measurements. |
 
 The remaining documentation, the Windows installer trial and the
@@ -80,13 +87,34 @@ Pixi on Windows/macOS and as a Python fallback; core with an extras prompt.
 Both recommended options are implemented in 4.96.1; no choice is pending.
 
 [Answers 140 B and 141 B](PLAN-DONE.md#decisions-140-and-141) were given
-on 2026-11-30 and 40b is built (4.98.1, 4.98.2). One question is open,
+on 2026-11-30 and 40b is built (4.98.1, 4.98.2). Question 142 remains open
 from [plan 40](docs/plans/40-web-browser.md#question-142):
 
 - **142 — Publish the page?** A: GitHub Pages from `pymolish-wasm`; a
   workflow there takes the pinned wheel from this repository's release,
   runs `npm test` and deploys (recommended). B: no public page until
   40c has panels; run it locally.
+
+New choices from [plan 41](docs/plans/41-tasks.md#remaining-choices),
+researched 2026-11-30. Recommendations are not accepted decisions; this is
+a plan-only request, with no implementation or dependency installation:
+
+- **143 — Where does Tasks live?** A: separate directories in this repo,
+  with model environments outside the app (recommended). B: native UI here
+  and adapters in a companion `pymolish-tasks` repo. C: an external plugin
+  through the existing loader.
+- **144 — Preparation name?** A: **Structure Preparation**, menu **Prepare
+  Structure...** (recommended). B: **Protein Prep**. C: **Structure Clinic**.
+- **145 — First delivery?** A: Boltz-2, LocalFold, preparation core, then
+  remaining engines/advanced work (recommended). B: preparation core first,
+  then folding. Both keep all requested backends in scope.
+- **146 — LocalFold route?** A: external browser with explicit input/result
+  transfer first (recommended). B: require automated Node/API integration;
+  wait for or validate a suitable upstream interface and its extra runtime.
+- **147 — Preparation depth?** A: current-extra workflow first, then choose
+  and validate optional PROPKA/PDB2PQR and advanced chemistry tools per slice
+  (recommended). B: hold the preparation release until the advanced workflow
+  passes its research and validation gates. Neither adds dependencies now.
 
 [Answer 139 A](PLAN-DONE.md#decision-139) is recorded and built.
 [Answer 137 A](PLAN-DONE.md#decision-137) is recorded
@@ -97,6 +125,9 @@ Details are in [5d](docs/plans/05-builds-binaries.md#choices-before-implementati
 
 The following checks remain:
 
+- Review the Tasks choices 143–147 and the proposed [slices](docs/plans/41-tasks.md#delivery-slices-and-checks).
+  No Tasks feature has shipped; no change to the existing work order is
+  assumed beyond adding step 41 as order 7.
 - `feature16` was merged through `1867d0cb` (PRs 14 and 15); CI run
   46011573049 passed every job, Windows py313 included. 4.98.0 (the
   Movie button) and 4.98.1 to 4.98.2 (the browser build, with the new
