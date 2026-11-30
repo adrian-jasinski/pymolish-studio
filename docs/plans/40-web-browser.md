@@ -59,7 +59,17 @@ page (question 142). Differs from the slice text: no gl4es, JavaScript
 without TypeScript or a build step, and the command line already in 40b
 as the test tool.
 
-## Question 142
+## Answer 2026-11-30 — 142 A: publish through GitHub Pages
+
+The user answered **A, yes**. Publish the existing page from `pymolish-wasm`
+through GitHub Pages, using the pinned wheel from this repository's release
+and running `npm test` before deployment. Publication is authorized; work
+on the remaining browser panels (40c) is a separate milestone.
+
+Deployment is being prepared. The result and public URL will be recorded
+here after verification; this decision alone does not mean the page is live.
+
+### Question 142 — alternatives considered
 
 **142 — Publish the page?**
 

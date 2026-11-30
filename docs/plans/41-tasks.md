@@ -8,9 +8,27 @@ source tree and the primary sources linked below. No inference, preparation
 benchmark, GPU compatibility trial or scientific accuracy comparison was run.
 Resource requirements and supported versions must be measured during the
 corresponding implementation slice; upstream performance claims are not local
-measurements. Choices 143–147 are recommendations, not accepted decisions.
+measurements. The research note describes the planning run; decisions below
+were accepted afterward, on the same day.
 
-## Recommended direction
+## Answers 2026-11-30 — 143–147 A
+
+The user chose **A for all five choices**:
+
+- **143:** separate directories in this repository; model environments
+  outside the application. No companion repository or external plugin.
+- **144:** **Structure Preparation**, menu **Prepare Structure...**.
+- **145:** Boltz-2, LocalFold, preparation core, then the remaining engines
+  and advanced work, in the slice order below.
+- **146:** LocalFold in the external browser, with explicit input and result
+  transfer first.
+- **147:** preparation using the current extras first; choose and validate
+  optional PROPKA/PDB2PQR and advanced chemistry tools in later slices.
+
+These decisions settle the plan. Tasks implementation has not started and
+no additional dependency is approved or installed by this update.
+
+## Agreed direction
 
 Add **Tasks** to the desktop's main menu and Actions toolbar. Start with
 **Predict Structure...** and then **Prepare Structure...**, sharing a small
@@ -21,7 +39,7 @@ and protein–small-molecule input. Keep **ESMFold**, **OpenFold**, and the
 requested **LocalFold** route as explicit milestones.
 
 For preparation, build on the already shipped PDBFixer, OpenMM and RDKit
-features. The proposed panel name is **Structure Preparation**. It should
+features. The agreed panel name is **Structure Preparation**. It should
 guide review and produce a traceable new structure; a claim of equivalence
 to Maestro's entire preparation workflow requires more than adding hydrogens
 and minimizing. Advanced chemistry remains named, open work below.
@@ -365,7 +383,9 @@ mean “PrepWizard parity achieved.”
 
 ## Code ownership and isolation
 
-### Question 143 — where should Tasks live?
+### Decision 143 A — separate directories in this repository
+
+Option A is accepted. B and C remain below as the alternatives considered.
 
 | Option | Organization | Tradeoff |
 | --- | --- | --- |
@@ -426,7 +446,7 @@ existence of such a worker is not a reason to split the entire application.
 
 ## Delivery slices and checks
 
-Suggested order follows the request's folding-first emphasis. No numeric
+Accepted order (145 A) follows the request's folding-first emphasis. No numeric
 release versions or time estimates are reserved. Each usable UI/behavior
 slice moves `4.X.Y` to the next `4.(X+1).0`, updates ChangeLog and user docs,
 and finishes with the required separate plan-upkeep commit. This planning
@@ -477,10 +497,11 @@ displacement; for folding, include geometry/chain checks, not only process
 exit or a confidence number. Scientific plausibility is not established by
 one passing fixture. Cross-platform support is only claimed after trials.
 
-## Remaining choices
+## Choices considered — all answered A
 
-These are copied to **Waiting for the user** in PLAN.md. Answering them can
-guide a later implementation request; this run stops at the plan.
+The alternatives below preserve the planning discussion. The user answered
+**143–147 A on 2026-11-30**; none is waiting for an answer. Decisions are also
+recorded in PLAN-DONE.md. Implementation remains open, order 7 in PLAN.md.
 
 | No. | Choice | Options |
 | --- | --- | --- |
@@ -490,8 +511,8 @@ guide a later implementation request; this run stops at the plan.
 | **146** | LocalFold integration | **A recommended:** external browser + explicit input/result transfer first. **B:** require an automated Node/API integration before shipping LocalFold; wait for/prove the upstream interface and accept its extra runtime work. |
 | **147** | Preparation depth and new tools | **A recommended:** ship current-extra preparation first, then choose/test optional PROPKA/PDB2PQR and advanced chemistry tools per follow-up. **B:** hold the preparation release until the advanced workflow has passed its research and validation gates. Neither option approves installing a new dependency now. |
 
-No recommendation is an accepted user decision, and no dependency approval
-is implied by this plan. Future docking, MD setup, distributed jobs,
+The accepted choices do not approve additional dependencies. Future docking,
+MD setup, distributed jobs,
 paid model hosting, model training and rewriting scientific engines are
 outside this request. The researched alternatives remain available if the
 initial integrations fail a concrete requirement.

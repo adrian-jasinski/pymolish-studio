@@ -10,6 +10,20 @@ Step 5 is reopened by the Windows installer and signing request of
 clean-desktop trial is open, order 4; signing (138) is deferred. Its earlier build and bundle
 milestones remain complete; 5c stays shelved.
 
+## Decisions 142–147
+
+Answered by the user on **2026-11-30**, all with **A**. Recorded at 4.98.2;
+Tasks remains planned and adds no dependency or program version.
+
+| No. | Decision | State |
+| --- | --- | --- |
+| 142 | Publish the existing browser page through GitHub Pages from `pymolish-wasm`, using the released wheel and testing before deployment. | Authorized; deployment being prepared ([plan 40](docs/plans/40-web-browser.md)). |
+| 143 | Tasks lives in separate directories in this repository; model environments stay outside the app. | Accepted; implementation open, order 7 ([plan 41](docs/plans/41-tasks.md)). |
+| 144 | Panel **Structure Preparation**, menu **Prepare Structure...**. | Accepted; implementation open, order 7. |
+| 145 | Boltz-2, LocalFold, preparation core, then the remaining engines and advanced work. | Accepted; slices 41a–g open, order 7. |
+| 146 | LocalFold in the external browser with explicit input/result transfer first. | Accepted; 41b open, order 7. |
+| 147 | Preparation with current extras first; choose and validate optional PROPKA/PDB2PQR and advanced chemistry tools per later slice. | Accepted; 41c/41g open, order 7. No new dependency approved now. |
+
 ## Source-install choices (step 39)
 
 Answered by the user on **2026-11-27**, both recommended options:
