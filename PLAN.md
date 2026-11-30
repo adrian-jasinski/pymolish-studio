@@ -1,6 +1,11 @@
 # pymolish-studio — current roadmap
 
-Updated 2026-11-27 at **4.97.0**. Step **5d** ships an unsigned per-user
+Updated 2026-11-30 at **4.98.0**. A request moved the Movie button from
+the action toolbar to the row under the object list, after SEQ, and made
+that row fill its width: the mouse mode button takes the spare width
+(step 32, finished again). No open-work row changed.
+
+Step **5d** (4.97.0) ships an unsigned per-user
 Windows installer (`pymolish-<version>-Windows-X64-setup.exe`, Inno Setup
 6.7.1) beside the portable ZIP; CI builds it, installs, upgrades, launches
 and uninstalls it. What is left of 5d is the clean-machine trial, order 4.
@@ -85,14 +90,10 @@ Details are in [5d](docs/plans/05-builds-binaries.md#choices-before-implementati
 
 The following checks remain:
 
-- `feature16` is pushed through `7c04ffd5` (4.97.0). CI run
-  45978675595 on it passed every job except Windows py313, whose
-  installer check passed install, upgrade, launch and uninstall and then
-  failed in its own cleanup (a second uninstall while Inno's first was
-  finishing). The fix `cd3ee158` and this plan update are committed
-  locally, not pushed: push `feature16` and rerun CI. No PR is open for
-  `feature16`. Try UI scale, right-button dragging and FXAA on Windows
-  and macOS by hand.
+- `feature16` was merged through `1867d0cb` (PRs 14 and 15); CI run
+  46011573049 passed every job, Windows py313 included. 4.98.0 (the
+  Movie button) is committed locally, not pushed. Try UI scale,
+  right-button dragging and FXAA on Windows and macOS by hand.
 - Download the Windows installer from CI or the release, run it on a
   clean Windows desktop (order 4): note the SmartScreen prompt, open a
   window, install a newer build over it, uninstall from Installed apps.
