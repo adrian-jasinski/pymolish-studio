@@ -287,11 +287,51 @@ jobs:
         if-no-files-found: error
 
 
+  build-Pyodide:
+    # the core as a wheel for Pyodide, used by the page in pymolish-wasm
+    # (docs/plans/40-web-browser.md)
+    runs-on: ubuntu-24.04
+    env:
+      PYODIDE_VERSION: 314.0.8
+
+    steps:
+    - uses: actions/checkout@v6
+
+    - uses: actions/setup-python@v6
+      with:
+        python-version: "3.14"
+
+    - name: Install pyodide-build and Emscripten
+      run: |
+        pip install pyodide-build==0.39.4
+        pyodide xbuildenv install "$PYODIDE_VERSION"
+        pyodide xbuildenv install-emscripten
+
+    - name: Build
+      # GLM is header-only; the other include dirs of /usr must stay out
+      run: |
+        sudo apt-get update
+        sudo apt-get --no-install-recommends install libglm-dev
+        mkdir -p glm/include && ln -s /usr/include/glm glm/include/glm
+        PREFIX_PATH=$PWD/glm pyodide build --exports pyinit -o dist .
+
+    - name: Test in Node
+      run: |
+        npm install --no-save "pyodide@$PYODIDE_VERSION"
+        node testing/pyodide/smoke.mjs dist/*.whl
+
+    - uses: actions/upload-artifact@v4
+      with:
+        name: pymolish-Pyodide-${{ github.sha }}
+        path: dist/*.whl
+        if-no-files-found: error
+
+
   release:
-    # publish the three bundles when master changes; re-pushes with the same
-    # version replace the files on the existing release
+    # publish the three bundles and the Pyodide wheel when master changes;
+    # re-pushes with the same version replace the files on the existing release
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-    needs: [build-Linux, build-Windows, build-MacOS]
+    needs: [build-Linux, build-Windows, build-MacOS, build-Pyodide]
     runs-on: ubuntu-latest
     permissions:
       contents: write
