@@ -45,7 +45,7 @@ a whole folder, by UniProt accession, predicted structures.
 | Toolbar | under the menu bar | The common actions as buttons; the name of a button shows under the mouse. |
 | Viewport | middle | The molecule. The mouse turns and selects here. |
 | Objects panel | right | One row per object and per selection, with the buttons A, S, H, L and C. Click a row to hide or show it; double-click to zoom on it. |
-| Buttons under the Objects panel | right, below the list | One row, spread over the width: icons for the mouse mode, Chat, Wizard and Cmd, and SEQ (sequence) with its name. The tooltip names each icon. |
+| Buttons under the Objects panel | right, below the list | One row over the whole width: icons for the mouse mode, Movie (the Timeline), Chat, Wizard and Cmd, and SEQ (sequence) with its name. The tooltip names each icon. |
 | Tabs Command, Sequence, Chat | bottom | Command shows the log: what the program answers. |
 | Command line | last line, after `PyMOL>` | Type a command and press Enter. |
 
@@ -62,7 +62,7 @@ The toolbar, from left to right:
 | Presets | Ready-made looks, transparency, light, theme and floor |
 | Palette | The colors of objects and chains |
 | Background | The color behind the molecule |
-| Builder, Scenes, Movie, 2D, Sequence alignment, Table | Open the panel of that name |
+| Builder, Scenes, 2D, Sequence alignment, Table | Open the panel of that name |
 | Draw | Make a picture |
 | 150% | The size of text and controls |
 | ⋯ at the end | More view actions |

@@ -405,10 +405,6 @@ PyMOL> color ye<TAB>    (will autocomplete "yellow")
             panels=[
                 ('Builder', self.open_builder_panel),
                 ('Scenes', self.scene_panel_menu_dialog),
-                # the Timeline panel: a second click closes it
-                ('Movie', lambda: self.timeline_panel.hide()
-                    if self.timeline_panel.isVisible()
-                    else self.timeline_panel_dialog()),
                 ('2D', self.ligand_panel.open),
                 ('Sequence alignment', self.sequence_panel.open),
                 ('Table', lambda: self.property_table.setVisible(
@@ -461,6 +457,15 @@ PyMOL> color ye<TAB>    (will autocomplete "yellow")
         seq.menu().addAction(
             SettingAction(self, cmd, 'seq_view', 'Show in viewport'))
         seq.menu().addAction('Sequence alignment…', self.sequence_panel.open)
+        # the Timeline panel, lit while it is open
+        movie = QtWidgets.QToolButton()
+        movie.setText('Movie')
+        movie.setToolTip('Movie timeline')
+        movie.setAccessibleName('Movie timeline')
+        movie.setCheckable(True)
+        movie.clicked.connect(lambda on: self.timeline_panel_dialog() if on
+                              else self.timeline_panel.hide())
+        self.timeline_panel.toggleViewAction().toggled.connect(movie.setChecked)
         # blue while the agent connector listens: show_agent_server
         self.ai_button = ai = QtWidgets.QToolButton()
         ai.setText('Chat')
@@ -481,7 +486,7 @@ PyMOL> color ye<TAB>    (will autocomplete "yellow")
         self.ext_window.toggleViewAction().toggled.connect(command.setChecked)
         Style = Qt.ToolButtonStyle
         Popup = QtWidgets.QToolButton.ToolButtonPopupMode
-        for button in (mouse, seq, ai, wizard, command):
+        for button in (mouse, seq, movie, ai, wizard, command):
             # the SEQ button itself opens the tab
             button.setPopupMode(
                 Popup.MenuButtonPopup if button is seq else Popup.InstantPopup)
@@ -490,7 +495,8 @@ PyMOL> color ye<TAB>    (will autocomplete "yellow")
                 else Style.ToolButtonIconOnly)
             self.object_panel.footer.addWidget(button)
         self._footer_icons = (
-            (mouse, 'mouse mode'), (seq, 'seq'), (ai, 'ai assistant'),
+            (mouse, 'mouse mode'), (seq, 'seq'), (movie, 'movie'),
+            (ai, 'ai assistant'),
             (wizard, 'wizard'), (command, 'command line'))
         self._set_footer_icons()
 

@@ -2,6 +2,17 @@
 CHANGE LOG
 =========================================================================
 
+2026-11-30 pymolish-studio
+
+	* 4.98.0
+
+	* Movie button under the object list
+	  - The Movie button moved from the action toolbar to the row under
+	    the object list, after SEQ. A click opens the Timeline panel, a
+	    second click closes it; the icon is lit while the panel is open.
+	  - The buttons of that row fill its whole width: the mouse mode
+	    button takes the width the others leave, instead of equal gaps.
+
 2026-11-27 pymolish-studio
 
 	* 4.97.0

@@ -624,7 +624,7 @@ def test_footer_icons():
     class Window(QtWidgets.QWidget):
         _set_footer_icons = PyMOLQtGUI._set_footer_icons
 
-    for label in ("mouse mode", "seq", "ai assistant", "wizard", "command line"):
+    for label in ("mouse mode", "seq", "movie", "ai assistant", "wizard", "command line"):
         assert label in icons.LABELS
     window = Window()
     window._set_footer_icons()  # before the row exists: nothing to do
@@ -643,8 +643,8 @@ def test_footer_icons():
 
 def test_footer_row():
     """The buttons under the object list: icons of 20 px, 32 px high, in
-    one row spread over the whole width with equal gaps, the first at the
-    left edge and the last at the right; the keyboard walks them in order."""
+    one row over the whole width, the first one as wide as the others leave
+    and the rest as wide as their content; the keyboard walks them in order."""
     from pymol.Qt import QtCore, QtWidgets
     from pmg_qt.object_panel import Footer
 
@@ -653,7 +653,7 @@ def test_footer_row():
     footer = Footer()
     footer.setParent(host)
     buttons = []
-    for text in ("Viewing", "SEQ", "Chat", "Wizard", "Cmd"):
+    for text in ("Viewing", "SEQ", "Movie", "Chat", "Wizard", "Cmd"):
         button = QtWidgets.QToolButton()
         button.setText(text)
         footer.addWidget(button)
@@ -669,10 +669,12 @@ def test_footer_row():
             assert len({box.y() for box in boxes}) == 1, width
             assert all(box.height() >= 32 for box in boxes)
             assert boxes[0].left() == 0 and boxes[-1].right() == width - 1
-            gaps = [b.left() - a.right() for a, b in zip(boxes, boxes[1:])]
-            assert max(gaps) - min(gaps) <= 1 and min(gaps) > 0, gaps
+            gaps = {b.left() - a.right() for a, b in zip(boxes, boxes[1:])}
+            assert gaps == {footer.row.spacing() + 1}, gaps
+            assert all(b.width() == b.sizeHint().width() for b in buttons[1:])
+        assert buttons[0].width() > buttons[0].sizeHint().width()
         chain = [buttons[0]]
-        while len(chain) < 5:
+        while len(chain) < 6:
             chain.append(chain[-1].nextInFocusChain())
         assert chain == buttons
     finally:
@@ -681,7 +683,7 @@ def test_footer_row():
 
 @testing.requires("gui")
 def test_footer_in_the_window():
-    """32c, in the real window: the five buttons with their short texts,
+    """32c, in the real window: the six buttons with their short texts,
     their whole names for a screen reader, and their actions."""
     import pymol
     from pymol.Qt import QtCore, QtWidgets
@@ -690,18 +692,19 @@ def test_footer_in_the_window():
     footer = window.object_panel.footer
     buttons = [target for target, _ in window._footer_icons]
     assert buttons == footer.buttons
-    assert [b.text() for b in buttons][1:] == ["SEQ", "Chat", "Wizard", "Cmd"]
+    assert [b.text() for b in buttons][1:] == ["SEQ", "Movie", "Chat", "Wizard", "Cmd"]
     assert [b.accessibleName() or b.text() for b in buttons][1:] == [
-        "Sequence tab", "AI assistant", "Wizard", "Command line and log"]
+        "Sequence tab", "Movie timeline", "AI assistant", "Wizard",
+        "Command line and log"]
     assert buttons[0].accessibleName().startswith("Mouse mode: ")
     Style = QtCore.Qt.ToolButtonStyle
     assert [b.toolButtonStyle() for b in buttons] == [
         Style.ToolButtonIconOnly, Style.ToolButtonTextBesideIcon,
-        *[Style.ToolButtonIconOnly] * 3]
+        *[Style.ToolButtonIconOnly] * 4]
     assert all(not b.icon().isNull() and b.toolTip() for b in buttons)
     assert all(b.iconSize().width() == 20 and b.height() >= 32 for b in buttons)
     # what a click does is what it did: menus, the tab, the switch
-    mouse, seq, chat, wizard, command = buttons
+    mouse, seq, movie, chat, wizard, command = buttons
     assert mouse.menu() is window.menudict["Mouse"]
     assert wizard.menu() is window.menudict["Wizard"]
     assert [a.text() for a in chat.menu().actions() if a.text()][0] == "Chat"
@@ -713,20 +716,28 @@ def test_footer_in_the_window():
     QtWidgets.QApplication.processEvents()
     assert window.ext_window.isVisible() != shown and command.isChecked() != shown
     command.click()
+    # Movie opens the Timeline and closes it again; lit while it is open
+    assert not window.timeline_panel.isVisible() and not movie.isChecked()
+    movie.click()
+    QtWidgets.QApplication.processEvents()
+    assert window.timeline_panel.isVisible() and movie.isChecked()
+    movie.click()
+    QtWidgets.QApplication.processEvents()
+    assert not window.timeline_panel.isVisible() and not movie.isChecked()
     # one row in a narrow panel and a wide one, never a wider panel
     for width in (240, 400):
         window.resizeDocks([window.object_panel], [width], QtCore.Qt.Orientation.Horizontal)
         for _ in range(5):
             QtWidgets.QApplication.processEvents()
         assert len({b.y() for b in buttons}) == 1, width
-        assert max(b.x() + b.width() for b in buttons) <= footer.width()
+        assert buttons[-1].x() + buttons[-1].width() == footer.width()
         assert abs(window.object_panel.width() - width) <= 2
 
 
 @testing.requires("gui")
-def test_mouse_mode_button_is_as_wide_as_its_content():
-    """37e, in the real window: the short name of the mode, the whole one in
-    the tooltip, and no growth into the spare width of a wide panel."""
+def test_mouse_mode_button_fills_the_row():
+    """In the real window: the short name of the mode, the whole one in the
+    tooltip, and the spare width of a wide panel in the mouse mode button."""
     import time
 
     import pymol
@@ -748,10 +759,8 @@ def test_mouse_mode_button_is_as_wide_as_its_content():
     window.resizeDocks([window.object_panel], [420], QtCore.Qt.Orientation.Horizontal)
     QtWidgets.QApplication.processEvents()
     assert window.object_panel.width() > 400
-    assert button.width() == button.sizeHint().width() < 120
+    assert button.width() > button.sizeHint().width()
     cmd.edit_mode(1)
     assert shows("Editing")
     assert button.toolTip() == "Mouse mode: 3-Button Editing"
-    QtWidgets.QApplication.processEvents()  # the row is laid out again
-    assert button.width() == button.sizeHint().width()
     cmd.edit_mode(0)

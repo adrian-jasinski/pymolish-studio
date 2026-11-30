@@ -177,9 +177,8 @@ _row_click = _RowClick()
 
 
 class Footer(QtWidgets.QWidget):
-    """The buttons under the object list in one row, spread evenly over
-    its whole width: equal gaps, the first at the left edge, the last at
-    the right."""
+    """The buttons under the object list in one row over its whole width:
+    the first one takes the width the others leave."""
 
     ICON = 20  # logical pixels, as in the action toolbar
     HEIGHT = 32
@@ -194,8 +193,11 @@ class Footer(QtWidgets.QWidget):
     def addWidget(self, button):
         button.setIconSize(QtCore.QSize(self.ICON, self.ICON))
         button.setMinimumHeight(self.HEIGHT)
-        if self.buttons:
-            self.row.addStretch()
+        if not self.buttons:
+            button.setSizePolicy(
+                QtWidgets.QSizePolicy.Policy.Expanding,
+                button.sizePolicy().verticalPolicy(),
+            )
         self.buttons.append(button)
         self.row.addWidget(button)
 
