@@ -26,13 +26,13 @@ order 5; these are separate from the Windows bundle installer of 5d
 
 ## Decisions 140 and 141
 
-Answered by the user on **2026-11-30**, both with **B**. A planning update
-at 4.98.0; nothing shipped yet.
+Answered by the user on **2026-11-30**, both with **B**; recorded at
+4.98.0, and 40b was built the same day (4.98.1, 4.98.2).
 
 | No. | Decision | State |
 | --- | --- | --- |
-| 140 | WebAssembly in the browser: the core runs in Pyodide, a static page (no server), the interface rewritten in HTML and JavaScript. Streaming the desktop window (A) and "A then B" were not selected. | Open, order 6 (40b) and 7 (40c) ([plan 40](docs/plans/40-web-browser.md)). |
-| 141 | Split: the core's browser build (`__EMSCRIPTEN__` paths, ES shaders, the wasm wheel in CI) stays in this repository; the page lives in the user's new repository [pymolish-wasm](https://github.com/adrian-jasinski/pymolish-wasm). Everything in one repository was not selected. | Open, with 140. |
+| 140 | WebAssembly in the browser: the core runs in Pyodide, a static page (no server), the interface rewritten in HTML and JavaScript. Streaming the desktop window (A) and "A then B" were not selected. | 40b in 4.98.1 and 4.98.2; 40c open, order 6 ([plan 40](docs/plans/40-web-browser.md)). |
+| 141 | Split: the core's browser build (`__EMSCRIPTEN__` paths, ES shaders, the wasm wheel in CI) stays in this repository; the page lives in the user's new repository [pymolish-wasm](https://github.com/adrian-jasinski/pymolish-wasm). Everything in one repository was not selected. | Built that way in 40b (4.98.1, 4.98.2). |
 
 ## Decision 139
 
@@ -554,10 +554,11 @@ ones, the new ones win.
 
 ## Finished milestones of open steps
 
-Steps 1, 5, 27, 31, 38 and 39 stay in the roadmap.
+Steps 1, 5, 27, 31, 38, 39 and 40 stay in the roadmap.
 These parts of them have shipped. The rows of steps 3, 11, 15, 17, 18, 19, 20, 21, 22, 26,
 23, 24, 25, 28, 30, 32, 34, 35, 36 and 37, which are finished, are kept here as the record of
-their milestones. The rows are not in order of time: the Movie button
+their milestones. The rows are not in order of time: the core in the
+browser (40b, 4.98.1 and 4.98.2), the Movie button
 under the object list (4.98.0), the Windows
 installer (5d, 4.97.0), the source installer (39a, 4.96.1), one-row footer (4.96.0) and neon palette (4.95.0) precede
 21g and its removal (4.94.0, 4.94.1), 15r and 15q (4.93.0, 4.92.0), the glow menu (4.91.0), the
@@ -581,6 +582,7 @@ the one from "25b-2" to "17f".
 
 | Step | Milestone | Result |
 | --- | --- | --- |
+| 40 | 40b — the core in the browser | Done 2026-11-30 (4.98.1, 4.98.2), answers 140 B and 141 B: [docs/plans/40-web-browser.md](docs/plans/40-web-browser.md). `pyodide build --exports pyinit` makes a Pyodide 314 wheel (Emscripten 5.0.3, Python 3.14); CI job `build-Pyodide` builds it, runs `testing/pyodide/smoke.mjs` in Node and adds it to the release. Under Emscripten: no GLEW, OpenMP, VMD plugins or threads; libpng and freetype from Emscripten's ports; shaders turned into GLSL ES 3.00 from their `PURE_OPENGL_ES_2` branches; 56 fixed-function GL calls do nothing; spheres as triangles; labels on the shader path. On all platforms: the surface transparency sort takes the shaders' modelview matrix instead of asking GL. The page in `pymolish-wasm` (plain HTML and JavaScript, no build step): view, mouse, picking, command line, dropped files, `?pdb=`; `npm test` in headless Chrome. Measured: wheel 7.63 MB, 16.8 MB in all with Pyodide and numpy, ready 3.5 s after opening (cache off, wheel from localhost); a frame of 1tii cartoon 9.8 ms median in software WebGL (SwiftShader, 900 × 650). Differs from the plan: no gl4es (legacy calls do nothing; enable/disable filtered, glVertexAttrib4ubv mapped, sphere quads as triangles), JavaScript not TypeScript, a command line already in 40b; the GPU frame rate is not measured (headless Chrome here gets no GPU); volumes and immediate-mode drawing are not drawn; no public page (question 142). |
 | 32 | Movie button under the object list | Done 2026-11-30 (4.98.0), a request, not a planned slice: [docs/plans/32-footer-icons-movie-button.md](docs/plans/32-footer-icons-movie-button.md). The Movie button left the action toolbar for the row under the object list, after SEQ; checkable like Cmd, lit while the Timeline is open. The row fills its width: the mouse mode button is `Expanding`, the rest keep their natural width. Measured in the real window under WSLg at the default 150 %: row minimum 227 px; at panels of 240, 300 and 420 px the mouse mode button is 33, 93 and 213 px wide; action toolbar hint 1211 px, window 1219 px, no button in the overflow menu. Against the request: the icon stays `video` (answer 51); no other icon was needed. |
 | 5 | 5d — Windows installer | Done 2026-11-27 (4.97.0): `packaging/windows.iss` and `packaging/build_windows_installer.ps1` turn `dist/pymolish` into `pymolish-<version>-Windows-X64-setup.exe` with Inno Setup 6.7.1, downloaded and SHA-256 checked. Per-user install under `%LOCALAPPDATA%\Programs`, Start entry, Installed apps uninstall, Restart Manager for files in use, a payload manifest that removes only obsolete bundled files on upgrade (never outside the app folder), executable version metadata, no UPX on Windows. CI builds, tests and uploads it with the ZIP and `SHA256SUMS`. Measured in CI run 45978675595: compile 59.0 s; install into a path with spaces and `żółć`, upgrade from a 0.0.1 build, headless launch with PDB/mmCIF/SDF/PSE/PNG round trips and the optional chemistry modules, uninstall: about 14 s, all asserts passed; the check then failed in its own cleanup (a second uninstall racing Inno's temporary uninstaller), fixed in `cd3ee158`, CI not yet rerun. Installer size not recorded. Difference from the plan: none in scope; the clean-desktop trial with SmartScreen and a real window is open, order 4. |
 | 39 | 39a — install from a clone | Done 2026-11-27 (4.96.1): `./install` and `install.cmd`; system detection, apt/dnf, existing Pixi fallback, compiler/bootstrap instructions, optional extras, preview, local environments, checks and launch commands. Standalone checks: 11 passed, 1 Windows-only case skipped on Linux. Full suite: 1257 passed, 206 skipped, 17 subtests passed, 1 existing Biopython warning. Real Linux build with JSON and msgpack C++ enabled, pip check and headless/Qt checks passed; Windows cmd preview also ran. Difference from the plan: Windows extras use `--extras "chem,fix,ai"` because cmd splits equals and commas. Clean-machine installations and GUI launch on target systems remain open, order 5. |

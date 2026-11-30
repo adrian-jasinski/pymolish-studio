@@ -1,10 +1,14 @@
 # pymolish-studio — current roadmap
 
-Updated 2026-11-30 at **4.98.0**. Questions 140 and 141 are answered
+Updated 2026-11-30 at **4.98.2**. Questions 140 and 141 are answered
 with B: pymolish goes to the browser through WebAssembly, with a static
-HTML and JavaScript page in the new repository `pymolish-wasm`; rows 40b
-and 40c are added as orders 6 and 7. Earlier the same day the Movie
-button moved to the row under the object list (step 32, finished again).
+HTML and JavaScript page in the new repository `pymolish-wasm`. Slice
+**40b** shipped the same day: the core builds as a Pyodide wheel (4.98.1,
+CI job `build-Pyodide`), spheres, surfaces and labels draw in WebGL 2
+(4.98.2), and the first page in `pymolish-wasm` loads, draws, rotates and
+picks. What is left of step 40 is 40c, order 6, and question 142. Earlier
+the same day the Movie button moved to the row under the object list
+(step 32, finished again).
 
 Step **5d** (4.97.0) ships an unsigned per-user
 Windows installer (`pymolish-<version>-Windows-X64-setup.exe`, Inno Setup
@@ -55,13 +59,12 @@ in `AGENTS.md`; documentation alone takes no version.
 | 3 | **38 rest** — [Documentation and demos](docs/plans/38-documentation.md) | Verify MP4 playback from GitHub posters after pushing; add a finished Chat turn picture/clip after order 2; complete the checklist's manual, platform and new-reader checks. | Clips play or fallback links are documented; the Chat picture is in `docs/assistant.md`; outstanding checks are recorded. |
 | 4 | **5d trial** — [Windows installer](docs/plans/05-builds-binaries.md#5d--windows-installer-and-code-signing) | Installer built in 4.97.0; CI installs, upgrades, launches headless and uninstalls it on a runner. Try the downloaded installer by hand on a clean Windows desktop. Signing waits for question 138. | The downloaded installer installs, opens a real window, upgrades and uninstalls on clean Windows with protections on; checksums verify. The expected "unknown publisher" SmartScreen prompt is recorded, not hidden. |
 | 5 | **39 trials** — [Install after cloning](docs/plans/39-source-install.md) | Scripts implemented in 4.96.1. Try complete installations on clean Debian/Ubuntu, Fedora, Windows x64 and Apple silicon, including the Linux Pixi fallback. | Record actual system-package installation, compiler/Pixi bootstrap, core/extras, rerun and a real Qt window on each system. Command simulations and a local Linux build already pass. |
-| 6 | **40b** — [Core in the browser](docs/plans/40-web-browser.md#slices) | Answer 140 B. Build the core as a Pyodide wheel here (`__EMSCRIPTEN__` paths, GLSL ES shaders, a CI job), and a first page in `pymolish-wasm` that loads a PDB, shows cartoon and rotates. | Download size and frame rate measured on the page; stop and report if it is not usable. |
-| 7 | **40c** — [Browser interface](docs/plans/40-web-browser.md#slices) | After 40b: the panels in HTML and JavaScript in `pymolish-wasm`, command line and Objects panel first. | Each panel works on the static page with the pinned wheel. |
+| 6 | **40c** — [Browser interface](docs/plans/40-web-browser.md#slices) | 40b shipped in 4.98.1 and 4.98.2 (one view, a command line). Next: the panels in HTML and JavaScript in `pymolish-wasm`, the Objects panel first; publishing the page waits for question 142. | Each panel works on the static page with the pinned wheel; `npm test` in `pymolish-wasm` passes. |
 | any time | **1b** — [Measured performance work](docs/plans/01-performance-gpu.md) | Profile surface triangulation and sticks/lines drawn as triangles on a quiet machine; driver comparisons also need Windows/macOS. | Each change has before/after measurements. |
 
 The remaining documentation, the Windows installer trial and the
 source-install trials are orders 3, 4 and 5; they wait for a push or a
-clean machine, so the browser work (orders 6 and 7) can go ahead here. Answer 129 needs no code change: Solid stays the
+clean machine, so the browser work (order 6) can go ahead here. Answer 129 needs no code change: Solid stays the
 default and Solid (grid) remains optional.
 
 The Windows request reopens step 5 after its completed bundle work; 5c
@@ -77,9 +80,13 @@ Pixi on Windows/macOS and as a Python fallback; core with an extras prompt.
 Both recommended options are implemented in 4.96.1; no choice is pending.
 
 [Answers 140 B and 141 B](PLAN-DONE.md#decisions-140-and-141) were given
-on 2026-11-30: pymolish in the browser through WebAssembly, a static
-page with an HTML and JavaScript interface in the new repository
-`pymolish-wasm`; the core's browser build stays here. No question is open.
+on 2026-11-30 and 40b is built (4.98.1, 4.98.2). One question is open,
+from [plan 40](docs/plans/40-web-browser.md#question-142):
+
+- **142 — Publish the page?** A: GitHub Pages from `pymolish-wasm`; a
+  workflow there takes the pinned wheel from this repository's release,
+  runs `npm test` and deploys (recommended). B: no public page until
+  40c has panels; run it locally.
 
 [Answer 139 A](PLAN-DONE.md#decision-139) is recorded and built.
 [Answer 137 A](PLAN-DONE.md#decision-137) is recorded
@@ -92,7 +99,15 @@ The following checks remain:
 
 - `feature16` was merged through `1867d0cb` (PRs 14 and 15); CI run
   46011573049 passed every job, Windows py313 included. 4.98.0 (the
-  Movie button) is committed locally, not pushed. Try UI scale,
+  Movie button) and 4.98.1 to 4.98.2 (the browser build, with the new
+  CI job `build-Pyodide`) are committed locally, not pushed;
+  `pymolish-wasm` has two local commits, not pushed.
+- Open the browser page in your own browser, on your GPU: in
+  `~/code/pymolish-wasm` run `python3 -m http.server 8000` and open
+  <http://localhost:8000/> (the 4.98.2 wheel is in its `wheels/`, not
+  committed). Rotate 1tii, try `?pdb=` with an entry of yours, spheres,
+  surface and labels; note the frame rate and anything missing. Here it
+  ran only in headless Chrome with software WebGL. Try UI scale,
   right-button dragging and FXAA on Windows and macOS by hand.
 - Download the Windows installer from CI or the release, run it on a
   clean Windows desktop (order 4): note the SmartScreen prompt, open a
