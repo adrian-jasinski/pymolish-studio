@@ -4,6 +4,30 @@ CHANGE LOG
 
 2026-11-30 pymolish-studio
 
+	* 4.99.0
+
+	* Tasks: predict a structure with Boltz-2 (plan 41a)
+	  - New menu Tasks between Setting and Scene, and a Tasks button
+	    (icon and text) after Presets in the toolbar; both show the
+	    same menu: Predict Structure..., Runs....
+	  - The Tasks window folds proteins, complexes and proteins with
+	    ligands (SMILES, CCD:<code>, SDF/MOL) with Boltz-2, which the
+	    user installs in its own environment; it runs as a separate
+	    process. Alignment from A3M or Boltz CSV files (nothing is
+	    sent), from the ColabFold server only after a window that
+	    lists the sequences and where they go, or none.
+	  - Runs page: state, time, last log line, log, Cancel (stops the
+	    process and its children), Load Result, Boltz's scores and a
+	    PAE picture. The best model loads as boltz_<name>, colored by
+	    pLDDT. Each run keeps its folder: inputs, log, Boltz's output
+	    and run.json. Quitting during a run asks first.
+	  - No new dependency. Opening the window starts no process and
+	    contacts nothing. Tried with boltz 2.2.1 on an RTX 5070 Laptop
+	    GPU: ubiquitin, a dimer of it without network, streptavidin
+	    with biotin.
+
+2026-11-30 pymolish-studio
+
 	* 4.98.2
 
 	* Spheres, surfaces and labels in the browser build (plan 40b)

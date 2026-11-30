@@ -170,7 +170,7 @@ def test_icons():
         for b in bar.findChildren(QtWidgets.QToolButton)
         if b.objectName() != "qt_toolbar_ext_button"  # Qt's overflow arrow
     ]
-    assert len(buttons) == 21
+    assert len(buttons) == 22
     # every button has an icon, but the letter chips of quick select
     assert [b.text() for b in buttons if b.icon().isNull()] == [
         "P",

@@ -11,6 +11,7 @@ Local files need nothing extra; every download needs an internet connection.
 [Get a PDB entry](#get-an-entry-from-the-pdb) ·
 [By UniProt](#get-all-structures-of-one-protein-uniprot) ·
 [Predicted structure](#get-a-predicted-structure) ·
+[Predict with Boltz-2](#predict-a-structure-with-boltz-2) ·
 [Downloads](#what-a-download-contacts) ·
 [Names and groups](#names-and-groups) ·
 [Objects panel](#the-objects-panel) ·
@@ -181,6 +182,84 @@ estimate, not a measurement.
 - An accession that AlphaFold DB does not have is folded by ESMFold from its
   UniProt sequence.
 
+## Predict a structure with Boltz-2
+
+**Tasks > Predict Structure...** (also the **Tasks** button in the toolbar)
+folds a protein, a complex of several chains, or proteins with small
+molecules on this computer with [Boltz-2](https://github.com/jwohlwend/boltz).
+Boltz-2 is not part of pymolish: it runs from its own Python environment and
+needs an NVIDIA graphics card.
+
+**Install Boltz-2 once.** Tried on Linux (WSL2) with an RTX 5070 Laptop GPU
+(8 GB) and boltz 2.2.1, which needs Python 3.10 to 3.12:
+
+```
+uv venv ~/boltz --python 3.12
+uv pip install --python ~/boltz/bin/python --torch-backend=cu128 boltz==2.2.1
+```
+
+`cu128` is the PyTorch build for CUDA 12.8 that ran here (an RTX 50 card
+needs at least that); `--torch-backend=auto` lets uv choose one for your
+card and driver.
+
+Then choose `~/boltz/bin/boltz` with **Choose...** next to *Boltz-2 program*,
+or put it on `PATH`. Under the field the window says whether it found the
+program and its model files. The first prediction downloads the model files
+(about 6.2 GB, 7.6 GB on disk once unpacked; about ten minutes here) into `~/.boltz` (or the folder in `BOLTZ_CACHE`); the
+window asks before that run.
+
+1. **Sequences:** paste a protein sequence, or FASTA with one record per
+   chain. **Import FASTA...** reads a file; **From a loaded chain** copies a
+   chain of a loaded structure. That copy has only the residues in the file:
+   add the ones that were not resolved. Only the 20 standard amino acids are
+   accepted; correct an `X` or a modified residue first.
+2. With several sequences choose **One complex** or **Each sequence
+   separately** (each one with the ligands). A record given twice is two
+   copies of that chain.
+3. **Ligands** (optional): one per line, a SMILES or `CCD:ATP` for a
+   component of the PDB's chemical component dictionary. **Add from
+   SDF/MOL...** turns a file into a SMILES with its stereochemistry and
+   charges (needs `pip install 'pymolish[chem]'`).
+4. **Alignment:**
+   - **Alignment files (A3M):** one file per different chain; the first
+     sequence of each file must be that chain. Nothing is sent anywhere.
+   - **ColabFold server:** Boltz-2 sends the protein sequences to
+     `api.colabfold.com`, a public server, for the search. Before the run a
+     window lists exactly what is sent; **Send sequences** starts it, **Use
+     my alignment** switches to files, **Cancel** sends nothing. Every run
+     asks again. A sequence that was sent cannot be taken back.
+   - **None:** single-sequence mode, usually less accurate for natural
+     proteins.
+5. **Predict.** The **Runs** page shows the state, the time, the last line
+   of the log, the whole log and **Cancel**. The window can be closed; the
+   run goes on. Quitting pymolish while it runs asks whether to stop it.
+
+When the run is done the best model is loaded as `boltz_<name>`, colored by
+pLDDT as in [Get a predicted structure](#get-a-predicted-structure). The Runs
+page lists Boltz's scores (confidence, pLDDT, pTM, ipTM, on Boltz's scale of
+0 to 1) and draws the predicted aligned error (PAE): green for 0 Å, white
+for 30 Å or more, black lines between chains. **Load Result** loads it again
+as a new object; **Open Earlier Run...** shows a run of an earlier session.
+
+Each run has its own folder under the output folder (default
+`~/pymolish-tasks`): `input/` with the files Boltz-2 read and copies of your
+alignments, `log.txt`, `output/` with everything Boltz-2 wrote, and
+`run.json` with the program, its version, the inputs, the alignment source,
+your agreement to send (if any), the seed, the command and the outcome.
+
+Measured here, RTX 5070 Laptop GPU with 8 GB, each run from start to the
+loaded model: ubiquitin (76 residues) with the server search 72 s; two
+copies of it from an alignment file 62 to 67 s; streptavidin (121
+residues) with biotin and ethylene glycol 64 s. The two copies took 7.6 of
+the card's 8 GB, so larger complexes may not fit on such a card; Boltz-2
+then stops and the log says why. **Cancel** stopped a run in 3 s.
+
+A prediction is a model, not a measurement. Boltz's scores are its own
+estimate and cannot be compared with the scores of another method. Not yet
+possible: DNA and RNA, modified residues, affinity prediction, running on
+the CPU, alignments searched on this computer. One prediction runs at a
+time.
+
 ## What a download contacts
 
 | Action | Servers |
@@ -189,6 +268,7 @@ estimate, not a measurement.
 | `list_uniprot_structures`, `fetch_by_uniprot` | `rest.uniprot.org`, then as `fetch` |
 | `fetch_uniprot_ligands` | `rest.uniprot.org`, `data.rcsb.org`, `files.rcsb.org` |
 | `fetch_fold` | `alphafold.ebi.ac.uk`; for a sequence `api.esmatlas.com` (and `rest.uniprot.org` to look one up) |
+| Tasks > Predict Structure... | Only with the ColabFold alignment and your yes: `api.colabfold.com` (the protein sequences). The first run: `huggingface.co` and `model-gateway.boltz.bio` (model files, nothing of yours). |
 
 A UniProt or prediction request that gets no answer within two minutes ends
 with an error.

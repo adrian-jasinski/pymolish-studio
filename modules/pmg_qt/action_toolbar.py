@@ -133,12 +133,15 @@ def _strip(colors):
 
 
 class ActionToolbar(QtWidgets.QToolBar):
-    def __init__(self, cmd, setting_callbacks, panels=(), more=(), files=()):
+    def __init__(
+        self, cmd, setting_callbacks, panels=(), more=(), files=(), tasks=None
+    ):
         """setting_callbacks maps a setting index to callables the window
         runs with the new value when that setting changes. panels and more
         are (label, callback or QMenu) pairs for the right side and for the
         More menu. files are such pairs for the Open button, None for a
-        separator; a click on the button itself runs the first."""
+        separator; a click on the button itself runs the first. tasks is the
+        QMenu of Tasks in the menu bar, shown by the Tasks button."""
         super().__init__("Actions")
         self.setObjectName("toolbar_actions")
         self.setMovable(False)
@@ -254,6 +257,13 @@ class ActionToolbar(QtWidgets.QToolBar):
             "Presets", "A preset for everything, a look for the scene"
         )
         self.presets.menu().aboutToShow.connect(self._fill_presets)
+
+        # icon and text, as asked (docs/plans/41-tasks.md)
+        self.tasks = self._menu_button(
+            "Tasks", "Predict a structure; the runs", icon="play"
+        )
+        if tasks is not None:
+            self.tasks.setMenu(tasks)
 
         self.colors = self._menu_button(
             "Palette", "Palette: colors of objects and chains", icon="color"

@@ -72,6 +72,9 @@ class PyMOLQtGUI(QtWidgets.QMainWindow, pymol._gui.PyMOLDesktopGUI):
             self.pymolwidget.pymol.button(*args)
 
     def closeEvent(self, event):
+        if self._tasks and not self._tasks.close_ok(self.close):
+            event.ignore()
+            return
         self.sequence_panel.stop()
         if self.sequence_panel.worker and self.sequence_panel.worker.isRunning():
             event.ignore()
@@ -413,6 +416,8 @@ PyMOL> color ye<TAB>    (will autocomplete "yellow")
                 # it starts with the current viewport and settings
                 ('Draw', WidgetMenu(self).setSetupUi(self.render_dialog)),
             ],
+            # the same menu, and actions, as Tasks in the menu bar
+            tasks=self.menudict['Tasks'],
             more=[
                 ('Get View', self.get_view),
                 ('Properties', self.open_props_dialog),
@@ -1140,6 +1145,20 @@ PyMOL> color ye<TAB>    (will autocomplete "yellow")
         if event.type() == QtCore.QEvent.Type.PaletteChange:
             self._set_footer_icons()  # tinted: the theme and the UI scale
         super().changeEvent(event)
+
+    _tasks = None
+
+    def tasks_window(self, page=0):
+        from .tasks import TasksWindow
+        if self._tasks is None:
+            self._tasks = TasksWindow(self)
+        self._tasks.show(page)
+
+    def predict_structure_dialog(self):
+        self.tasks_window(0)
+
+    def task_runs_dialog(self):
+        self.tasks_window(1)
 
     def timeline_panel_dialog(self):
         self.timeline_panel.show()

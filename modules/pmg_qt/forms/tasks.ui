@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="windowTitle"><string notr="true">Tasks</string></property>
+  <layout class="QVBoxLayout" name="layout_main">
+   <item>
+    <widget class="QTabWidget" name="pages">
+     <widget class="QWidget" name="page_predict">
+      <attribute name="title"><string notr="true">Prediction</string></attribute>
+      <layout class="QGridLayout" name="grid_predict">
+       <item row="0" column="0">
+        <widget class="QLabel" name="label_program">
+         <property name="text"><string notr="true">&amp;Boltz-2 program</string></property>
+         <property name="buddy"><cstring>program</cstring></property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <layout class="QHBoxLayout" name="row_program">
+         <item>
+          <widget class="QLineEdit" name="program">
+           <property name="placeholderText"><string notr="true">boltz on PATH, or the boltz file of its environment</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="chooseProgram">
+           <property name="text"><string notr="true">Choose...</string></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item row="1" column="1">
+        <widget class="QLabel" name="programStatus">
+         <property name="wordWrap"><bool>true</bool></property>
+         <property name="openExternalLinks"><bool>true</bool></property>
+         <property name="textInteractionFlags"><set>Qt::TextBrowserInteraction</set></property>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="label_sequences">
+         <property name="text"><string notr="true">&amp;Sequences</string></property>
+         <property name="alignment"><set>Qt::AlignLeading|Qt::AlignTop</set></property>
+         <property name="buddy"><cstring>sequences</cstring></property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QPlainTextEdit" name="sequences">
+         <property name="tabChangesFocus"><bool>true</bool></property>
+         <property name="placeholderText"><string notr="true">A protein sequence in one-letter code, or FASTA with one record per chain</string></property>
+        </widget>
+       </item>
+       <item row="3" column="1">
+        <layout class="QHBoxLayout" name="row_sequences">
+         <item>
+          <widget class="QPushButton" name="importFasta">
+           <property name="text"><string notr="true">Import FASTA...</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="fromStructure">
+           <property name="text"><string notr="true">From a loaded chain</string></property>
+           <property name="toolTip"><string notr="true">Only the residues in the structure: add any that were not resolved</string></property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="spacer_sequences">
+           <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item row="4" column="1">
+        <layout class="QHBoxLayout" name="row_together">
+         <item>
+          <widget class="QRadioButton" name="together">
+           <property name="text"><string notr="true">One co&amp;mplex</string></property>
+           <property name="checked"><bool>true</bool></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QRadioButton" name="separate">
+           <property name="text"><string notr="true">Eac&amp;h sequence separately</string></property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="spacer_together">
+           <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item row="5" column="0">
+        <widget class="QLabel" name="label_ligands">
+         <property name="text"><string notr="true">&amp;Ligands</string></property>
+         <property name="alignment"><set>Qt::AlignLeading|Qt::AlignTop</set></property>
+         <property name="buddy"><cstring>ligands</cstring></property>
+        </widget>
+       </item>
+       <item row="5" column="1">
+        <widget class="QPlainTextEdit" name="ligands">
+         <property name="tabChangesFocus"><bool>true</bool></property>
+         <property name="maximumSize"><size><width>16777215</width><height>70</height></size></property>
+         <property name="placeholderText"><string notr="true">Optional, one per line: a SMILES, or CCD:ATP for a PDB component</string></property>
+        </widget>
+       </item>
+       <item row="6" column="1">
+        <layout class="QHBoxLayout" name="row_ligands">
+         <item>
+          <widget class="QPushButton" name="importLigand">
+           <property name="text"><string notr="true">Add from SDF/MOL...</string></property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="spacer_ligands">
+           <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item row="7" column="0">
+        <widget class="QLabel" name="label_msa">
+         <property name="text"><string notr="true">&amp;Alignment</string></property>
+         <property name="buddy"><cstring>msa</cstring></property>
+        </widget>
+       </item>
+       <item row="7" column="1">
+        <layout class="QHBoxLayout" name="row_msa">
+         <item>
+          <widget class="QComboBox" name="msa"/>
+         </item>
+         <item>
+          <widget class="QPushButton" name="chooseMsa">
+           <property name="text"><string notr="true">Choose files...</string></property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="spacer_msa">
+           <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item row="8" column="1">
+        <widget class="QLabel" name="msaNote">
+         <property name="wordWrap"><bool>true</bool></property>
+        </widget>
+       </item>
+       <item row="9" column="0">
+        <widget class="QLabel" name="label_name">
+         <property name="text"><string notr="true">&amp;Name</string></property>
+         <property name="buddy"><cstring>name</cstring></property>
+        </widget>
+       </item>
+       <item row="9" column="1">
+        <layout class="QHBoxLayout" name="row_name">
+         <item>
+          <widget class="QLineEdit" name="name">
+           <property name="text"><string notr="true">prediction</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="label_seed">
+           <property name="text"><string notr="true">See&amp;d</string></property>
+           <property name="buddy"><cstring>seed</cstring></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QSpinBox" name="seed">
+           <property name="minimum"><number>-1</number></property>
+           <property name="maximum"><number>999999</number></property>
+           <property name="value"><number>-1</number></property>
+           <property name="specialValueText"><string notr="true">random</string></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item row="10" column="0">
+        <widget class="QLabel" name="label_output">
+         <property name="text"><string notr="true">&amp;Output folder</string></property>
+         <property name="buddy"><cstring>output</cstring></property>
+        </widget>
+       </item>
+       <item row="10" column="1">
+        <layout class="QHBoxLayout" name="row_output">
+         <item>
+          <widget class="QLineEdit" name="output"/>
+         </item>
+         <item>
+          <widget class="QPushButton" name="chooseOutput">
+           <property name="text"><string notr="true">Choose...</string></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item row="11" column="0" colspan="2">
+        <layout class="QHBoxLayout" name="row_predict" stretch="1,0">
+         <item>
+          <widget class="QLabel" name="predictStatus">
+           <property name="wordWrap"><bool>true</bool></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="predict">
+           <property name="text"><string notr="true">&amp;Predict</string></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="page_runs">
+      <attribute name="title"><string notr="true">Runs</string></attribute>
+      <layout class="QVBoxLayout" name="layout_runs">
+       <item>
+        <widget class="QListWidget" name="runs">
+         <property name="maximumSize"><size><width>16777215</width><height>120</height></size></property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="row_info">
+         <item>
+          <widget class="QLabel" name="runInfo">
+           <property name="wordWrap"><bool>true</bool></property>
+           <property name="alignment"><set>Qt::AlignLeading|Qt::AlignTop</set></property>
+           <property name="openExternalLinks"><bool>true</bool></property>
+           <property name="textInteractionFlags"><set>Qt::TextBrowserInteraction</set></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="pae">
+           <property name="alignment"><set>Qt::AlignRight|Qt::AlignTop</set></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QProgressBar" name="busy">
+         <property name="maximum"><number>0</number></property>
+         <property name="textVisible"><bool>false</bool></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPlainTextEdit" name="log">
+         <property name="readOnly"><bool>true</bool></property>
+         <property name="lineWrapMode"><enum>QPlainTextEdit::NoWrap</enum></property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="row_runs">
+         <item>
+          <widget class="QPushButton" name="cancel">
+           <property name="text"><string notr="true">&amp;Cancel</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="load">
+           <property name="text"><string notr="true">&amp;Load Result</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="openFolder">
+           <property name="text"><string notr="true">Open &amp;Folder</string></property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="spacer_runs">
+           <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="openRun">
+           <property name="text"><string notr="true">Open Earlier &amp;Run...</string></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+</ui>
