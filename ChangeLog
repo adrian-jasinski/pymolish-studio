@@ -4,6 +4,19 @@ CHANGE LOG
 
 2026-11-30 pymolish-studio
 
+	* 4.98.1
+
+	* The core builds for the browser (plan 40b)
+	  - `pyodide build` makes a WebAssembly wheel for Pyodide 314: no
+	    OpenMP, VMD plugins or threads; libpng and freetype from
+	    Emscripten's ports. CI builds it, tests it in Node and adds it
+	    to the release. The page that uses it is in pymolish-wasm.
+	  - Under Emscripten the shaders are turned into GLSL ES 3.00 for
+	    WebGL 2, and the fixed-function GL calls WebGL 2 lacks do
+	    nothing. Volumes are not drawn there. Desktop builds unchanged.
+
+2026-11-30 pymolish-studio
+
 	* 4.98.0
 
 	* Movie button under the object list

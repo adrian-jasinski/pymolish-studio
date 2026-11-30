@@ -17,6 +17,7 @@ Z* -------------------------------------------------------------------
 #include "os_gl.h"
 #include "os_python.h"
 #include <string.h>
+#include <cctype>
 #include <iostream>
 #include "ShaderMgr.h"
 #include "ListMacros.h"
@@ -85,8 +86,57 @@ Z* -------------------------------------------------------------------
   } \
 }
 
+#ifdef __EMSCRIPTEN__
+/**
+ * GLSL 1.20, preprocessed with the PURE_OPENGL_ES_2 branches, as GLSL ES 3.00
+ * for WebGL 2: a header, and the words that differ replaced.
+ */
+static std::string ToGLSLES300(const std::string& src, bool fragment)
+{
+  std::string out = "#version 300 es\n"
+                    "precision highp float;\n"
+                    "precision highp int;\n"
+                    "precision highp sampler3D;\n";
+  if (fragment)
+    out += "out vec4 fragColor;\n";
+  auto word = [&](std::string_view w) -> std::string_view {
+    if (w == "attribute")
+      return "in";
+    if (w == "varying")
+      return fragment ? "in" : "out";
+    if (w == "gl_FragColor")
+      return "fragColor";
+    if (w == "texture2D" || w == "texture3D" || w == "textureCube")
+      return "texture";
+    return w;
+  };
+  auto isWordChar = [](unsigned char c) { return std::isalnum(c) || c == '_'; };
+  for (size_t i = 0; i < src.size();) {
+    if (!src.compare(i, 8, "#version") || !src.compare(i, 10, "#extension")) {
+      i = src.find('\n', i); // not in ES 3.00, or a WebGL 1 extension
+    } else if (isWordChar(src[i]) && !std::isdigit((unsigned char) src[i])) {
+      size_t end = i;
+      while (end < src.size() && isWordChar(src[end]))
+        ++end;
+      out += word(std::string_view(src).substr(i, end - i));
+      i = end;
+    } else {
+      out += src[i++];
+    }
+  }
+  return out;
+}
+#endif
+
 static void glShaderSource1String(GLuint shad, const std::string &strobj){
+#ifdef __EMSCRIPTEN__
+  GLint type = 0;
+  glGetShaderiv(shad, GL_SHADER_TYPE, &type);
+  auto es = ToGLSLES300(strobj, type == GL_FRAGMENT_SHADER);
+  const GLchar* str = es.c_str();
+#else
   const GLchar *str = (const GLchar *)strobj.c_str();
+#endif
   glShaderSource(shad, 1, (const GLchar **)&str, nullptr);
 }
 
@@ -580,6 +630,10 @@ void CShaderMgr::Config() {
   }
 
   // static preprocessor values
+#ifdef __EMSCRIPTEN__
+  m_shaderPreprocessor.setVar("PURE_OPENGL_ES_2", true);
+  m_shaderPreprocessor.setVar("PYMOL_WEBGL_IOS", true);
+#endif
   m_shaderPreprocessor.setVar("GLEW_VERSION_3_0", GLEW_VERSION_3_0 ? true : false);
   if (TM3_IS_ONEBUF){
     m_shaderPreprocessor.setVar("ONE_DRAW_BUFFER", true);
@@ -593,7 +647,9 @@ void CShaderMgr::Config() {
   make_program("indicator", "indicator.vs", "indicator.fs");
   make_program("label", "label.vs", "label.fs");
 
+#ifndef __EMSCRIPTEN__ // volumes are drawn in immediate mode, not in WebGL 2
   make_program("volume", "volume.vs", "volume.fs");
+#endif
 
   make_program("default", "default.vs", "default.fs");
   make_program("surface", "surface.vs", "surface.fs");
@@ -1697,7 +1753,10 @@ void CShaderMgr::MakeDerivatives(const std::string &suffix, const std::string &v
 
   // create shader derivatives
   for (const auto& shadername : shadernames) {
-    auto shader = programs[shadername]->DerivativeCopy(shadername + suffix, variable);
+    auto it = programs.find(shadername);
+    if (it == programs.end())
+      continue; // not made on this platform
+    auto shader = it->second->DerivativeCopy(shadername + suffix, variable);
     programs[shader->name] = shader;
 
     // register dependency

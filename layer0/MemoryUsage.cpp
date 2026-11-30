@@ -49,6 +49,8 @@ size_t memory_usage()
     GetProcessMemoryInfo(hProcess.get(), &pmc, sizeof(pmc));
   }
   return pmc.WorkingSetSize;
+#elif defined(__EMSCRIPTEN__)
+  return 0; // a browser does not say
 #else
 #error "platform not handled"
 #endif
@@ -88,6 +90,8 @@ size_t memory_available()
   statex.dwLength = sizeof(statex);
   GlobalMemoryStatusEx(&statex);
   return statex.ullAvailPhys;
+#elif defined(__EMSCRIPTEN__)
+  return 0; // a browser does not say
 #else
 #error "platform not handled"
 #endif
