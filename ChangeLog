@@ -4,6 +4,19 @@ CHANGE LOG
 
 2026-11-30 pymolish-studio
 
+	* 4.98.2
+
+	* Spheres, surfaces and labels in the browser build (plan 40b)
+	  - WebGL 2 has no GL_QUADS: sphere impostors are drawn as two
+	    triangles each. Labels take the shader path there.
+	  - The transparency sort of surfaces takes the modelview matrix
+	    the shaders use instead of asking GL for it (on desktops the
+	    same matrix); no GL_DOUBLEBUFFER query under Emscripten. Each
+	    query left an error that made the next buffer fail.
+	  - Under Emscripten surfaces are not built on a thread.
+
+2026-11-30 pymolish-studio
+
 	* 4.98.1
 
 	* The core builds for the browser (plan 40b)

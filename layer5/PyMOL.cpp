@@ -1919,7 +1919,11 @@ static void check_gl_stereo_capable(PyMOLGlobals * G)
   G->ShaderMgr->defaultBackbuffer.drawBuffer = buf;
 
   // double buffer check
+#ifdef __EMSCRIPTEN__
+  state = true; // WebGL 2 has no such query
+#else
   glGetBooleanv(GL_DOUBLEBUFFER, &state);
+#endif
   if (!state && buf <= GL_BACK) {
     printf("Warning: GL_DOUBLEBUFFER=0\n");
   }
