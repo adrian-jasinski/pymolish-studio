@@ -2,7 +2,22 @@
 
 [Roadmap](../../PLAN.md) · requested and researched **2026-11-30**
 
-**Plan only, at 4.98.2.** No feature, dependency, model download, external
+**41a shipped 2026-11-30 in 4.99.0.** Tasks menu and button, the Tasks
+window with Prediction and Runs, Boltz-2 2.2.1 run from its own
+environment. Measured on the RTX 5070 Laptop GPU (8 GB): ubiquitin with
+the ColabFold search 72 s, 0.51 Å CA RMSD to 1UBQ; its dimer from the
+saved CSV with no network (`unshare -rn`) 67 s; streptavidin with biotin
+(`CCD:BTN`) and ethylene glycol (SMILES) 64 s, biotin 0.89 Å from 1STP
+after fitting the protein; GPU memory peak 7.6 of 8 GB for the dimer;
+Cancel 3.3 s; model files 6.2 GB download. Boltz sent only the protein
+sequence to a local fake server. Left out: the entity table (FASTA
+records instead), a ligand taken from a loaded object, CPU runs, affinity,
+nucleic acids, Windows/macOS trials, startup and event-loop measurements.
+Found on the way: Boltz reads every file of its input folder, so the
+alignment copies live in `alignments/`; on GPUs of compute capability 8 or
+more it needs `--no_kernels` unless cuequivariance is installed.
+
+**The research note, written as a plan at 4.98.2.** No feature, dependency, model download, external
 service submission or new repository was created. Research used the current
 source tree and the primary sources linked below. No inference, preparation
 benchmark, GPU compatibility trial or scientific accuracy comparison was run.
@@ -25,8 +40,8 @@ The user chose **A for all five choices**:
 - **147:** preparation using the current extras first; choose and validate
   optional PROPKA/PDB2PQR and advanced chemistry tools in later slices.
 
-These decisions settle the plan. Tasks implementation has not started and
-no additional dependency is approved or installed by this update.
+These decisions settle the plan. 41a shipped in 4.99.0 (note at the top);
+no additional dependency of the app is approved or installed.
 
 ## Agreed direction
 
@@ -501,7 +516,7 @@ one passing fixture. Cross-platform support is only claimed after trials.
 
 The alternatives below preserve the planning discussion. The user answered
 **143–147 A on 2026-11-30**; none is waiting for an answer. Decisions are also
-recorded in PLAN-DONE.md. Implementation remains open, order 7 in PLAN.md.
+recorded in PLAN-DONE.md. 41a shipped in 4.99.0; 41b–g remain open, order 7 in PLAN.md.
 
 | No. | Choice | Options |
 | --- | --- | --- |

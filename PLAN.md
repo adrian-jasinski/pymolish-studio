@@ -1,6 +1,8 @@
 # pymolish-studio — current roadmap
 
-Updated 2026-11-30 at **4.98.2**. Questions 140 and 141 are answered
+Updated 2026-11-30 at **4.99.0**. Slice **41a** shipped: Tasks in the
+menu bar and the toolbar, and Predict Structure... with Boltz-2 run from
+its own environment (4.99.0). Questions 140 and 141 are answered
 with B: pymolish goes to the browser through WebAssembly, with a static
 HTML and JavaScript page in the new repository `pymolish-wasm`. Slice
 **40b** shipped the same day: the core builds as a Pyodide wheel (4.98.1,
@@ -39,13 +41,14 @@ note at the top of [plan 5](docs/plans/05-builds-binaries.md).
 Keep Qt Widgets with PySide6. Follow [AGENTS.md](AGENTS.md): smaller,
 faster, simpler, prettier.
 
-**Tasks planned 2026-11-30:** new [step 41](docs/plans/41-tasks.md), order 7,
-adds the requested menu/toolbar entry, folding (Boltz-2, LocalFold, ESMFold,
-OpenFold) and a structure-preparation workflow. Research and planning only;
-4.98.2 is unchanged. The user answered **143–147 A**: directories here,
-external model environments, **Structure Preparation**, folding first,
-LocalFold through the browser and current-extra preparation before advanced
-chemistry. Tasks implementation has not started.
+**Tasks, step 41** ([plan](docs/plans/41-tasks.md)), order 7: the user
+answered **143–147 A** (directories here, external model environments,
+**Structure Preparation**, folding first, LocalFold through the browser,
+current-extra preparation before advanced chemistry). **41a shipped in
+4.99.0:** the Tasks menu between Setting and Scene, the Tasks button after
+Presets, and Predict Structure... with Boltz-2 2.2.1 in its own
+environment; tried on the RTX 5070 Laptop GPU with ubiquitin, a dimer of
+it without network and streptavidin with biotin. Next is 41b, LocalFold.
 
 | Read more | Contents |
 | --- | --- |
@@ -69,7 +72,7 @@ in `AGENTS.md`; documentation alone takes no version.
 | 4 | **5d trial** — [Windows installer](docs/plans/05-builds-binaries.md#5d--windows-installer-and-code-signing) | Installer built in 4.97.0; CI installs, upgrades, launches headless and uninstalls it on a runner. Try the downloaded installer by hand on a clean Windows desktop. Signing waits for question 138. | The downloaded installer installs, opens a real window, upgrades and uninstalls on clean Windows with protections on; checksums verify. The expected "unknown publisher" SmartScreen prompt is recorded, not hidden. |
 | 5 | **39 trials** — [Install after cloning](docs/plans/39-source-install.md) | Scripts implemented in 4.96.1. Try complete installations on clean Debian/Ubuntu, Fedora, Windows x64 and Apple silicon, including the Linux Pixi fallback. | Record actual system-package installation, compiler/Pixi bootstrap, core/extras, rerun and a real Qt window on each system. Command simulations and a local Linux build already pass. |
 | 6 | **40c** — [Browser interface](docs/plans/40-web-browser.md#slices-if-chosen) | 40b shipped in 4.98.1 and 4.98.2 (one view, a command line). Next: the panels in HTML and JavaScript in `pymolish-wasm`, the Objects panel first; publication through GitHub Pages is approved by answer 142 A and is being prepared. | Each panel works on the static page with the pinned wheel; `npm test` in `pymolish-wasm` passes. |
-| 7 | **41** — [Tasks: folding and structure preparation](docs/plans/41-tasks.md) | Plan only. Native Tasks menu between Setting and Scene, icon/text after Presets; isolated folding tools, explicit MSA consent, LocalFold browser route and preparation built on existing chemistry extras. Answers 143–147 A are accepted; slices 41a–g retain all requested engines and advanced preparation. Implementation has not started. | Each selected slice passes its input, consent, result-preservation and real-backend checks; unsupported chemistry/platforms are explicit. No scientific engine or new dependency is added by the plan. |
+| 7 | **41** — [Tasks: folding and structure preparation](docs/plans/41-tasks.md) | 41a shipped in 4.99.0 (Tasks menu and button, Boltz-2 prediction with alignment files, consented ColabFold search or none). Next 41b LocalFold through the browser, then 41c preparation core, 41d ESMFold, 41e OpenFold, 41f local MSA, 41g advanced preparation. | Each selected slice passes its input, consent, result-preservation and real-backend checks; unsupported chemistry/platforms are explicit. No scientific engine or new dependency is added by the plan. |
 | any time | **1b** — [Measured performance work](docs/plans/01-performance-gpu.md) | Profile surface triangulation and sticks/lines drawn as triangles on a quiet machine; driver comparisons also need Windows/macOS. | Each change has before/after measurements. |
 
 The remaining documentation, the Windows installer trial and the
@@ -94,10 +97,10 @@ on 2026-11-30 and 40b is built (4.98.1, 4.98.2).
 [Answers 142–147 A](PLAN-DONE.md#decisions-142147) were also given on
 2026-11-30: publish the browser page through GitHub Pages and follow all
 recommended Tasks choices. **No question among 142–147 remains open.**
-Publication is being prepared; Tasks remains planned, order 7. The approved
-Tasks order is Boltz-2, LocalFold, preparation core, then remaining engines
-and advanced work. New preparation dependencies will be selected in their
-own later slices; none is installed by the decision update.
+Publication is being prepared. Tasks is order 7: 41a (Boltz-2) shipped in
+4.99.0; next LocalFold, preparation core, then the remaining engines and
+advanced work. New preparation dependencies will be selected in their own
+later slices; none was added by 41a.
 
 [Answer 139 A](PLAN-DONE.md#decision-139) is recorded and built.
 [Answer 137 A](PLAN-DONE.md#decision-137) is recorded
@@ -110,8 +113,9 @@ The following checks remain:
 
 - `feature16` was merged through `1867d0cb` (PRs 14 and 15); CI run
   46011573049 passed every job, Windows py313 included. 4.98.0 (the
-  Movie button) and 4.98.1 to 4.98.2 (the browser build, with the new
-  CI job `build-Pyodide`) are committed locally, not pushed;
+  Movie button), 4.98.1 to 4.98.2 (the browser build, with the new
+  CI job `build-Pyodide`) and 4.99.0 (Tasks, 41a) are committed locally,
+  not pushed;
   `pymolish-wasm` has two local commits, not pushed.
 - Open the browser page in your own browser, on your GPU: in
   `~/code/pymolish-wasm` run `python3 -m http.server 8000` and open
@@ -127,6 +131,13 @@ The following checks remain:
   optional extras, refusal/retry path and the printed launch command.
   Windows cmd preview was checked here, not a compiler installation;
   macOS/Fedora routes were simulated, not run on those systems.
+- Try Tasks > Predict Structure... with your own Boltz-2: install it as in
+  [docs/structures.md](docs/structures.md#predict-a-structure-with-boltz-2)
+  (here it is in `~/.cache/pymolish-boltz/venv`, model files in
+  `~/.boltz`, 7.6 GB), fold one of your proteins, try the consent window
+  of the ColabFold search, Cancel, and quitting during a run. Tried here
+  only on Linux (WSL2) with the RTX 5070 Laptop GPU. Restart your
+  pymolish once: `.venv` was rebuilt at about 15:20 while it ran.
 - Try the new Undo in your own window: a few typed lines and menu rows,
   a drag of atoms in Editing mode, then Undo/Redo and their tooltips
   (checked here only by a script in the real window under WSLg, without

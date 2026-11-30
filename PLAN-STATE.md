@@ -2,7 +2,16 @@
 
 [Back to the roadmap](PLAN.md).
 
-**Shipped state, checked 2026-11-30: 4.98.2.** The core also builds as a
+**Shipped state, checked 2026-11-30: 4.99.0.** Tasks (41a): a Tasks menu
+between Setting and Scene and a Tasks button after Presets open the Tasks
+window. Predict Structure... folds proteins, complexes and proteins with
+ligands with Boltz-2, installed by the user in its own environment and run
+as a separate process; alignments from A3M/CSV files, from the ColabFold
+server after a consent window, or none; Runs page with log, Cancel, scores,
+PAE picture and the model loaded colored by pLDDT. Suite: 1251 passed,
+226 skipped.
+
+At 4.98.2 the core also builds as a
 WebAssembly wheel for Pyodide (4.98.1): CI job `build-Pyodide` builds it,
 tests it in Node and adds it to the release. In WebGL 2 it draws
 cartoon, sticks, lines, spheres, surfaces and labels and picks atoms
@@ -124,6 +133,7 @@ since 4.97.0, the unsigned per-user installer (answer 137 A); signing
 | 4.98.0 | Movie button moved from the action toolbar to the row under the object list, after SEQ; the row fills its width, the mouse mode button taking the spare width (a request, step 32). |
 | 4.98.1 | Build: the core as a Pyodide wheel (Emscripten, WebGL 2, GLSL ES 3.00 shaders); CI job `build-Pyodide` with a Node smoke test; the wheel joins the release (40b). |
 | 4.98.2 | No feature on desktops: in WebGL 2 spheres, surfaces and labels draw; the surface transparency sort takes the shaders' matrix instead of asking GL (40b). |
+| 4.99.0 | Tasks (41a): menu Tasks and a Tasks button; Predict Structure... with Boltz-2 in its own environment, alignment files, a consented ColabFold search or none; Runs page with Cancel, scores and PAE; results as `boltz_<name>` colored by pLDDT. |
 
 Of the ten features requested on 2026-11-20, all ten have a working
 version: the tenth, the surface looks, shipped in 4.82.0 on the grid

@@ -13,14 +13,14 @@ milestones remain complete; 5c stays shelved.
 ## Decisions 142–147
 
 Answered by the user on **2026-11-30**, all with **A**. Recorded at 4.98.2;
-Tasks remains planned and adds no dependency or program version.
+the first Tasks slice, 41a, shipped in 4.99.0 without a new dependency.
 
 | No. | Decision | State |
 | --- | --- | --- |
 | 142 | Publish the existing browser page through GitHub Pages from `pymolish-wasm`, using the released wheel and testing before deployment. | Authorized; deployment being prepared ([plan 40](docs/plans/40-web-browser.md)). |
-| 143 | Tasks lives in separate directories in this repository; model environments stay outside the app. | Accepted; implementation open, order 7 ([plan 41](docs/plans/41-tasks.md)). |
+| 143 | Tasks lives in separate directories in this repository; model environments stay outside the app. | 4.99.0: `modules/pymol/tasks/`, `modules/pmg_qt/tasks/`, Boltz-2 in its own environment ([plan 41](docs/plans/41-tasks.md)). |
 | 144 | Panel **Structure Preparation**, menu **Prepare Structure...**. | Accepted; implementation open, order 7. |
-| 145 | Boltz-2, LocalFold, preparation core, then the remaining engines and advanced work. | Accepted; slices 41a–g open, order 7. |
+| 145 | Boltz-2, LocalFold, preparation core, then the remaining engines and advanced work. | 41a (Boltz-2) in 4.99.0; 41b–g open, order 7. |
 | 146 | LocalFold in the external browser with explicit input/result transfer first. | Accepted; 41b open, order 7. |
 | 147 | Preparation with current extras first; choose and validate optional PROPKA/PDB2PQR and advanced chemistry tools per later slice. | Accepted; 41c/41g open, order 7. No new dependency approved now. |
 
@@ -568,11 +568,12 @@ ones, the new ones win.
 
 ## Finished milestones of open steps
 
-Steps 1, 5, 27, 31, 38, 39 and 40 stay in the roadmap.
+Steps 1, 5, 27, 31, 38, 39, 40 and 41 stay in the roadmap.
 These parts of them have shipped. The rows of steps 3, 11, 15, 17, 18, 19, 20, 21, 22, 26,
 23, 24, 25, 28, 30, 32, 34, 35, 36 and 37, which are finished, are kept here as the record of
 their milestones. The rows are not in order of time: the core in the
-browser (40b, 4.98.1 and 4.98.2), the Movie button
+browser (40b, 4.98.1 and 4.98.2), above it Tasks with Boltz-2 (41a,
+4.99.0), the Movie button
 under the object list (4.98.0), the Windows
 installer (5d, 4.97.0), the source installer (39a, 4.96.1), one-row footer (4.96.0) and neon palette (4.95.0) precede
 21g and its removal (4.94.0, 4.94.1), 15r and 15q (4.93.0, 4.92.0), the glow menu (4.91.0), the
@@ -596,6 +597,7 @@ the one from "25b-2" to "17f".
 
 | Step | Milestone | Result |
 | --- | --- | --- |
+| 41 | 41a — Tasks and Boltz-2 | Done 2026-11-30 (4.99.0): [docs/plans/41-tasks.md](docs/plans/41-tasks.md). Tasks menu between Setting and Scene and a Tasks button (icon and text) after Presets showing the same QMenu; the Tasks window (`forms/tasks.ui`) with Prediction and Runs. `modules/pymol/tasks/`: run folders, `run.json`, one external process, cancel by process group. `boltz.py`: 20 amino acids only, SMILES / `CCD:` / SDF-MOL ligands, input written as JSON (Boltz reads it as YAML), A3M or Boltz CSV alignments matched by their first sequence, ColabFold search only with a consent tied to sequences and server, `--no_kernels` without cuequivariance. Measured with boltz 2.2.1 on the RTX 5070 Laptop GPU (8 GB): model files 6.2 GB download, 7.6 GB on disk; ubiquitin with the server 72 s (0.51 Å CA to 1UBQ); a dimer of it from the CSV under `unshare -rn` 67 s (0.60 Å per chain); streptavidin with biotin and ethylene glycol 64 s (0.48 Å CA, biotin 0.89 Å from 1STP); the real window 62 s, GPU memory peak 7.6 of 8 GB, Boltz's RAM about 5.3 GB; Cancel 3.3 s with no process left; a run folder about 1.3 MB. Against a local fake server Boltz sent one request with only the protein sequence. Differs from the plan: FASTA records instead of an entity table (a repeated record is a copy); no ligand taken from a loaded object (its bond orders come from coordinates); Boltz CSV accepted beside A3M; the Runs list holds this session's runs plus Open Earlier Run...; the PAE picture shows the first prediction of a run. Not measured: startup (the Tasks code loads only when the menu is used), event-loop pauses. Left out: CPU runs, affinity, DNA/RNA, modified residues, Windows/macOS trials. Suite 1251 passed. |
 | 40 | 40b — the core in the browser | Done 2026-11-30 (4.98.1, 4.98.2), answers 140 B and 141 B: [docs/plans/40-web-browser.md](docs/plans/40-web-browser.md). `pyodide build --exports pyinit` makes a Pyodide 314 wheel (Emscripten 5.0.3, Python 3.14); CI job `build-Pyodide` builds it, runs `testing/pyodide/smoke.mjs` in Node and adds it to the release. Under Emscripten: no GLEW, OpenMP, VMD plugins or threads; libpng and freetype from Emscripten's ports; shaders turned into GLSL ES 3.00 from their `PURE_OPENGL_ES_2` branches; 56 fixed-function GL calls do nothing; spheres as triangles; labels on the shader path. On all platforms: the surface transparency sort takes the shaders' modelview matrix instead of asking GL. The page in `pymolish-wasm` (plain HTML and JavaScript, no build step): view, mouse, picking, command line, dropped files, `?pdb=`; `npm test` in headless Chrome. Measured: wheel 7.63 MB, 16.8 MB in all with Pyodide and numpy, ready 3.5 s after opening (cache off, wheel from localhost); a frame of 1tii cartoon 9.8 ms median in software WebGL (SwiftShader, 900 × 650). Differs from the plan: no gl4es (legacy calls do nothing; enable/disable filtered, glVertexAttrib4ubv mapped, sphere quads as triangles), JavaScript not TypeScript, a command line already in 40b; the GPU frame rate is not measured (headless Chrome here gets no GPU); volumes and immediate-mode drawing are not drawn; no public page (question 142). |
 | 32 | Movie button under the object list | Done 2026-11-30 (4.98.0), a request, not a planned slice: [docs/plans/32-footer-icons-movie-button.md](docs/plans/32-footer-icons-movie-button.md). The Movie button left the action toolbar for the row under the object list, after SEQ; checkable like Cmd, lit while the Timeline is open. The row fills its width: the mouse mode button is `Expanding`, the rest keep their natural width. Measured in the real window under WSLg at the default 150 %: row minimum 227 px; at panels of 240, 300 and 420 px the mouse mode button is 33, 93 and 213 px wide; action toolbar hint 1211 px, window 1219 px, no button in the overflow menu. Against the request: the icon stays `video` (answer 51); no other icon was needed. |
 | 5 | 5d — Windows installer | Done 2026-11-27 (4.97.0): `packaging/windows.iss` and `packaging/build_windows_installer.ps1` turn `dist/pymolish` into `pymolish-<version>-Windows-X64-setup.exe` with Inno Setup 6.7.1, downloaded and SHA-256 checked. Per-user install under `%LOCALAPPDATA%\Programs`, Start entry, Installed apps uninstall, Restart Manager for files in use, a payload manifest that removes only obsolete bundled files on upgrade (never outside the app folder), executable version metadata, no UPX on Windows. CI builds, tests and uploads it with the ZIP and `SHA256SUMS`. Measured in CI run 45978675595: compile 59.0 s; install into a path with spaces and `żółć`, upgrade from a 0.0.1 build, headless launch with PDB/mmCIF/SDF/PSE/PNG round trips and the optional chemistry modules, uninstall: about 14 s, all asserts passed; the check then failed in its own cleanup (a second uninstall racing Inno's temporary uninstaller), fixed in `cd3ee158`, CI not yet rerun. Installer size not recorded. Difference from the plan: none in scope; the clean-desktop trial with SmartScreen and a real window is open, order 4. |
