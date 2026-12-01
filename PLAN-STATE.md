@@ -2,7 +2,15 @@
 
 [Back to the roadmap](PLAN.md).
 
-**Shipped state, checked 2026-11-30: 4.99.0.** Tasks (41a): a Tasks menu
+**Shipped state, checked 2026-12-01: 4.100.0.** Tasks has four engines:
+Boltz-2, ESMFold v1 (transformers), OpenFold3 0.5.1 and LocalFold in the
+browser (import of its Download All zip). Each of the first three installs
+into its own environment on Python 3.13 (Install... in the window,
+`./install --engines`, `python -m pymol.tasks.install`); Boltz 2.2.1 runs
+there with five pins moved. The PAE picture is built once per result.
+Suite: 1258 passed, 226 skipped.
+
+At 4.99.0, Tasks (41a): a Tasks menu
 between Setting and Scene and a Tasks button after Presets open the Tasks
 window. Predict Structure... folds proteins, complexes and proteins with
 ligands with Boltz-2, installed by the user in its own environment and run
@@ -133,6 +141,7 @@ since 4.97.0, the unsigned per-user installer (answer 137 A); signing
 | 4.98.0 | Movie button moved from the action toolbar to the row under the object list, after SEQ; the row fills its width, the mouse mode button taking the spare width (a request, step 32). |
 | 4.98.1 | Build: the core as a Pyodide wheel (Emscripten, WebGL 2, GLSL ES 3.00 shaders); CI job `build-Pyodide` with a Node smoke test; the wheel joins the release (40b). |
 | 4.98.2 | No feature on desktops: in WebGL 2 spheres, surfaces and labels draw; the surface transparency sort takes the shaders' matrix instead of asking GL (40b). |
+| 4.100.0 | Tasks engines (41b, 41d, 41e): ESMFold v1, OpenFold3, LocalFold in the browser with Import Result...; Install... and `--engines` set engines up on Python 3.13; the PAE picture built once. |
 | 4.99.0 | Tasks (41a): menu Tasks and a Tasks button; Predict Structure... with Boltz-2 in its own environment, alignment files, a consented ColabFold search or none; Runs page with Cancel, scores and PAE; results as `boltz_<name>` colored by pLDDT. |
 
 Of the ten features requested on 2026-11-20, all ten have a working

@@ -2,6 +2,21 @@
 
 [Roadmap](../../PLAN.md) · requested and researched **2026-11-30**
 
+**41b, 41d, 41e shipped 2026-12-01 in 4.100.0.** On the user's request
+the folding slices came before 41c: LocalFold in the browser with import
+of its Download All zip, ESMFold v1 through transformers, and OpenFold3
+0.5.1 in place of the AlphaFold 2 OpenFold (question 148: that one has no
+PyPI package and needs a CUDA build). The user asked for engines that
+install and run on Python 3.13: `python -m pymol.tasks.install` makes one
+venv per engine with pymolish's Python; Boltz 2.2.1 runs there with five
+pins moved and gave the same structure as on 3.12. Measured: Boltz,
+OpenFold3 and ESMFold against 1UBQ and 1STP (0.42 to 0.89 Å with an
+alignment; OpenFold3 without one 4.5 Å), times 40 to 88 s, GPU peaks,
+install times, and the Runs page (2.1 s per refresh before, 0.1 ms after
+for an 8,211-token PAE). LocalFold ran only in headless Chrome on the CPU.
+Left out: 41f (about 1 TB of databases, 203 GB free here), Windows and
+macOS engine trials, CPU runs.
+
 **41a shipped 2026-11-30 in 4.99.0.** Tasks menu and button, the Tasks
 window with Prediction and Runs, Boltz-2 2.2.1 run from its own
 environment. Measured on the RTX 5070 Laptop GPU (8 GB): ubiquitin with
