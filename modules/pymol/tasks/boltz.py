@@ -9,7 +9,6 @@ sequences, or are left out on purpose (single-sequence mode).
 """
 
 import csv
-import datetime
 import hashlib
 import json
 import os
@@ -20,8 +19,12 @@ from pathlib import Path
 from pymol import CmdException
 from pymol import sequence as sequences
 
-from . import new_run, run_process, save_record
+from . import _now, installed, installed_program, new_run, save_record
+from . import run as run_job
 
+NAME = "Boltz-2"
+DOWNLOAD = "about 6 GB from huggingface.co and model-gateway.boltz.bio"
+LIGANDS = COMPLEX = True
 SERVER = "https://api.colabfold.com"  # Boltz's default --msa_server_url
 AMINO = frozenset("ACDEFGHIKLMNPQRSTVWY")
 CHAIN_IDS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -29,22 +32,10 @@ MSA_MODES = ("files", "server", "none")
 
 
 def executable(path=""):
-    """The boltz program: the path given, or boltz on PATH; None if neither
-    is a file."""
-    path = path or shutil.which("boltz") or ""
-    return path if path and os.path.isfile(path) else None
-
-
-def installed(program, package):
-    """Version of a package in the environment of the program, read from
-    its dist-info folder (no process is started); None if it is not there."""
-    venv = Path(program).resolve().parent.parent
-    for info in [
-        *venv.glob("lib/python*/site-packages/%s-*.dist-info" % package),
-        *venv.glob("Lib/site-packages/%s-*.dist-info" % package),
-    ]:
-        return info.name[len(package) + 1 : -len(".dist-info")]
-    return None
+    """The boltz program: the path given, boltz on PATH, or the one that
+    `python -m pymol.tasks.install boltz` installed; None if none is a file."""
+    path = path or shutil.which("boltz") or installed_program("boltz", "boltz")
+    return path if os.path.isfile(path) else None
 
 
 def version(program):
@@ -257,7 +248,7 @@ def prepare(
         # compute capability 8; elsewhere it would fail without them
         args.append("--no_kernels")
     record = {
-        "engine": "Boltz-2",
+        "engine": NAME,
         "program": str(program),
         "version": version(program),
         "name": name,
@@ -278,33 +269,8 @@ def prepare(
 
 
 def run(folder, record, cancel=None):
-    """Run a prepared prediction (in a worker thread). Returns the record,
-    also saved as run.json: status done, failed or cancelled."""
-    cancel = cancel or threading.Event()
-    record.update(status="running", started=_now())
-    save_record(folder, record)
-    try:
-        code = run_process(record["command"], Path(folder, "log.txt"), cancel)
-    except CmdException as exc:
-        code, record["error"] = -1, str(exc)
-    found = results(folder)
-    record["results"] = found
-    missing = [j for j in record["jobs"] if j not in {r["name"] for r in found}]
-    if code is None:
-        record["status"] = "cancelled"
-    elif code or missing:
-        record["status"] = "failed"
-        record.setdefault(
-            "error",
-            "boltz exited with code %d" % code
-            if code
-            else "no structure for %s" % ", ".join(missing),
-        )
-    else:
-        record["status"] = "done"
-    record["finished"] = _now()
-    save_record(folder, record)
-    return record
+    """Run a prepared prediction; see tasks.run."""
+    return run_job(folder, record, results, cancel or threading.Event())
 
 
 def results(folder):
@@ -334,7 +300,3 @@ def results(folder):
             }
         )
     return found
-
-
-def _now():
-    return datetime.datetime.now().astimezone().isoformat(timespec="seconds")

@@ -11,7 +11,7 @@ Local files need nothing extra; every download needs an internet connection.
 [Get a PDB entry](#get-an-entry-from-the-pdb) ·
 [By UniProt](#get-all-structures-of-one-protein-uniprot) ·
 [Predicted structure](#get-a-predicted-structure) ·
-[Predict with Boltz-2](#predict-a-structure-with-boltz-2) ·
+[Predict a structure](#predict-a-structure) ·
 [Downloads](#what-a-download-contacts) ·
 [Names and groups](#names-and-groups) ·
 [Objects panel](#the-objects-panel) ·
@@ -182,31 +182,46 @@ estimate, not a measurement.
 - An accession that AlphaFold DB does not have is folded by ESMFold from its
   UniProt sequence.
 
-## Predict a structure with Boltz-2
+## Predict a structure
 
 **Tasks > Predict Structure...** (also the **Tasks** button in the toolbar)
 folds a protein, a complex of several chains, or proteins with small
-molecules on this computer with [Boltz-2](https://github.com/jwohlwend/boltz).
-Boltz-2 is not part of pymolish: it runs from its own Python environment and
-needs an NVIDIA graphics card.
+molecules. Choose the **Engine**:
 
-**Install Boltz-2 once.** Tried on Linux (WSL2) with an RTX 5070 Laptop GPU
-(8 GB) and boltz 2.2.1, which needs Python 3.10 to 3.12:
+| Engine | Folds | Alignment | Model files | Runs |
+| --- | --- | --- | --- | --- |
+| [Boltz-2](https://github.com/jwohlwend/boltz) 2.2.1 | proteins, complexes, ligands | files, ColabFold server or none | 6.2 GB download, 7.6 GB unpacked | on this computer, NVIDIA card |
+| ESMFold v1 ([Meta's weights](https://huggingface.co/facebook/esmfold_v1) through transformers) | one protein chain at a time | none (it needs none) | 8.4 GB | on this computer, NVIDIA card, about 12 GB of RAM |
+| [OpenFold3](https://github.com/aqlaboratory/openfold-3) 0.5.1 (an AlphaFold 3 reproduction; not the older OpenFold) | proteins, complexes, ligands | A3M files, ColabFold server or none | 2.3 GB | on this computer, NVIDIA card |
+| [LocalFold](https://localfold.org) | what its page offers | chosen on its page | fetched by the page | in your browser on WebGPU |
 
-```
-uv venv ~/boltz --python 3.12
-uv pip install --python ~/boltz/bin/python --torch-backend=cu128 boltz==2.2.1
-```
+### Install an engine
 
-`cu128` is the PyTorch build for CUDA 12.8 that ran here (an RTX 50 card
-needs at least that); `--torch-backend=auto` lets uv choose one for your
-card and driver.
+Each engine lives in its own environment beside pymolish (in
+`~/.local/share/pymolish-studio/engines`, on Windows
+`%LOCALAPPDATA%\pymolish-studio\engines`, on macOS
+`~/Library/Application Support/pymolish-studio/engines`), made with the same
+Python 3.13 as pymolish, and pymolish finds it there. Three ways:
 
-Then choose `~/boltz/bin/boltz` with **Choose...** next to *Boltz-2 program*,
-or put it on `PATH`. Under the field the window says whether it found the
-program and its model files. The first prediction downloads the model files
-(about 6.2 GB, 7.6 GB on disk once unpacked; about ten minutes here) into `~/.boltz` (or the folder in `BOLTZ_CACHE`); the
-window asks before that run.
+- In the window: choose the engine; if it is missing, **Install...** sets it
+  up after you agree (PyTorch for NVIDIA cards, about 4 GB, then the model
+  files). The install runs on the Runs page with its log and **Cancel**.
+  This needs pymolish installed with pip or `./install`, not the bundle.
+- `./install` and `install.cmd` ask about each engine, or take
+  `--engines=boltz,esmfold,openfold3`.
+- By hand: `python -m pymol.tasks.install boltz esmfold openfold3`, with the
+  Python of pymolish.
+
+Boltz-2 2.2.1 itself declares Python up to 3.12; the installer moves five of
+its pinned packages (numpy, scipy, dm-tree, biopython, gemmi) to versions
+with Python 3.13 builds. With the same input and seed it predicted the same
+structure as in Python 3.12: equal scores, 0.000 Å between the two. An
+interrupted install starts over the next time; a finished one is kept.
+
+You can also point **Program** at an engine you installed yourself
+(`boltz`, the Python of an ESMFold environment, `run_openfold`).
+
+### Predict
 
 1. **Sequences:** paste a protein sequence, or FASTA with one record per
    chain. **Import FASTA...** reads a file; **From a loaded chain** copies a
@@ -215,50 +230,82 @@ window asks before that run.
    accepted; correct an `X` or a modified residue first.
 2. With several sequences choose **One complex** or **Each sequence
    separately** (each one with the ligands). A record given twice is two
-   copies of that chain.
-3. **Ligands** (optional): one per line, a SMILES or `CCD:ATP` for a
-   component of the PDB's chemical component dictionary. **Add from
+   copies of that chain. ESMFold folds each sequence separately.
+3. **Ligands** (Boltz-2 and OpenFold3): one per line, a SMILES or `CCD:ATP`
+   for a component of the PDB's chemical component dictionary. **Add from
    SDF/MOL...** turns a file into a SMILES with its stereochemistry and
    charges (needs `pip install 'pymolish[chem]'`).
 4. **Alignment:**
-   - **Alignment files (A3M):** one file per different chain; the first
-     sequence of each file must be that chain. Nothing is sent anywhere.
-   - **ColabFold server:** Boltz-2 sends the protein sequences to
-     `api.colabfold.com`, a public server, for the search. Before the run a
-     window lists exactly what is sent; **Send sequences** starts it, **Use
-     my alignment** switches to files, **Cancel** sends nothing. Every run
-     asks again. A sequence that was sent cannot be taken back.
+   - **Alignment files:** one file per different chain; the first sequence
+     of each file must be that chain. A3M, or for Boltz-2 also the CSV that
+     a Boltz server run saves. Nothing is sent anywhere.
+   - **ColabFold server:** the protein sequences go to `api.colabfold.com`,
+     a public server, for the search. Before the run a window lists exactly
+     what is sent; **Send sequences** starts it, **Use my alignment**
+     switches to files, **Cancel** sends nothing. Every run asks again. A
+     sequence that was sent cannot be taken back.
    - **None:** single-sequence mode, usually less accurate for natural
      proteins.
 5. **Predict.** The **Runs** page shows the state, the time, the last line
    of the log, the whole log and **Cancel**. The window can be closed; the
    run goes on. Quitting pymolish while it runs asks whether to stop it.
 
-When the run is done the best model is loaded as `boltz_<name>`, colored by
-pLDDT as in [Get a predicted structure](#get-a-predicted-structure). The Runs
-page lists Boltz's scores (confidence, pLDDT, pTM, ipTM, on Boltz's scale of
-0 to 1) and draws the predicted aligned error (PAE): green for 0 Å, white
-for 30 Å or more, black lines between chains. **Load Result** loads it again
-as a new object; **Open Earlier Run...** shows a run of an earlier session.
+When the run is done the best model is loaded as `<engine>_<name>`, colored
+by pLDDT as in [Get a predicted structure](#get-a-predicted-structure). The
+Runs page lists the engine's own scores on its own scale (Boltz-2: 0 to 1;
+pLDDT of ESMFold, OpenFold3 and LocalFold: 0 to 100) and draws the predicted
+aligned error (PAE): green for 0 Å, white for 30 Å or more, black lines
+between chains. **Load Result** loads it again as a new object; **Open
+Earlier Run...** shows a run of an earlier session.
+
+### LocalFold in the browser
+
+Choose **LocalFold (browser)** and press **Copy Input and Open LocalFold**:
+the sequences go to the clipboard as FASTA and localfold.org opens in your
+browser. Nothing goes into the address. Paste them into its sequence box,
+add ligands there, choose its alignment (Single sequence sends nothing; its
+search sends the sequences to `api.colabfold.com`) and fold. Tasks cannot
+follow or stop that. Then press **Download All** there and **Import
+Result...** here with the `.zip` (a `.pdb` or `.cif` works too). The archive
+is checked before it is unpacked: a file name that would land outside the
+run folder, or a link, refuses the whole archive. Its README names the
+model that ran.
+
+### Run folders
 
 Each run has its own folder under the output folder (default
-`~/pymolish-tasks`): `input/` with the files Boltz-2 read and copies of your
-alignments, `log.txt`, `output/` with everything Boltz-2 wrote, and
-`run.json` with the program, its version, the inputs, the alignment source,
-your agreement to send (if any), the seed, the command and the outcome.
+`~/pymolish-tasks`): the inputs, copies of your alignments, `log.txt`,
+`output/` with everything the engine wrote, and `run.json` with the program,
+its version, the inputs, the alignment source, your agreement to send (if
+any), the seed, the command and the outcome.
 
-Measured here, RTX 5070 Laptop GPU with 8 GB, each run from start to the
-loaded model: ubiquitin (76 residues) with the server search 72 s; two
-copies of it from an alignment file 62 to 67 s; streptavidin (121
-residues) with biotin and ethylene glycol 64 s. The two copies took 7.6 of
-the card's 8 GB, so larger complexes may not fit on such a card; Boltz-2
-then stops and the log says why. **Cancel** stopped a run in 3 s.
+### Measured here
 
-A prediction is a model, not a measurement. Boltz's scores are its own
-estimate and cannot be compared with the scores of another method. Not yet
-possible: DNA and RNA, modified residues, affinity prediction, running on
-the CPU, alignments searched on this computer. One prediction runs at a
-time.
+RTX 5070 Laptop GPU (8 GB), WSL2, each run from start to the loaded model:
+
+| Input | Engine | Time | Compared with the crystal structure |
+| --- | --- | --- | --- |
+| ubiquitin (76 residues), server alignment | Boltz-2 | 64 s | 0.51 Å from 1UBQ (Cα) |
+| streptavidin (121 residues) with biotin and ethylene glycol, server alignment | Boltz-2 | 88 s | protein 0.48 Å, biotin 0.89 Å from 1STP |
+| the same | OpenFold3 | 74 s | protein 0.42 Å, biotin 0.43 Å |
+| ubiquitin | ESMFold v1 | 40 s | 0.53 Å over 73 residues |
+| two ubiquitins, no alignment | OpenFold3 | 53 s | 4.5 Å per chain: without an alignment it is poor |
+| ubiquitin, single sequence, AlphaFold 2 | LocalFold in headless Chrome on the CPU (no GPU there) | 248 s | 1.93 Å over the 38 residues that match |
+
+GPU memory at the peak: Boltz-2 7.6 of 8 GB for two ubiquitins (larger
+complexes may not fit such a card; the log then says why), OpenFold3 2.2 GB
+for ubiquitin, ESMFold 0.3 GB above the desktop (its weights move to the GPU
+one layer at a time) but 12.3 GB of RAM while it loads. Once, right after
+WSL restarted, Boltz-2 stopped with "CUDA out of memory" while 6.5 GB were
+free; the same run worked the next time.
+
+**Cancel** stopped a Boltz-2 run in 3 s with no process left. While a
+prediction ran, the window never paused longer than 42 ms.
+
+A prediction is a model, not a measurement. Each engine's scores are its own
+estimate and cannot be compared with another engine's. Not yet possible:
+DNA and RNA, modified residues, affinity prediction, running on the CPU,
+alignments searched on this computer. One prediction runs at a time.
 
 ## What a download contacts
 
@@ -268,7 +315,7 @@ time.
 | `list_uniprot_structures`, `fetch_by_uniprot` | `rest.uniprot.org`, then as `fetch` |
 | `fetch_uniprot_ligands` | `rest.uniprot.org`, `data.rcsb.org`, `files.rcsb.org` |
 | `fetch_fold` | `alphafold.ebi.ac.uk`; for a sequence `api.esmatlas.com` (and `rest.uniprot.org` to look one up) |
-| Tasks > Predict Structure... | Only with the ColabFold alignment and your yes: `api.colabfold.com` (the protein sequences). The first run: `huggingface.co` and `model-gateway.boltz.bio` (model files, nothing of yours). |
+| Tasks > Predict Structure... | Only with the ColabFold alignment and your yes: `api.colabfold.com` (the protein sequences). Installing an engine: `pypi.org`, `download.pytorch.org`, and for the model files `huggingface.co`, `model-gateway.boltz.bio` or OpenFold3's AWS bucket (nothing of yours). LocalFold: whatever its page does, in your browser. |
 
 A UniProt or prediction request that gets no answer within two minutes ends
 with an error.

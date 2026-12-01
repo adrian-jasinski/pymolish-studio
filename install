@@ -8,20 +8,27 @@ dry_run=false
 yes=false
 extras_set=false
 extras=
+engines_set=false
+engines=
 for arg in "$@"; do
     case "$arg" in
         --dry-run) dry_run=true ;;
         --yes) yes=true ;;
         --extras=*) extras=${arg#*=}; extras_set=true ;;
+        --engines=*) engines=${arg#*=}; engines_set=true ;;
         --help|-h)
-            echo 'Usage: ./install [--dry-run] [--yes] [--extras=chem,fix,ai]'
-            echo 'Core only: --extras= ; --yes accepts required setup, not optional extras.'
+            echo 'Usage: ./install [--dry-run] [--yes] [--extras=chem,fix,ai] [--engines=boltz,esmfold,openfold3]'
+            echo 'Core only: --extras= ; --yes accepts required setup, not optional extras or engines.'
+            echo 'Engines are the folding programs of Tasks, each in its own environment.'
             exit 0 ;;
         *) echo "Unknown option: $arg (see --help)" >&2; exit 2 ;;
     esac
 done
 if [[ ! "$extras" =~ ^((chem|fix|ai)(,(chem|fix|ai))*)?$ ]]; then
     echo 'Extras must be chem,fix,ai or empty.' >&2; exit 2
+fi
+if [[ ! "$engines" =~ ^((boltz|esmfold|openfold3)(,(boltz|esmfold|openfold3))*)?$ ]]; then
+    echo 'Engines must be boltz,esmfold,openfold3 or empty.' >&2; exit 2
 fi
 
 run() {
@@ -175,6 +182,17 @@ if [[ -n "$extras" ]]; then target=".[$extras]"; fi
 run "${runner[@]}" -m pip install --config-settings json=True --config-settings use-msgpackc=c++11 "$target"
 run "${runner[@]}" -m pip check
 run "${runner[@]}" -c "import pymol2; from pymol.Qt import QtWidgets; p = pymol2.PyMOL(); p.start(); p.cmd.fragment('gly'); assert p.cmd.count_atoms() > 0; p.stop()"
+if ! "$engines_set" && ! "$yes" && ! "$dry_run"; then
+    for engine in 'boltz Boltz-2 6' 'esmfold ESMFold 8.4' 'openfold3 OpenFold3 2'; do
+        set -- $engine
+        if confirm "Install $2 for Tasks > Predict Structure? Own environment: PyTorch for NVIDIA cards (about 4 GB) and model files (about $3 GB)."; then
+            engines+="${engines:+,}$1"
+        fi
+    done
+fi
+if [[ -n "$engines" ]]; then
+    run "${runner[@]}" -m pymol.tasks.install ${engines//,/ }
+fi
 if "$dry_run"; then
     echo 'Preview only; nothing installed. After installation, launch with:'
 else

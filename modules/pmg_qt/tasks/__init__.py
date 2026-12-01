@@ -6,20 +6,28 @@ window does not stop it.
 
 import html
 import json
+import sys
 import threading
 import time
 from pathlib import Path
 
-from pymol import CmdException, sequence
+from pymol import CmdException, sequence, tasks
 from pymol.Qt import QtCore, QtGui, QtWidgets
 from pymol.Qt.utils import AsyncFunc, getMonospaceFont
-from pymol.tasks import boltz, log_tail
+from pymol.tasks import boltz, esmfold, localfold, log_tail, openfold3
 
 Qt = QtCore.Qt
 DOCS = (
     "https://github.com/adrian-jasinski/pymolish-studio/blob/master/"
-    "docs/structures.md#predict-a-structure-with-boltz-2"
+    "docs/structures.md#predict-a-structure"
 )
+ENGINES = {  # the Engine list: label -> adapter
+    "Boltz-2": boltz,
+    "ESMFold v1": esmfold,
+    "OpenFold3": openfold3,
+    "LocalFold (browser)": localfold,
+}
+ADAPTERS = {e.NAME: e for e in ENGINES.values()}  # run.json "engine" -> adapter
 MSA_LABELS = (  # in the order of boltz.MSA_MODES
     "Alignment files (A3M or CSV): nothing is sent",
     "Search on the ColabFold server: sends the sequences",
@@ -28,12 +36,18 @@ MSA_LABELS = (  # in the order of boltz.MSA_MODES
 MSA_NOTES = (
     "One file per different chain; its first sequence must be that chain.",
     "You see what is sent, and to where, before anything leaves this computer.",
-    "Without an alignment Boltz-2 usually predicts natural proteins less well.",
+    "Without an alignment, natural proteins are usually predicted less well.",
 )
 PAE_MAX = 30.0  # Å: white in the PAE picture, 0 is green
-SCORES = (  # Boltz's confidence JSON, 0 to 1
+PAE_SIDE = 180  # pixels
+SCORES = (  # keys of the engines' confidence files, on their own scales
     ("confidence_score", "confidence"),
+    ("ranking_score", "ranking"),
+    ("sample_ranking_score", "ranking"),
     ("complex_plddt", "pLDDT"),
+    ("mean_plddt", "pLDDT"),
+    ("avg_plddt", "pLDDT"),
+    ("plddt", "pLDDT"),
     ("ptm", "pTM"),
     ("iptm", "ipTM"),
 )
@@ -50,10 +64,12 @@ class TasksWindow:
         self.worker = None
         self.cancel = threading.Event()
         self.msa_files = []
+        self.chosen = None  # (together, alignment) while an engine forces them
         self.timer = QtCore.QTimer(self.dialog, interval=1000)
         self.timer.timeout.connect(self.show_run)
 
-        form.program.setText(self.settings.value("tasks/boltz", ""))
+        form.engine.addItems(list(ENGINES))
+        form.engine.setCurrentText(self.settings.value("tasks/engine", "Boltz-2"))
         form.output.setText(
             self.settings.value("tasks/output", str(Path.home() / "pymolish-tasks"))
         )
@@ -62,7 +78,10 @@ class TasksWindow:
         form.fromStructure.setMenu(QtWidgets.QMenu(form.fromStructure))
         form.fromStructure.menu().aboutToShow.connect(self.fill_chains)
 
+        form.engine.currentTextChanged.connect(self.show_engine)
         form.program.textChanged.connect(self.show_program)
+        form.install.clicked.connect(self.install)
+        form.importResult.clicked.connect(self.import_result)
         form.chooseProgram.clicked.connect(self.choose_program)
         form.importFasta.clicked.connect(self.import_fasta)
         form.importLigand.clicked.connect(self.import_ligand)
@@ -79,10 +98,9 @@ class TasksWindow:
             )
         )
         form.openRun.clicked.connect(self.open_run)
-        self.show_program()
-        self.show_msa()
+        self.show_engine()
         self.show_run()
-        self.dialog.resize(640, 640)
+        self.dialog.resize(640, 680)
 
     def show(self, page=0):
         self.form.pages.setCurrentIndex(page)
@@ -92,29 +110,133 @@ class TasksWindow:
 
     # Prediction page
 
+    def engine(self):
+        return ENGINES[self.form.engine.currentText()]
+
+    def key(self):
+        """The engine's name for settings and for pymol.tasks.install."""
+        return self.engine().__name__.rsplit(".", 1)[-1]
+
+    def show_engine(self):
+        """Fields the engine cannot use are off, with the reason as tooltip."""
+        form, engine = self.form, self.engine()
+        self.settings.setValue("tasks/engine", form.engine.currentText())
+        browser = engine is localfold
+        for widget in (form.label_program, form.program, form.chooseProgram):
+            widget.setVisible(not browser)
+        form.importResult.setVisible(browser)
+        form.predict.setText("Copy Input and Open LocalFold" if browser else "&Predict")
+        ligands = not browser and engine.LIGANDS
+        for widget in (form.ligands, form.importLigand):
+            widget.setEnabled(ligands)
+            widget.setToolTip(
+                ""
+                if ligands
+                else "Add ligands on the LocalFold page"
+                if browser
+                else "%s folds proteins only" % engine.NAME
+            )
+        # what an engine forces is undone for the next engine that can do all
+        modes = () if browser else engine.MSA_MODES
+        if not browser and engine.COMPLEX and len(modes) == len(boltz.MSA_MODES):
+            if self.chosen:
+                form.together.setChecked(self.chosen[0])
+                form.separate.setChecked(not self.chosen[0])
+                form.msa.setCurrentIndex(self.chosen[1])
+                self.chosen = None
+        elif self.chosen is None:
+            self.chosen = (form.together.isChecked(), form.msa.currentIndex())
+        if not browser and not engine.COMPLEX:
+            form.separate.setChecked(True)
+        form.together.setEnabled(not browser and engine.COMPLEX)
+        form.separate.setEnabled(not browser)
+        if modes and boltz.MSA_MODES[form.msa.currentIndex()] not in modes:
+            form.msa.setCurrentIndex(boltz.MSA_MODES.index(modes[0]))
+        form.msa.setEnabled(len(modes) > 1)
+        form.seed.setEnabled(not browser and engine is not esmfold)
+        with QtCore.QSignalBlocker(form.program):
+            form.program.setText(
+                "" if browser else self.settings.value("tasks/" + self.key(), "")
+            )
+        self.show_msa()
+        self.show_program()
+
     def show_program(self):
         """Installed or not, model files there or not. Only file checks:
         opening the window starts no process and contacts nothing."""
-        text = self.form.program.text().strip()
-        program = boltz.executable(text)
-        self.settings.setValue("tasks/boltz", text)
+        form, engine = self.form, self.engine()
+        form.install.setVisible(False)
+        if engine is localfold:
+            form.programStatus.setText(
+                'Folds in your web browser on <a href="%s">%s</a> (WebGPU: '
+                "Chrome or Edge 113+, Safari 18+); Tasks cannot follow or stop "
+                "it. Its own alignment search sends the sequences to "
+                "api.colabfold.com; Single sequence sends nothing."
+                % (localfold.URL, localfold.URL)
+            )
+            form.predict.setEnabled(True)
+            return
+        text = form.program.text().strip()
+        program = engine.executable(text)
+        self.settings.setValue("tasks/" + self.key(), text)
         if not program:
             status = (
-                "Not installed%s. Boltz-2 runs from its own Python environment: "
+                "%s is not installed%s. It runs from its own environment: "
+                "Install... sets one up, or see "
                 '<a href="%s">how to install it</a>.'
-                % (" at this path" if text else " (no boltz on PATH)", DOCS)
+                % (engine.NAME, " at this path" if text else "", DOCS)
             )
+            form.install.setVisible(not text)
+            form.install.setEnabled(
+                not getattr(sys, "frozen", False) and not self.running()
+            )
+            if getattr(sys, "frozen", False):
+                form.install.setToolTip("Not from this bundle: see the instructions")
         else:
-            status = "Boltz %s, %s. " % (boltz.version(program), html.escape(program))
-            if boltz.weights_present():
-                status += "Model files found in %s." % html.escape(str(boltz.cache()))
+            status = "%s %s, %s. " % (
+                engine.NAME,
+                html.escape(engine.version(program)),
+                html.escape(program),
+            )
+            if engine.weights_present():
+                status += "Model files found in %s." % html.escape(str(engine.cache()))
             else:
-                status += (
-                    "Model files missing: the first run downloads about 6 GB "
-                    "to %s." % html.escape(str(boltz.cache()))
+                status += "Model files missing: the first run downloads %s." % (
+                    engine.DOWNLOAD
                 )
-        self.form.programStatus.setText(status)
-        self.form.predict.setEnabled(bool(program) and not self.running())
+        form.programStatus.setText(status)
+        form.predict.setEnabled(bool(program) and not self.running())
+
+    def install(self):
+        """python -m pymol.tasks.install <engine>, as a run on the Runs page."""
+        engine, key = self.engine(), self.key()
+        answer = QtWidgets.QMessageBox.question(
+            self.dialog,
+            "Install %s?" % engine.NAME,
+            "This sets up %s in its own environment in %s: PyTorch for NVIDIA "
+            "cards (about 4 GB) from download.pytorch.org and pypi.org, then "
+            "the model files, %s. It can take half an hour."
+            % (engine.NAME, tasks.engines_dir() / key, engine.DOWNLOAD),
+        )
+        if answer != QtWidgets.QMessageBox.StandardButton.Yes:
+            return
+        try:
+            folder = tasks.new_run(self.form.output.text(), "install_" + key)
+        except (CmdException, OSError) as exc:
+            self.form.predictStatus.setText(str(exc))
+            return
+        record = {
+            "engine": "install",
+            "name": "Install " + engine.NAME,
+            "status": "prepared",
+            "jobs": [],
+            "command": [sys.executable, "-m", "pymol.tasks.install", key],
+        }
+        self.start(
+            folder,
+            record,
+            lambda: tasks.run(folder, record, lambda _: [], self.cancel),
+        )
 
     def choose_program(self):
         name, _ = QtWidgets.QFileDialog.getOpenFileName(
@@ -176,7 +298,11 @@ class TasksWindow:
     def show_msa(self):
         index = self.form.msa.currentIndex()
         note = MSA_NOTES[index]
-        if index == 0 and self.msa_files:
+        if self.engine() is localfold:
+            note = "Chosen on the LocalFold page."
+        elif self.engine() is esmfold:
+            note = "ESMFold needs no alignment: its language model reads the sequence."
+        elif index == 0 and self.msa_files:
             note = "Chosen: " + ", ".join(
                 html.escape(Path(p).name) for p in self.msa_files
             )
@@ -234,39 +360,39 @@ class TasksWindow:
         }
 
     def predict(self):
-        form = self.form
+        form, engine = self.form, self.engine()
         if self.running():
             return
+        if engine is localfold:
+            return self.open_localfold()
         name = form.name.text().strip() or "prediction"
         msa = boltz.MSA_MODES[form.msa.currentIndex()]
         together = form.together.isChecked()
         seed = form.seed.value()
         try:
-            program = boltz.executable(form.program.text().strip())
+            program = engine.executable(form.program.text().strip())
             if not program:
-                raise CmdException("Boltz-2 is not installed")
+                raise CmdException("%s is not installed" % engine.NAME)
             chains = boltz.read_chains(form.sequences.toPlainText())
             ligands = boltz.read_ligands(form.ligands.toPlainText())
             consent = None
             if msa == "server":
-                job_list = boltz.jobs(name, chains, ligands, together)
-                consent = self.ask_consent(boltz.protein_sequences(job_list))
+                consent = self.ask_consent(sorted({s for _, s in chains}))
                 if consent is None:
                     form.predictStatus.setText("Nothing was sent.")
                     return
-            if not boltz.weights_present():
+            if not engine.weights_present():
                 answer = QtWidgets.QMessageBox.question(
                     self.dialog,
                     "Download the model files?",
-                    "Boltz-2 downloads its model and molecule files (about "
-                    "6 GB) from huggingface.co and model-gateway.boltz.bio "
-                    "to %s before this first run. Nothing of your input is "
-                    "sent for that." % boltz.cache(),
+                    "%s downloads its model files (%s) to %s before this "
+                    "first run. Nothing of your input is sent for that."
+                    % (engine.NAME, engine.DOWNLOAD, engine.cache()),
                 )
                 if answer != QtWidgets.QMessageBox.StandardButton.Yes:
                     return
             self.settings.setValue("tasks/output", form.output.text())
-            folder, record = boltz.prepare(
+            folder, record = engine.prepare(
                 form.output.text(),
                 name,
                 program,
@@ -282,7 +408,43 @@ class TasksWindow:
             form.predictStatus.setText(str(exc))
             return
         form.predictStatus.setText("")
-        self.start(folder, record)
+        self.start(folder, record, lambda: engine.run(folder, record, self.cancel))
+
+    def open_localfold(self):
+        """The input on the clipboard, the page in the browser; never the
+        sequences in the address."""
+        try:
+            chains = boltz.read_chains(self.form.sequences.toPlainText())
+        except CmdException as exc:
+            self.form.predictStatus.setText(str(exc))
+            return
+        QtWidgets.QApplication.clipboard().setText(localfold.fasta(chains))
+        QtGui.QDesktopServices.openUrl(QtCore.QUrl(localfold.URL))
+        self.form.predictStatus.setText(
+            "The sequences are on the clipboard: paste them into LocalFold's "
+            "sequence box, add ligands there, fold, press Download All, then "
+            "Import Result... here."
+        )
+
+    def import_result(self):
+        name, _ = QtWidgets.QFileDialog.getOpenFileName(
+            self.dialog,
+            "Import a LocalFold result",
+            str(Path.home() / "Downloads"),
+            "LocalFold result (*.zip *.pdb *.cif)",
+        )
+        if not name:
+            return
+        try:
+            folder, record = localfold.import_result(name, self.form.output.text())
+        except (CmdException, OSError) as exc:
+            self.form.predictStatus.setText(str(exc))
+            return
+        run = self.add_run(folder, record)
+        self.form.pages.setCurrentIndex(1)
+        if record["status"] == "done":
+            self.load(run)
+        self.show_run()
 
     def close_ok(self, close):
         """Before quitting: False while a prediction runs. Asks whether to
@@ -318,13 +480,13 @@ class TasksWindow:
         self.form.runs.setCurrentRow(len(self.runs) - 1)
         return run
 
-    def start(self, folder, record):
+    def start(self, folder, record, job):
+        """job() runs in a worker thread and returns the finished record."""
         run = self.add_run(folder, record)
         run["started"] = time.monotonic()
         self.cancel.clear()
         self.worker = AsyncFunc(
-            lambda: boltz.run(folder, record, self.cancel),
-            finishslot=lambda result: self.finished(run, *result),
+            job, finishslot=lambda result: self.finished(run, *result)
         )
         self.worker()
         self.form.predict.setEnabled(False)
@@ -344,13 +506,15 @@ class TasksWindow:
 
     def load(self, run):
         """Each prediction of a run into a new object, colored by pLDDT,
-        which Boltz writes into the B-factor column (0 to 100)."""
+        which every engine here writes into the B-factor column (0 to 100)."""
         from pymol.fetching import color_plddt
 
-        if not run:
+        adapter = run and ADAPTERS.get(run["record"].get("engine"))
+        if not adapter:
             return
-        for result in boltz.results(run["folder"]):
-            name = self.cmd.get_unused_name("boltz_" + result["name"], 0)
+        prefix = adapter.__name__.rsplit(".", 1)[-1]
+        for result in adapter.results(run["folder"]):
+            name = self.cmd.get_unused_name("%s_%s" % (prefix, result["name"]), 0)
             self.cmd.load(result["structure"], name)
             if self.cmd.count_atoms(name):
                 color_plddt(name, _self=self.cmd)
@@ -370,7 +534,8 @@ class TasksWindow:
             return
         if record.get("status") in ("prepared", "running"):
             record["status"] = "not finished (interrupted?)"
-        record["results"] = boltz.results(folder)
+        adapter = ADAPTERS.get(record.get("engine"))
+        record["results"] = adapter.results(folder) if adapter else []
         self.add_run(Path(folder), record)
         self.show_run()
 
@@ -411,12 +576,13 @@ def _elapsed(run):
 
 def _info(run, log):
     record = run["record"]
+    engine = record.get("engine", "?")
     lines = [
-        "<b>%s</b> (%s, Boltz %s), %s"
+        "<b>%s</b> (%s %s), %s"
         % (
             html.escape(record["name"]),
-            "one complex" if record.get("together") else "each sequence separately",
-            html.escape(record.get("version", "?")),
+            html.escape(engine),
+            html.escape(record.get("version", "")),
             html.escape(record["status"]),
         )
     ]
@@ -424,15 +590,22 @@ def _info(run, log):
         stage = next((l for l in reversed(log.splitlines()) if l.strip()), "starting")
         lines.append("Now: " + html.escape(stage[:120]))
     msa = record.get("msa")
-    lines.append(
-        "Alignment: "
-        + {
-            "files": "your files",
-            "server": "searched on %s (you agreed at %s)"
-            % (boltz.SERVER, (record.get("consent") or {}).get("time", "?")),
-            "none": "none (single-sequence mode)",
-        }.get(msa, "?")
-    )
+    if record.get("external"):
+        lines.append("Folded in the browser, then imported; its README says what ran.")
+    elif engine in ADAPTERS:
+        lines.append(
+            "One complex" if record.get("together") else "Each sequence separately"
+        )
+    if engine in ADAPTERS and not record.get("external"):
+        lines.append(
+            "Alignment: "
+            + {
+                "files": "your files",
+                "server": "searched on %s (you agreed at %s)"
+                % (boltz.SERVER, (record.get("consent") or {}).get("time", "?")),
+                "none": "none (single-sequence mode)",
+            }.get(msa, "?")
+        )
     if record.get("error"):
         lines.append("Error: " + html.escape(record["error"]))
     for result in record.get("results") or ():
@@ -441,13 +614,15 @@ def _info(run, log):
             ", ".join(
                 "%s %.2f" % (label, scores[key])
                 for key, label in SCORES
-                if key in scores
+                if isinstance(scores.get(key), (int, float))
             )
             if scores
             else "confidence not available"
         )
         name = run["objects"].get(result["name"], result["name"])
-        lines.append("%s: %s (Boltz, 0 to 1)" % (html.escape(name), text))
+        lines.append(
+            "%s: %s (as %s gives them)" % (html.escape(name), text, html.escape(engine))
+        )
     if record.get("results"):
         lines.append("A prediction is a model, not a measured structure.")
     url = QtCore.QUrl.fromLocalFile(str(run["folder"])).toString()
@@ -457,51 +632,65 @@ def _info(run, log):
 
 def _show_pae(label, run, cmd):
     """Predicted aligned error of the first prediction: 0 Å green, 30 Å
-    white, with lines between the chains of the loaded object."""
+    white, with lines between the chains of the loaded object. Built once
+    per result and object: a refresh only shows it again."""
     results = [r for r in run["record"].get("results") or () if r.get("pae")]
-    if not results:
+    key = results and (results[0]["pae"], run["objects"].get(results[0]["name"]))
+    if run.get("pae_key") != key:
+        run["pae_key"] = key
+        run["pae_pixmap"] = key and _pae_pixmap(results[0], key[1], cmd)
+    if not run["pae_pixmap"]:
         label.clear()
         return
-    import numpy
-
-    try:
-        matrix = numpy.load(results[0]["pae"])["pae"]
-    except (OSError, KeyError, ValueError):
-        label.clear()
-        return
-    if matrix.ndim != 2 or matrix.shape[0] != matrix.shape[1]:
-        label.clear()
-        return
-    t = numpy.clip(matrix / PAE_MAX, 0, 1)
-    rgb = numpy.ascontiguousarray(
-        numpy.stack([t * 255, 100 + t * 155, t * 255], -1).astype(numpy.uint8)
-    )
-    n = len(t)
-    image = QtGui.QImage(
-        rgb.data, n, n, 3 * n, QtGui.QImage.Format.Format_RGB888
-    ).copy()
-    pixmap = QtGui.QPixmap.fromImage(image).scaled(
-        180,
-        180,
-        Qt.AspectRatioMode.IgnoreAspectRatio,
-        Qt.TransformationMode.FastTransformation,
-    )
-    sizes = _chain_tokens(cmd, run["objects"].get(results[0]["name"]))
-    if sum(sizes) == n:
-        painter = QtGui.QPainter(pixmap)
-        painter.setPen(QtGui.QColor("black"))
-        edge = 0
-        for size in sizes[:-1]:
-            edge += size
-            x = round(edge * 180 / n)
-            painter.drawLine(x, 0, x, 180)
-            painter.drawLine(0, x, 180, x)
-        painter.end()
-    label.setPixmap(pixmap)
+    label.setPixmap(run["pae_pixmap"])
     label.setToolTip(
         "Predicted aligned error of %s: green 0 Å to white %d Å or more; "
         "black lines separate chains" % (results[0]["name"], PAE_MAX)
     )
+
+
+def _pae_pixmap(result, name, cmd, size=PAE_SIDE):
+    import numpy
+
+    try:
+        path = result["pae"]
+        if path.endswith(".json"):  # LocalFold's full_data, a list of rows
+            matrix = numpy.array(json.loads(Path(path).read_text())["pae"], float)
+        else:
+            matrix = numpy.load(path)["pae"]
+    except (OSError, KeyError, TypeError, ValueError):
+        return None
+    if matrix.ndim != 2 or matrix.shape[0] != matrix.shape[1] or not len(matrix):
+        return None
+    n = len(matrix)
+    step = max(1, n // size)
+    if step > 1:  # the mean of each block: the picture has `size` pixels
+        m = n // step * step
+        matrix = matrix[:m, :m].reshape(m // step, step, m // step, step).mean((1, 3))
+    t = numpy.clip(matrix / PAE_MAX, 0, 1)
+    rgb = numpy.ascontiguousarray(
+        numpy.stack([t * 255, 100 + t * 155, t * 255], -1).astype(numpy.uint8)
+    )
+    k = len(t)
+    image = QtGui.QImage(rgb.data, k, k, 3 * k, QtGui.QImage.Format.Format_RGB888)
+    pixmap = QtGui.QPixmap.fromImage(image.copy()).scaled(
+        size,
+        size,
+        Qt.AspectRatioMode.IgnoreAspectRatio,
+        Qt.TransformationMode.FastTransformation,
+    )
+    sizes = _chain_tokens(cmd, name)
+    if sum(sizes) == n:
+        painter = QtGui.QPainter(pixmap)
+        painter.setPen(QtGui.QColor("black"))
+        edge = 0
+        for chain in sizes[:-1]:
+            edge += chain
+            x = round(edge * size / n)
+            painter.drawLine(x, 0, x, size)
+            painter.drawLine(0, x, size, x)
+        painter.end()
+    return pixmap
 
 
 def _chain_tokens(cmd, name):

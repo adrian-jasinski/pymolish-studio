@@ -334,6 +334,10 @@ def window(tmp_path, monkeypatch):
         str(tmp_path / "settings"),
     )
     monkeypatch.setenv("BOLTZ_CACHE", str(tmp_path / "cache"))
+    # no engine of this machine: an empty engines folder, nothing on PATH
+    monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "data"))
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "data"))
+    monkeypatch.setenv("PATH", "")
 
     class Main:
         def __init__(self):
@@ -356,7 +360,7 @@ def test_window_opens_without_process(window, monkeypatch):
     with mock.patch.object(subprocess, "Popen", side_effect=AssertionError):
         window.show(1)
         window.form.program.setText("/no/such/boltz")
-    assert "Not installed" in window.form.programStatus.text()
+    assert "is not installed" in window.form.programStatus.text()
     assert not window.form.predict.isEnabled()
     assert "No run yet" in window.form.runInfo.text()
 
@@ -452,3 +456,221 @@ def test_quit_while_running(window, fake, tmp_path, monkeypatch):
 def _use(use, prepared):
     use(prepared[1])
     return prepared
+
+
+def test_localfold_import(tmp_path):
+    """The real Download All archive of localfold.org (ubiquitin, AlphaFold
+    2 single sequence, 2026-12-01), and archives that must be refused."""
+    import zipfile
+
+    from pymol import testing
+    from pymol.tasks import localfold
+
+    root = tmp_path / "runs"
+    folder, record = localfold.import_result(
+        testing.datafile("localfold_ubq.zip"), root
+    )
+    assert record["status"] == "done" and record["version"] == "AlphaFold 2 (monomer)"
+    (result,) = record["results"]
+    assert result["name"] == "af2_1" and result["confidence"]["ptm"] == 0.39
+    assert json.loads(Path(result["pae"]).read_text())["pae"][0][0] >= 0
+    cmd.load(result["structure"], "lf")
+    assert cmd.count_atoms("lf and name CA") == 76
+    assert json.loads((folder / "run.json").read_text())["external"]
+
+    for bad in ("../evil.pdb", "/abs.pdb", "a\\..\\b.pdb", "c:/x.pdb"):
+        path = tmp_path / "bad.zip"
+        with zipfile.ZipFile(path, "w") as z:
+            z.writestr(bad, "ATOM")
+        with pytest.raises(CmdException, match="unsafe"):
+            localfold.import_result(path, root)
+    path = tmp_path / "link.zip"
+    with zipfile.ZipFile(path, "w") as z:
+        info = zipfile.ZipInfo("link.pdb")
+        info.external_attr = 0o120777 << 16  # a symbolic link
+        z.writestr(info, "/etc/passwd")
+    with pytest.raises(CmdException, match="unsafe"):
+        localfold.import_result(path, root)
+    assert not (tmp_path / "evil.pdb").exists()
+
+    path = tmp_path / "empty.zip"
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr("README.md", "- model: x\n")
+    _, record = localfold.import_result(path, root)
+    assert record["status"] == "failed" and not record["results"]
+    with pytest.raises(CmdException):
+        localfold.import_result(tmp_path / "x.txt", root)
+
+
+def test_install_steps(tmp_path, monkeypatch):
+    from pymol.tasks import install
+
+    monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path))
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path))
+    steps = install.steps("boltz")
+    assert steps[0][-2:] == ["--clear", str(install.engines_dir() / "boltz")]
+    assert install.TORCH in steps[2] and "--ignore-requires-python" in steps[4]
+    assert "download_boltz2" in steps[5][-1] and "pymolish-installed" in steps[6][-1]
+    install.complete("boltz").parent.mkdir(parents=True)
+    install.complete("boltz").write_text("boltz")
+    assert "--clear" not in install.steps("boltz")[0]  # a finished one is kept
+    assert install.main(["nothing"]) == 2
+
+
+def test_esmfold_input(tmp_path, fake):
+    from pymol.tasks import esmfold
+
+    program, _ = fake
+    with pytest.raises(CmdException, match="proteins only"):
+        esmfold.prepare(tmp_path, "x", program, [("a", UBQ)], [{"ccd": "ATP"}])
+    with pytest.raises(CmdException, match="one chain at a time"):
+        esmfold.prepare(tmp_path, "x", program, [("a", UBQ), ("b", PEPTIDE)], [])
+    folder, record = esmfold.prepare(
+        tmp_path, "x", program, [("a", UBQ), ("b", PEPTIDE)], [], together=False
+    )
+    assert record["jobs"] == ["x_a", "x_b"]
+    assert record["command"][1].endswith("esmfold_worker.py")
+    assert (folder / "input.fasta").read_text() == ">x_a\n%s\n>x_b\n%s\n" % (
+        UBQ,
+        PEPTIDE,
+    )
+
+
+def test_window_engines(window, tmp_path, monkeypatch):
+    """Fields an engine cannot use are off; LocalFold copies the input and
+    opens the page with no sequence in the address; its archive imports."""
+    from pymol import testing
+    from pymol.Qt import QtGui, QtWidgets
+
+    form = window.form
+    form.output.setText(str(tmp_path / "runs"))
+    form.ligands.setPlainText("CCO")
+    form.engine.setCurrentText("ESMFold v1")
+    assert not form.ligands.isEnabled() and "proteins only" in form.ligands.toolTip()
+    assert form.separate.isChecked() and not form.together.isEnabled()
+    assert form.msa.currentIndex() == 2 and not form.msa.isEnabled()
+    assert "not installed" in form.programStatus.text()
+    assert not form.install.isHidden() and not form.predict.isEnabled()
+
+    form.engine.setCurrentText("LocalFold (browser)")
+    assert form.program.isHidden() and not form.importResult.isHidden()
+    assert form.predict.isEnabled() and "LocalFold" in form.predict.text()
+    opened = []
+    monkeypatch.setattr(
+        QtGui.QDesktopServices, "openUrl", lambda url: opened.append(url)
+    )
+    form.sequences.setPlainText(">ubq\n" + UBQ)
+    window.predict()
+    assert [u.toString() for u in opened] == ["https://localfold.org/"]
+    assert QtWidgets.QApplication.clipboard().text() == ">ubq\n%s\n" % UBQ
+
+    monkeypatch.setattr(
+        QtWidgets.QFileDialog,
+        "getOpenFileName",
+        lambda *a, **k: (testing.datafile("localfold_ubq.zip"), ""),
+    )
+    window.import_result()
+    run = window.runs[-1]
+    assert run["record"]["status"] == "done" and "localfold_af2_1" in cmd.get_names()
+    assert "AlphaFold 2 (monomer)" in form.runInfo.text()
+    assert "pTM 0.39" in form.runInfo.text() and not form.pae.pixmap().isNull()
+
+    assert not form.ligands.isEnabled() and not form.together.isEnabled()
+    assert "LocalFold page" in form.msaNote.text()
+    form.engine.setCurrentText("Boltz-2")
+    assert (
+        form.ligands.isEnabled() and form.together.isEnabled() and form.msa.isEnabled()
+    )
+    assert not form.program.isHidden() and form.importResult.isHidden()
+    # what ESMFold forced is undone: one complex, alignment files
+    assert form.together.isChecked() and form.msa.currentIndex() == 0
+
+
+def test_window_install(window, tmp_path, monkeypatch):
+    """Install... runs `python -m pymol.tasks.install <engine>` as a run."""
+    from pmg_qt import tasks as gui
+    from pymol.Qt import QtWidgets
+
+    monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "data"))
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "data"))
+    window.form.output.setText(str(tmp_path / "runs"))
+    window.form.engine.setCurrentText("ESMFold v1")
+    monkeypatch.setattr(
+        QtWidgets.QMessageBox,
+        "question",
+        lambda *a: QtWidgets.QMessageBox.StandardButton.Yes,
+    )
+    ran = []
+
+    def fake_run(folder, record, results, cancel):
+        ran.append(record["command"])
+        record["status"] = "done"
+        return record
+
+    monkeypatch.setattr(gui.tasks, "run", fake_run)
+    window.install()
+    for _ in range(100):
+        QtWidgets.QApplication.processEvents()
+        if not window.running() and window.runs[-1].get("elapsed") is not None:
+            break
+        time.sleep(0.02)
+    assert ran == [[sys.executable, "-m", "pymol.tasks.install", "esmfold"]]
+    assert window.runs[-1]["record"]["name"] == "Install ESMFold v1"
+
+
+def test_openfold3(tmp_path, fake):
+    """The query OpenFold3 reads, and the best-ranked of its samples."""
+    from pymol.tasks import openfold3
+
+    program, _ = fake
+    root = tmp_path / "runs"
+    with pytest.raises(CmdException, match="consent"):
+        openfold3.prepare(root, "x", program, [("u", UBQ)], [], msa="server")
+    (tmp_path / "u.csv").write_text("key,sequence\n,%s\n" % UBQ)
+    with pytest.raises(CmdException, match=".a3m"):
+        openfold3.prepare(
+            root, "x", program, [("u", UBQ)], [], msa_files=[str(tmp_path / "u.csv")]
+        )
+    files = [a3m(tmp_path / "u.a3m", UBQ)]
+    folder, record = openfold3.prepare(
+        root,
+        "x",
+        program,
+        [("u", UBQ), ("u", UBQ)],
+        [{"ccd": "BTN"}, {"smiles": "OCCO"}],
+        msa_files=files,
+        seed=3,
+    )
+    query = json.loads((folder / "query.json").read_text())["queries"]["x"]
+    assert query["chains"] == [
+        {
+            "molecule_type": "protein",
+            "chain_ids": ["A", "B"],
+            "sequence": UBQ,
+            "main_msa_file_paths": [str(folder / "alignments" / "msa_0.a3m")],
+        },
+        {"molecule_type": "ligand", "chain_ids": "C", "ccd_codes": "BTN"},
+        {"molecule_type": "ligand", "chain_ids": "D", "smiles": "OCCO"},
+    ]
+    runner = json.loads((folder / "runner.yml").read_text())
+    assert runner["experiment_settings"]["seeds"] == [3]
+    assert "low_mem" in runner["model_update"]["presets"]
+    assert record["command"][-3:] == ["false", "--output-dir", str(folder / "output")]
+
+    seed = folder / "output" / "x" / "seed_3"
+    seed.mkdir(parents=True)
+    (folder / "output" / "msas").mkdir()
+    for sample, rank in ((1, 0.2), (2, 0.6), (3, 0.4)):
+        stem = seed / ("x_seed_3_sample_%d" % sample)
+        Path(str(stem) + "_model.cif").write_text(CIF)
+        Path(str(stem) + "_confidences_aggregated.json").write_text(
+            json.dumps(
+                {"sample_ranking_score": rank, "ptm": rank, "chain_ptm": {"A": 1}}
+            )
+        )
+        Path(str(stem) + "_confidences.json").write_text(
+            json.dumps({"pae": [[0, 1], [1, 0]]})
+        )
+    (result,) = openfold3.results(folder)
+    assert result["structure"].endswith("sample_2_model.cif")
+    assert result["confidence"] == {"sample_ranking_score": 0.6, "ptm": 0.6}

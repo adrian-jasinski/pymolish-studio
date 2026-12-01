@@ -10,16 +10,25 @@
       <attribute name="title"><string notr="true">Prediction</string></attribute>
       <layout class="QGridLayout" name="grid_predict">
        <item row="0" column="0">
-        <widget class="QLabel" name="label_program">
-         <property name="text"><string notr="true">&amp;Boltz-2 program</string></property>
-         <property name="buddy"><cstring>program</cstring></property>
+        <widget class="QLabel" name="label_engine">
+         <property name="text"><string notr="true">&amp;Engine</string></property>
+         <property name="buddy"><cstring>engine</cstring></property>
         </widget>
        </item>
        <item row="0" column="1">
+        <widget class="QComboBox" name="engine"/>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="label_program">
+         <property name="text"><string notr="true">P&amp;rogram</string></property>
+         <property name="buddy"><cstring>program</cstring></property>
+        </widget>
+       </item>
+       <item row="1" column="1">
         <layout class="QHBoxLayout" name="row_program">
          <item>
           <widget class="QLineEdit" name="program">
-           <property name="placeholderText"><string notr="true">boltz on PATH, or the boltz file of its environment</string></property>
+           <property name="placeholderText"><string notr="true">empty: the installed one</string></property>
           </widget>
          </item>
          <item>
@@ -27,29 +36,34 @@
            <property name="text"><string notr="true">Choose...</string></property>
           </widget>
          </item>
+         <item>
+          <widget class="QPushButton" name="install">
+           <property name="text"><string notr="true">&amp;Install...</string></property>
+          </widget>
+         </item>
         </layout>
        </item>
-       <item row="1" column="1">
+       <item row="2" column="1">
         <widget class="QLabel" name="programStatus">
          <property name="wordWrap"><bool>true</bool></property>
          <property name="openExternalLinks"><bool>true</bool></property>
          <property name="textInteractionFlags"><set>Qt::TextBrowserInteraction</set></property>
         </widget>
        </item>
-       <item row="2" column="0">
+       <item row="3" column="0">
         <widget class="QLabel" name="label_sequences">
          <property name="text"><string notr="true">&amp;Sequences</string></property>
          <property name="alignment"><set>Qt::AlignLeading|Qt::AlignTop</set></property>
          <property name="buddy"><cstring>sequences</cstring></property>
         </widget>
        </item>
-       <item row="2" column="1">
+       <item row="3" column="1">
         <widget class="QPlainTextEdit" name="sequences">
          <property name="tabChangesFocus"><bool>true</bool></property>
          <property name="placeholderText"><string notr="true">A protein sequence in one-letter code, or FASTA with one record per chain</string></property>
         </widget>
        </item>
-       <item row="3" column="1">
+       <item row="4" column="1">
         <layout class="QHBoxLayout" name="row_sequences">
          <item>
           <widget class="QPushButton" name="importFasta">
@@ -69,7 +83,7 @@
          </item>
         </layout>
        </item>
-       <item row="4" column="1">
+       <item row="5" column="1">
         <layout class="QHBoxLayout" name="row_together">
          <item>
           <widget class="QRadioButton" name="together">
@@ -89,21 +103,21 @@
          </item>
         </layout>
        </item>
-       <item row="5" column="0">
+       <item row="6" column="0">
         <widget class="QLabel" name="label_ligands">
          <property name="text"><string notr="true">&amp;Ligands</string></property>
          <property name="alignment"><set>Qt::AlignLeading|Qt::AlignTop</set></property>
          <property name="buddy"><cstring>ligands</cstring></property>
         </widget>
        </item>
-       <item row="5" column="1">
+       <item row="6" column="1">
         <widget class="QPlainTextEdit" name="ligands">
          <property name="tabChangesFocus"><bool>true</bool></property>
          <property name="maximumSize"><size><width>16777215</width><height>70</height></size></property>
          <property name="placeholderText"><string notr="true">Optional, one per line: a SMILES, or CCD:ATP for a PDB component</string></property>
         </widget>
        </item>
-       <item row="6" column="1">
+       <item row="7" column="1">
         <layout class="QHBoxLayout" name="row_ligands">
          <item>
           <widget class="QPushButton" name="importLigand">
@@ -117,13 +131,13 @@
          </item>
         </layout>
        </item>
-       <item row="7" column="0">
+       <item row="8" column="0">
         <widget class="QLabel" name="label_msa">
          <property name="text"><string notr="true">&amp;Alignment</string></property>
          <property name="buddy"><cstring>msa</cstring></property>
         </widget>
        </item>
-       <item row="7" column="1">
+       <item row="8" column="1">
         <layout class="QHBoxLayout" name="row_msa">
          <item>
           <widget class="QComboBox" name="msa"/>
@@ -140,18 +154,18 @@
          </item>
         </layout>
        </item>
-       <item row="8" column="1">
+       <item row="9" column="1">
         <widget class="QLabel" name="msaNote">
          <property name="wordWrap"><bool>true</bool></property>
         </widget>
        </item>
-       <item row="9" column="0">
+       <item row="10" column="0">
         <widget class="QLabel" name="label_name">
          <property name="text"><string notr="true">&amp;Name</string></property>
          <property name="buddy"><cstring>name</cstring></property>
         </widget>
        </item>
-       <item row="9" column="1">
+       <item row="10" column="1">
         <layout class="QHBoxLayout" name="row_name">
          <item>
           <widget class="QLineEdit" name="name">
@@ -174,13 +188,13 @@
          </item>
         </layout>
        </item>
-       <item row="10" column="0">
+       <item row="11" column="0">
         <widget class="QLabel" name="label_output">
          <property name="text"><string notr="true">&amp;Output folder</string></property>
          <property name="buddy"><cstring>output</cstring></property>
         </widget>
        </item>
-       <item row="10" column="1">
+       <item row="11" column="1">
         <layout class="QHBoxLayout" name="row_output">
          <item>
           <widget class="QLineEdit" name="output"/>
@@ -192,11 +206,16 @@
          </item>
         </layout>
        </item>
-       <item row="11" column="0" colspan="2">
+       <item row="12" column="0" colspan="2">
         <layout class="QHBoxLayout" name="row_predict" stretch="1,0">
          <item>
           <widget class="QLabel" name="predictStatus">
            <property name="wordWrap"><bool>true</bool></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="importResult">
+           <property name="text"><string notr="true">Import Res&amp;ult...</string></property>
           </widget>
          </item>
          <item>
