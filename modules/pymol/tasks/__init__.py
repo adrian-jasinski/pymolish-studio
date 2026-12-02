@@ -35,10 +35,34 @@ def complete(engine):
     return engines_dir() / engine / "pymolish-installed.txt"
 
 
-def installed_program(engine, program):
-    """The program of an engine whose install finished, else ""."""
-    path = engine_program(engine, program)
-    return str(path) if complete(engine).is_file() and path.is_file() else ""
+def programs(engine, program, packages=()):
+    """Every copy of an engine's program found on this computer, as paths:
+    the environment `python -m pymol.tasks.install` made first, then PATH,
+    then conda environments. A copy counts only with `packages` in its
+    environment. File checks only: no process is started."""
+    name = program + (".exe" if os.name == "nt" else "")
+    # ponytail: conda on Windows keeps python.exe in the environment's root,
+    # which is not looked at; such a Python is chosen by its path
+    sub = "Scripts" if os.name == "nt" else "bin"
+    folders = [engine_program(engine, program).parent] * complete(engine).is_file()
+    folders += os.get_exec_path()
+    try:  # conda, mamba and micromamba list their environments here
+        listed = (Path.home() / ".conda" / "environments.txt").read_text()
+    except OSError:
+        listed = ""
+    folders += [Path(line.strip(), sub) for line in listed.splitlines() if line.strip()]
+    folders += [env / sub for env in sorted(Path.home().glob("*/envs/*"))]
+    found = []
+    for folder in folders:
+        path = Path(folder, name)
+        if (
+            str(path) not in found
+            and path.is_file()
+            and os.access(path, os.X_OK)
+            and all(installed(path, package) for package in packages)
+        ):
+            found.append(str(path))
+    return found
 
 
 def engine_program(engine, program):

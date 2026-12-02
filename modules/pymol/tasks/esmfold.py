@@ -12,20 +12,28 @@ from pathlib import Path
 
 from pymol import CmdException
 
-from . import _now, installed, installed_program, new_run, save_record
+from . import _now, installed, new_run, save_record
+from . import programs as found_programs
 from . import run as run_job
 from .esmfold_worker import MODEL, REVISION
 
 WORKER = Path(__file__).with_name("esmfold_worker.py")
 NAME = "ESMFold v1"
+PROGRAM = "python"  # of an environment with transformers and torch
 DOWNLOAD = "about 8.4 GB from huggingface.co"
 LIGANDS = COMPLEX = False
 MSA_MODES = ("none",)
 
 
+def programs():
+    """Every Python with ESMFold's packages found on this computer, the
+    installed one first."""
+    return found_programs("esmfold", PROGRAM, ("transformers", "torch"))
+
+
 def executable(path=""):
     """The Python of the ESMFold environment."""
-    path = path or installed_program("esmfold", "python")
+    path = path or next(iter(programs()), "")
     return path if os.path.isfile(path) else None
 
 

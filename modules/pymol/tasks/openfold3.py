@@ -16,22 +16,25 @@ from pathlib import Path
 
 from pymol import CmdException
 
-from . import _now, installed, installed_program, new_run, save_record
+from . import _now, installed, new_run, save_record
+from . import programs as found_programs
 from . import run as run_job
 from .boltz import SERVER, alignment_query
 
 NAME = "OpenFold3"
+PROGRAM = "run_openfold"
 DOWNLOAD = "about 2.3 GB from OpenFold3's AWS bucket"
 LIGANDS = COMPLEX = True
 MSA_MODES = ("files", "server", "none")
 
 
+def programs():
+    """Every run_openfold found on this computer, the installed one first."""
+    return found_programs("openfold3", PROGRAM)
+
+
 def executable(path=""):
-    path = (
-        path
-        or shutil.which("run_openfold")
-        or installed_program("openfold3", "run_openfold")
-    )
+    path = path or next(iter(programs()), "")
     return path if os.path.isfile(path) else None
 
 

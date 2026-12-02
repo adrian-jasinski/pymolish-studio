@@ -27,8 +27,12 @@
        <item row="1" column="1">
         <layout class="QHBoxLayout" name="row_program">
          <item>
-          <widget class="QLineEdit" name="program">
-           <property name="placeholderText"><string notr="true">empty: the installed one</string></property>
+          <widget class="QComboBox" name="program">
+           <property name="editable"><bool>true</bool></property>
+           <property name="insertPolicy"><enum>QComboBox::NoInsert</enum></property>
+           <property name="sizeAdjustPolicy"><enum>QComboBox::AdjustToMinimumContentsLengthWithIcon</enum></property>
+           <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Fixed"><horstretch>1</horstretch><verstretch>0</verstretch></sizepolicy></property>
+           <property name="toolTip"><string notr="true">The copies found on this computer; a path can be typed or chosen</string></property>
           </widget>
          </item>
          <item>

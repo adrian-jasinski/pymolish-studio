@@ -2,6 +2,25 @@
 CHANGE LOG
 =========================================================================
 
+2026-12-02 pymolish-studio
+
+	* 4.101.0
+
+	* Tasks: the engines on this computer are found and listed
+	  - Program in Predict Structure... is a list of every copy of
+	    the engine found: the environment installed from the window
+	    first, then PATH, then conda, mamba and micromamba
+	    environments (~/.conda/environments.txt and ~/*/envs/*). For
+	    ESMFold a python counts only with transformers and torch
+	    beside it. The first is used unless another is picked; a
+	    path can still be typed or chosen. Only file checks: no
+	    program is started.
+	  - Changed: with boltz or run_openfold both on PATH and
+	    installed from the window, the installed one is now the
+	    default (it was the one on PATH).
+	  - Not found by the search: a conda Python on Windows
+	    (python.exe is in the environment's root); choose it by path.
+
 2026-12-01 pymolish-studio
 
 	* 4.100.0

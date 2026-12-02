@@ -285,6 +285,44 @@ def test_program_and_cache(tmp_path, monkeypatch):
     assert boltz.weights_present()
 
 
+def test_programs_found(tmp_path, monkeypatch):
+    """The installed environment first, then PATH, then conda environments;
+    an unfinished install and a Python without the packages do not count."""
+    from pymol import tasks
+    from pymol.tasks import esmfold
+
+    def env(folder, *packages):
+        (folder / "bin").mkdir(parents=True)
+        for name in ("boltz", "python"):
+            (folder / "bin" / name).write_text("")
+            (folder / "bin" / name).chmod(0o755)
+        for package in packages:
+            (
+                folder / "lib/python3.13/site-packages" / (package + "-1.dist-info")
+            ).mkdir(parents=True)
+        return str(folder / "bin" / "boltz")
+
+    home = tmp_path / "home"
+    monkeypatch.setenv("HOME", str(home))
+    monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "data"))
+    on_path = env(tmp_path / "on path")
+    listed = env(tmp_path / "listed", "transformers", "torch")
+    globbed = env(home / "miniforge3" / "envs" / "fold", "transformers")
+    (home / ".conda").mkdir()
+    (home / ".conda" / "environments.txt").write_text(
+        "%s\n%s\n" % (tmp_path / "listed", tmp_path / "gone")
+    )
+    monkeypatch.setenv("PATH", str(tmp_path / "on path" / "bin"))
+    own = env(tasks.engines_dir() / "boltz")
+    assert boltz.programs() == [on_path, listed, globbed]  # install not finished
+    tasks.complete("boltz").write_text("boltz")
+    assert boltz.programs() == [own, on_path, listed, globbed]
+    assert boltz.executable() == own and boltz.executable(listed) == listed
+    assert esmfold.programs() == [str(tmp_path / "listed" / "bin" / "python")]
+    (tmp_path / "on path" / "bin" / "boltz").chmod(0o644)  # not a program
+    assert boltz.programs() == [own, listed, globbed]
+
+
 def test_menu_and_toolbar():
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     from collections import defaultdict
@@ -359,7 +397,7 @@ def test_window_opens_without_process(window, monkeypatch):
 
     with mock.patch.object(subprocess, "Popen", side_effect=AssertionError):
         window.show(1)
-        window.form.program.setText("/no/such/boltz")
+        window.form.program.setEditText("/no/such/boltz")
     assert "is not installed" in window.form.programStatus.text()
     assert not window.form.predict.isEnabled()
     assert "No run yet" in window.form.runInfo.text()
@@ -367,7 +405,7 @@ def test_window_opens_without_process(window, monkeypatch):
 
 def test_window_consent_refused(window, fake, tmp_path, monkeypatch):
     program, _ = fake
-    window.form.program.setText(program)
+    window.form.program.setEditText(program)
     window.form.output.setText(str(tmp_path / "runs"))
     window.form.sequences.setPlainText(UBQ)
     window.form.msa.setCurrentIndex(1)  # the ColabFold server
@@ -393,7 +431,7 @@ def test_window_predicts_and_loads(window, fake, tmp_path, monkeypatch):
 
     monkeypatch.setattr(boltz, "prepare", prepare)
     form = window.form
-    form.program.setText(program)
+    form.program.setEditText(program)
     form.output.setText(str(tmp_path / "runs"))
     form.sequences.setPlainText(">ubq\n" + UBQ)
     form.msa.setCurrentIndex(2)  # none
@@ -431,7 +469,7 @@ def test_quit_while_running(window, fake, tmp_path, monkeypatch):
     (tmp_path / "cache" / "boltz2_conf.ckpt").write_text("")
     real = boltz.prepare
     monkeypatch.setattr(boltz, "prepare", lambda *a, **k: _use(use, real(*a, **k)))
-    window.form.program.setText(program)
+    window.form.program.setEditText(program)
     window.form.output.setText(str(tmp_path / "runs"))
     window.form.sequences.setPlainText(PEPTIDE)
     window.form.msa.setCurrentIndex(2)
@@ -584,6 +622,44 @@ def test_window_engines(window, tmp_path, monkeypatch):
     assert not form.program.isHidden() and form.importResult.isHidden()
     # what ESMFold forced is undone: one complex, alignment files
     assert form.together.isChecked() and form.msa.currentIndex() == 0
+
+
+def test_window_program_list(window, fake, tmp_path, monkeypatch):
+    """The Program list holds what was found; the first is the default and
+    is not saved as a choice; a chosen or typed path is kept."""
+    from pymol.Qt import QtWidgets
+
+    form = window.form
+    assert form.program.count() == 0 and form.program.currentText() == ""
+    assert "looked in" in form.programStatus.text() and not form.install.isHidden()
+
+    program, _ = fake
+    other = str(tmp_path / "other boltz")
+    Path(other).write_text("")
+    monkeypatch.setattr(boltz, "programs", lambda: [program, other])
+    window.fill_programs()
+    assert [form.program.itemText(i) for i in range(2)] == [program, other]
+    assert form.program.currentText() == program and form.predict.isEnabled()
+    assert "2 copies found" in form.programStatus.text() and form.install.isHidden()
+    assert window.settings.value("tasks/boltz", "") == ""
+
+    form.program.setCurrentIndex(1)
+    assert window.settings.value("tasks/boltz") == other
+    assert "Boltz-2 unknown" in form.programStatus.text()
+    form.engine.setCurrentText("ESMFold v1")
+    assert form.program.count() == 0 and not form.predict.isEnabled()
+    form.engine.setCurrentText("Boltz-2")
+    assert form.program.currentText() == other  # the choice came back
+
+    titles = []
+    monkeypatch.setattr(
+        QtWidgets.QFileDialog,
+        "getOpenFileName",
+        lambda parent, title, *a: (titles.append(title), (program, ""))[1],
+    )
+    window.choose_program()
+    assert titles == ["Choose the program boltz (Boltz-2)"]
+    assert form.program.currentText() == program
 
 
 def test_window_install(window, tmp_path, monkeypatch):

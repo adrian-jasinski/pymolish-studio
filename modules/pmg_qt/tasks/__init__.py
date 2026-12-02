@@ -79,7 +79,7 @@ class TasksWindow:
         form.fromStructure.menu().aboutToShow.connect(self.fill_chains)
 
         form.engine.currentTextChanged.connect(self.show_engine)
-        form.program.textChanged.connect(self.show_program)
+        form.program.currentTextChanged.connect(self.show_program)
         form.install.clicked.connect(self.install)
         form.importResult.clicked.connect(self.import_result)
         form.chooseProgram.clicked.connect(self.choose_program)
@@ -154,11 +154,20 @@ class TasksWindow:
             form.msa.setCurrentIndex(boltz.MSA_MODES.index(modes[0]))
         form.msa.setEnabled(len(modes) > 1)
         form.seed.setEnabled(not browser and engine is not esmfold)
-        with QtCore.QSignalBlocker(form.program):
-            form.program.setText(
-                "" if browser else self.settings.value("tasks/" + self.key(), "")
-            )
         self.show_msa()
+        self.fill_programs()
+
+    def fill_programs(self):
+        """The Program list: every copy of the engine found on this computer.
+        Shown is the one chosen earlier, else the first found."""
+        form, engine = self.form, self.engine()
+        found = [] if engine is localfold else engine.programs()
+        with QtCore.QSignalBlocker(form.program):
+            form.program.clear()
+            form.program.addItems(found)
+            form.program.setEditText(
+                self.settings.value("tasks/" + self.key(), "") or "".join(found[:1])
+            )
         self.show_program()
 
     def show_program(self):
@@ -176,14 +185,18 @@ class TasksWindow:
             )
             form.predict.setEnabled(True)
             return
-        text = form.program.text().strip()
+        text = form.program.currentText().strip()
         program = engine.executable(text)
-        self.settings.setValue("tasks/" + self.key(), text)
+        # the first found is the default, not a choice: a later install wins
+        self.settings.setValue(
+            "tasks/" + self.key(), "" if text == form.program.itemText(0) else text
+        )
         if not program:
             status = (
-                "%s is not installed%s. It runs from its own environment: "
-                "Install... sets one up, or see "
-                '<a href="%s">how to install it</a>.'
+                "%s is not installed%s: looked in pymolish's engines folder, "
+                "on PATH and in conda environments. It runs from its own "
+                "environment: Install... sets one up, Choose... takes one of "
+                'yours, or see <a href="%s">how to install it</a>.'
                 % (engine.NAME, " at this path" if text else "", DOCS)
             )
             form.install.setVisible(not text)
@@ -193,16 +206,16 @@ class TasksWindow:
             if getattr(sys, "frozen", False):
                 form.install.setToolTip("Not from this bundle: see the instructions")
         else:
-            status = "%s %s, %s. " % (
-                engine.NAME,
-                html.escape(engine.version(program)),
-                html.escape(program),
-            )
+            status = "%s %s. " % (engine.NAME, html.escape(engine.version(program)))
             if engine.weights_present():
                 status += "Model files found in %s." % html.escape(str(engine.cache()))
             else:
                 status += "Model files missing: the first run downloads %s." % (
                     engine.DOWNLOAD
+                )
+            if form.program.count() > 1:
+                status += " %d copies found: the Program list has them." % (
+                    form.program.count()
                 )
         form.programStatus.setText(status)
         form.predict.setEnabled(bool(program) and not self.running())
@@ -240,10 +253,11 @@ class TasksWindow:
 
     def choose_program(self):
         name, _ = QtWidgets.QFileDialog.getOpenFileName(
-            self.dialog, "Choose the boltz program of its environment"
+            self.dialog,
+            "Choose the program %s (%s)" % (self.engine().PROGRAM, self.engine().NAME),
         )
         if name:
-            self.form.program.setText(name)
+            self.form.program.setEditText(name)
 
     def fill_chains(self):
         menu = self.form.fromStructure.menu()
@@ -370,7 +384,7 @@ class TasksWindow:
         together = form.together.isChecked()
         seed = form.seed.value()
         try:
-            program = engine.executable(form.program.text().strip())
+            program = engine.executable(form.program.currentText().strip())
             if not program:
                 raise CmdException("%s is not installed" % engine.NAME)
             chains = boltz.read_chains(form.sequences.toPlainText())
@@ -499,7 +513,7 @@ class TasksWindow:
         run["elapsed"] = time.monotonic() - run["started"]
         if error:
             run["record"].update(status="failed", error=str(error))
-        self.show_program()  # Predict usable again
+        self.fill_programs()  # a new install is in the list; Predict usable again
         if run["record"]["status"] == "done":
             self.load(run)
         self.show_run()

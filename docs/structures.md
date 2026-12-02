@@ -218,8 +218,12 @@ with Python 3.13 builds. With the same input and seed it predicted the same
 structure as in Python 3.12: equal scores, 0.000 Å between the two. An
 interrupted install starts over the next time; a finished one is kept.
 
-You can also point **Program** at an engine you installed yourself
-(`boltz`, the Python of an ESMFold environment, `run_openfold`).
+**Program** lists every copy of the engine found on this computer: the one
+installed here first, then those on `PATH` and in conda, mamba or
+micromamba environments (`boltz`, `run_openfold`, and for ESMFold a `python`
+whose environment has transformers and torch). The first is used unless you
+pick another; the line below it shows the version. An engine somewhere else:
+type its path or press **Choose...**. Looking for them starts no program.
 
 ### Predict
 

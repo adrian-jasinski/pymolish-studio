@@ -19,10 +19,12 @@ from pathlib import Path
 from pymol import CmdException
 from pymol import sequence as sequences
 
-from . import _now, installed, installed_program, new_run, save_record
+from . import _now, installed, new_run, save_record
+from . import programs as found_programs
 from . import run as run_job
 
 NAME = "Boltz-2"
+PROGRAM = "boltz"
 DOWNLOAD = "about 6 GB from huggingface.co and model-gateway.boltz.bio"
 LIGANDS = COMPLEX = True
 SERVER = "https://api.colabfold.com"  # Boltz's default --msa_server_url
@@ -31,10 +33,15 @@ CHAIN_IDS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 MSA_MODES = ("files", "server", "none")
 
 
+def programs():
+    """Every boltz found on this computer, the installed one first."""
+    return found_programs("boltz", PROGRAM)
+
+
 def executable(path=""):
-    """The boltz program: the path given, boltz on PATH, or the one that
-    `python -m pymol.tasks.install boltz` installed; None if none is a file."""
-    path = path or shutil.which("boltz") or installed_program("boltz", "boltz")
+    """The boltz program: the path given, else the first one found; None
+    if that is not a file."""
+    path = path or next(iter(programs()), "")
     return path if os.path.isfile(path) else None
 
 
