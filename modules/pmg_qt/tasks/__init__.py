@@ -1,7 +1,8 @@
 """
-Tasks window: the Prediction and Runs pages (docs/plans/41-tasks.md). One
-prediction runs at a time, in a separately installed program; closing the
-window does not stop it.
+Tasks window: the Prediction, Preparation and Runs pages
+(docs/plans/41-tasks.md). One run at a time: a prediction in a separately
+installed program, or a preparation in a worker thread; closing the window
+does not stop it.
 """
 
 import html
@@ -14,7 +15,7 @@ from pathlib import Path
 from pymol import CmdException, sequence, tasks
 from pymol.Qt import QtCore, QtGui, QtWidgets
 from pymol.Qt.utils import AsyncFunc, getMonospaceFont
-from pymol.tasks import boltz, esmfold, localfold, log_tail, openfold3
+from pymol.tasks import boltz, esmfold, localfold, log_tail, openfold3, prepare
 
 Qt = QtCore.Qt
 DOCS = (
@@ -98,12 +99,22 @@ class TasksWindow:
             )
         )
         form.openRun.clicked.connect(self.open_run)
+        self.found = ([], [])  # contents and findings of the inspected object
+        self.inspected, self.ready = "", False
+        form.inspect.clicked.connect(self.fill_structures)
+        form.structure.currentTextChanged.connect(self.show_structure)
+        form.structureState.valueChanged.connect(lambda _: self.inspect())
+        form.findings.currentRowChanged.connect(self.select_finding)
+        form.findings.itemActivated.connect(lambda _: self.select_finding(zoom=True))
+        form.prepare.clicked.connect(self.prepare)
+        form.pages.currentChanged.connect(self.show_page)
         self.show_engine()
         self.show_run()
         self.dialog.resize(640, 680)
 
     def show(self, page=0):
         self.form.pages.setCurrentIndex(page)
+        self.show_page()
         self.dialog.show()
         self.dialog.raise_()
         self.dialog.activateWindow()
@@ -455,10 +466,113 @@ class TasksWindow:
             self.form.predictStatus.setText(str(exc))
             return
         run = self.add_run(folder, record)
-        self.form.pages.setCurrentIndex(1)
+        self.form.pages.setCurrentWidget(self.form.page_runs)
         if record["status"] == "done":
             self.load(run)
         self.show_run()
+
+    # Preparation page
+
+    def show_page(self):
+        if self.form.pages.currentWidget() is self.form.page_prepare:
+            self.fill_structures()
+
+    def fill_structures(self):
+        """The loaded molecules into the Structure list; the chosen one stays."""
+        form = self.form
+        chosen = form.structure.currentText()
+        names = self.cmd.get_object_list()
+        with QtCore.QSignalBlocker(form.structure):
+            form.structure.clear()
+            form.structure.addItems(names)
+            if chosen in names:
+                form.structure.setCurrentText(chosen)
+        if form.structure.currentText() == chosen:
+            self.inspect()
+        else:
+            self.show_structure()
+
+    def show_structure(self):
+        """Another structure: the state it shows now is the one proposed."""
+        form, name = self.form, self.form.structure.currentText()
+        with QtCore.QSignalBlocker(form.structureState):
+            form.structureState.setMaximum(
+                max(1, self.cmd.count_states("%" + name) if name else 1)
+            )
+            form.structureState.setValue(self.cmd.get_object_state(name) if name else 1)
+        self.inspect()
+
+    def inspect(self):
+        """Fill Keep and Findings for the chosen structure and state.
+        ponytail: in the GUI thread, 1.0 s for 1AON (59,192 atoms); move it
+        to a worker when larger structures are prepared."""
+        form = self.form
+        self.inspected = name = form.structure.currentText()
+        self.found, self.ready = ([], []), False
+        form.contents.clear()
+        form.findings.clear()
+        if name:
+            try:
+                contents, findings, self.ready = prepare.inspect(
+                    name, form.structureState.value(), _self=self.cmd
+                )
+            except CmdException as exc:
+                contents, findings = [], [(exc.message, "")]
+            self.found = (contents, findings)
+            for text, _ in contents:
+                item = QtWidgets.QListWidgetItem(text, form.contents)
+                item.setFlags(item.flags() | Qt.ItemFlag.ItemIsUserCheckable)
+                item.setCheckState(Qt.CheckState.Checked)
+            form.findings.addItems(
+                [text for text, _ in findings] or ["Nothing that needs a repair."]
+            )
+        form.preparedName.setPlaceholderText(name + "_prepared" if name else "")
+        form.prepareStatus.setText(
+            "The copy is a new object; %s is not changed." % name
+            if name
+            else "Load a structure first."
+        )
+        form.prepare.setEnabled(self.ready and not self.running())
+
+    def select_finding(self, row=None, zoom=False):
+        """The atoms of the chosen finding as (sele)."""
+        findings = self.found[1]
+        row = self.form.findings.currentRow() if row is None else row
+        if 0 <= row < len(findings) and findings[row][1]:
+            atoms = "%%%s and (%s)" % (self.inspected, findings[row][1])
+            self.cmd.select("sele", atoms)
+            if zoom:
+                self.cmd.zoom(atoms, 5)
+
+    def prepare(self):
+        form = self.form
+        if self.running() or not self.inspected:
+            return
+        options = {
+            "obj": self.inspected,
+            "state": form.structureState.value(),
+            "leave_out": [
+                selection
+                for row, (_, selection) in enumerate(self.found[0])
+                if form.contents.item(row).checkState() != Qt.CheckState.Checked
+            ],
+            "missing_atoms": form.fixAtoms.isChecked(),
+            "hydrogens": form.fixHydrogens.isChecked(),
+            "ph": form.ph.value(),
+            "nonstandard": form.fixNonstandard.isChecked(),
+            "relax": form.relax.isChecked(),
+            "name": form.preparedName.text().strip(),
+        }
+        try:
+            folder, record = prepare.start(form.output.text(), options)
+        except (CmdException, OSError) as exc:
+            form.prepareStatus.setText(str(exc))
+            return
+        self.start(
+            folder,
+            record,
+            lambda: prepare.run(folder, record, self.cancel, _self=self.cmd),
+        )
 
     def close_ok(self, close):
         """Before quitting: False while a prediction runs. Asks whether to
@@ -502,11 +616,12 @@ class TasksWindow:
         self.worker = AsyncFunc(
             job, finishslot=lambda result: self.finished(run, *result)
         )
-        self.worker()
         self.form.predict.setEnabled(False)
-        self.form.pages.setCurrentIndex(1)
+        self.form.prepare.setEnabled(False)
+        self.form.pages.setCurrentWidget(self.form.page_runs)
         self.timer.start()
         self.show_run()
+        self.worker()
 
     def finished(self, run, _record, error):
         self.timer.stop()
@@ -514,6 +629,8 @@ class TasksWindow:
         if error:
             run["record"].update(status="failed", error=str(error))
         self.fill_programs()  # a new install is in the list; Predict usable again
+        self.show_page()  # Prepare usable again, the prepared copy in the list
+        self.form.prepare.setEnabled(self.ready)
         if run["record"]["status"] == "done":
             self.load(run)
         self.show_run()
@@ -592,11 +709,10 @@ def _info(run, log):
     record = run["record"]
     engine = record.get("engine", "?")
     lines = [
-        "<b>%s</b> (%s %s), %s"
+        "<b>%s</b> (%s), %s"
         % (
             html.escape(record["name"]),
-            html.escape(engine),
-            html.escape(record.get("version", "")),
+            html.escape(" ".join(filter(None, [engine, record.get("version")]))),
             html.escape(record["status"]),
         )
     ]
@@ -622,6 +738,7 @@ def _info(run, log):
         )
     if record.get("error"):
         lines.append("Error: " + html.escape(record["error"]))
+    lines += [html.escape(line) for line in record.get("summary") or ()]
     for result in record.get("results") or ():
         scores = result.get("confidence")
         text = (

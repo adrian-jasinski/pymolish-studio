@@ -156,6 +156,7 @@ The atoms are gone from the object, not hidden. To hide water instead use
 | | optimize ligand geometry | fix structure... | optimize protein geometry |
 | --- | --- | --- | --- |
 | Command | `clean` | `fix_structure` | `minimize` |
+| Guided, with a report, ligands untouched | | [Prepare Structure...](#prepare-a-structure) | [Prepare Structure...](#prepare-a-structure) with Relax |
 | For | one small molecule | a protein or nucleic acid from a file | a protein with complete residues |
 | Does | corrects bond lengths, angles and clashes inside the molecule | builds missing atoms, adds hydrogens for a pH, replaces nonstandard residues | removes clashes and strain; heavy atoms are held near their place |
 | With | rdkit, MMFF94 | PDBFixer | OpenMM, Amber14, implicit solvent |
@@ -224,6 +225,61 @@ protein geometry does the same for the object or selection of the row.
   `minimize` answers `chain A has a gap between residues 232 and 239; give
   one piece at a time`.
 - The calculation runs on the CPU.
+
+### Prepare a structure
+
+**Tasks** > **Prepare Structure...** looks at a loaded structure, lets you
+choose what to keep, and makes a repaired copy with a report. Unlike fix
+structure it never sends a ligand through the repair: ligands and ions come
+over as they are, with their bond orders, and nothing is downloaded.
+
+1. **Structure** and **State**: the object to prepare. **Inspect** reads
+   the loaded objects again.
+2. **Keep**: every chain, the water, and each ligand and ion. Untick what
+   the copy should leave out. Everything is kept unless you untick it.
+3. **Findings**: residues with alternate conformers, residues that lack
+   atoms, nonstandard residues, breaks in a chain, bonds between the protein
+   and a ligand. Choose a finding to select its atoms as `(sele)`; Enter or
+   a double click zooms on them.
+4. Tick what to do: **Build missing heavy atoms**, **Replace nonstandard
+   residues**, **Add hydrogens** for a pH, **Relax**.
+5. **Prepare**. The run appears on the Runs page with its report; the copy
+   is the new object `<name>_prepared`. Your object is not changed, also
+   when the run fails or you cancel it.
+
+What the copy holds:
+
+- Of a residue with alternate conformers, the one with the highest occupancy
+  as a whole (the first letter when they are equal).
+- Protein, nucleic acid and water repaired by PDBFixer; hydrogens for the pH
+  by standard rules. Chain names, residue numbers and insertion codes stay.
+- Ligands, ions and anything else exactly as they were: no hydrogens added,
+  not checked, not relaxed. The report lists them.
+- With **Relax**: protein and water relaxed by OpenMM (Amber14, implicit
+  solvent, heavy atoms held near their places). The ligands are absent
+  during it, so look at their contacts afterwards. The hydrogens of your pH
+  are kept; if the force field cannot use them the run stops instead of
+  building them again for pH 7.
+
+The run folder (under the output folder of the Prediction page) holds
+`run.json` with the options and the report, `report.txt`, `log.txt` and the
+copy as mmCIF.
+
+Not done, and said so in every report: no pKa is predicted, no Asn, Gln or
+His is flipped, absent residues are not built, and the copy is not checked
+for docking or dynamics. Also:
+
+- A bond between the protein and a ligand (a glycan, a covalent inhibitor)
+  stops the hydrogens: leave that ligand out or untick the hydrogens. Without
+  new hydrogens the bond is kept.
+- A chain name of more than one letter is refused: rename it first.
+- A chain with a break cannot be relaxed.
+- Cancel takes effect between the stages, not inside one.
+
+Measured here: 1OKY (2,475 atoms; four lysines rebuilt, SEP replaced, three
+alternate conformers, staurosporine kept) took 2.4 s; 1RX1 0.4 s, and 30 s
+with Relax (heavy atoms moved 0.18 Å). Inspect took 1.0 s for 1AON (59,192
+atoms).
 
 ### The packages and what you see without them
 

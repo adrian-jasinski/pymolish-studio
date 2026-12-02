@@ -231,6 +231,132 @@
        </item>
       </layout>
      </widget>
+     <widget class="QWidget" name="page_prepare">
+      <attribute name="title"><string notr="true">Preparation</string></attribute>
+      <layout class="QGridLayout" name="grid_prepare">
+       <item row="0" column="0">
+        <widget class="QLabel" name="label_structure">
+         <property name="text"><string notr="true">&amp;Structure</string></property>
+         <property name="buddy"><cstring>structure</cstring></property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <layout class="QHBoxLayout" name="row_structure" stretch="1,0,0,0">
+         <item>
+          <widget class="QComboBox" name="structure"/>
+         </item>
+         <item>
+          <widget class="QLabel" name="label_state">
+           <property name="text"><string notr="true">S&amp;tate</string></property>
+           <property name="buddy"><cstring>structureState</cstring></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QSpinBox" name="structureState">
+           <property name="minimum"><number>1</number></property>
+           <property name="maximum"><number>1</number></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="inspect">
+           <property name="text"><string notr="true">&amp;Inspect</string></property>
+           <property name="toolTip"><string notr="true">Read the loaded objects and this structure again</string></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="label_contents">
+         <property name="text"><string notr="true">&amp;Keep</string></property>
+         <property name="alignment"><set>Qt::AlignLeading|Qt::AlignTop</set></property>
+         <property name="buddy"><cstring>contents</cstring></property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QListWidget" name="contents">
+         <property name="toolTip"><string notr="true">Untick what the prepared copy leaves out</string></property>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="label_findings">
+         <property name="text"><string notr="true">&amp;Findings</string></property>
+         <property name="alignment"><set>Qt::AlignLeading|Qt::AlignTop</set></property>
+         <property name="buddy"><cstring>findings</cstring></property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QListWidget" name="findings">
+         <property name="wordWrap"><bool>true</bool></property>
+         <property name="toolTip"><string notr="true">Choose a finding to select its atoms as (sele); Enter or a double click zooms on them</string></property>
+        </widget>
+       </item>
+       <item row="3" column="1">
+        <widget class="QCheckBox" name="fixAtoms">
+         <property name="text"><string notr="true">Build &amp;missing heavy atoms</string></property>
+         <property name="checked"><bool>true</bool></property>
+        </widget>
+       </item>
+       <item row="4" column="1">
+        <widget class="QCheckBox" name="fixNonstandard">
+         <property name="text"><string notr="true">Replace &amp;nonstandard residues by the standard ones</string></property>
+         <property name="checked"><bool>true</bool></property>
+        </widget>
+       </item>
+       <item row="5" column="1">
+        <layout class="QHBoxLayout" name="row_hydrogens" stretch="0,0,1">
+         <item>
+          <widget class="QCheckBox" name="fixHydrogens">
+           <property name="text"><string notr="true">Add h&amp;ydrogens to protein and water for pH</string></property>
+           <property name="checked"><bool>true</bool></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QDoubleSpinBox" name="ph">
+           <property name="accessibleName"><string notr="true">pH</string></property>
+           <property name="decimals"><number>1</number></property>
+           <property name="maximum"><double>14.0</double></property>
+           <property name="singleStep"><double>0.5</double></property>
+           <property name="value"><double>7.0</double></property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="spacer_hydrogens">
+           <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item row="6" column="1">
+        <widget class="QCheckBox" name="relax">
+         <property name="text"><string notr="true">&amp;Relax protein and water (heavy atoms held near their places)</string></property>
+         <property name="toolTip"><string notr="true">OpenMM, Amber14, implicit solvent; ligands and ions are absent during it</string></property>
+        </widget>
+       </item>
+       <item row="7" column="0">
+        <widget class="QLabel" name="label_prepared">
+         <property name="text"><string notr="true">N&amp;ame</string></property>
+         <property name="buddy"><cstring>preparedName</cstring></property>
+        </widget>
+       </item>
+       <item row="7" column="1">
+        <widget class="QLineEdit" name="preparedName"/>
+       </item>
+       <item row="8" column="0" colspan="2">
+        <layout class="QHBoxLayout" name="row_prepare" stretch="1,0">
+         <item>
+          <widget class="QLabel" name="prepareStatus">
+           <property name="wordWrap"><bool>true</bool></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="prepare">
+           <property name="text"><string notr="true">&amp;Prepare</string></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
      <widget class="QWidget" name="page_runs">
       <attribute name="title"><string notr="true">Runs</string></attribute>
       <layout class="QVBoxLayout" name="layout_runs">

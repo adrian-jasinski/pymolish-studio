@@ -4,6 +4,35 @@ CHANGE LOG
 
 2026-12-02 pymolish-studio
 
+	* 4.102.0
+
+	* Tasks: Prepare Structure... (plan 41c, the preparation core)
+	  - New page Preparation in the Tasks window, and Tasks >
+	    Prepare Structure...: choose the object and state, untick
+	    the chains, water, ligands and ions to leave out, read the
+	    findings (alternate conformers, residues that lack atoms,
+	    nonstandard residues, breaks in a chain, bonds between
+	    protein and ligand; a finding selects its atoms), then
+	    Prepare. The copy is a new object <name>_prepared; the run
+	    with its report is on the Runs page and in a run folder
+	    (run.json, report.txt, log.txt, the copy as mmCIF).
+	  - Protein, nucleic acid and water go through PDBFixer:
+	    missing heavy atoms, nonstandard residues, hydrogens for
+	    a pH. Ligands and ions are carried over as they are, with
+	    their bond orders, and nothing is downloaded. Of alternate
+	    conformers the one with the highest occupancy is kept per
+	    residue. Optional: relaxation of protein and water with
+	    OpenMM; the hydrogens of the chosen pH are kept, never
+	    built again for pH 7.
+	  - Refused, with the reason: hydrogens when the protein is
+	    bonded to a ligand, chain names of more than one letter,
+	    relaxation of a chain with a break. The source object is
+	    never changed.
+	  - fix_structure and minimize behave as before; their
+	    PDBFixer steps moved into one helper that both use.
+	  - Not done: pKa prediction, Asn/Gln/His flips, absent
+	    residues, hydrogens or checks for ligands (plan 41g).
+
 	* 4.101.0
 
 	* Tasks: the engines on this computer are found and listed

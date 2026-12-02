@@ -22,6 +22,7 @@ movies. These pages were checked with version 4.90.0.
 | Choose a preset, a surface, colors, transparency, light, theme or background | [Change how a structure looks](appearance.md) |
 | Find a ligand, see its pocket and its contacts, draw it in 2D | [Inspect a ligand and its pocket](ligands.md) |
 | Predict a protein, a complex or a protein with its ligand (Boltz-2, ESMFold, OpenFold3, LocalFold) | [Predict a structure](structures.md#predict-a-structure) |
+| Repair a structure for further work: choose what to keep, build missing atoms, add hydrogens, relax, get a report | [Prepare a structure](editing-analysis.md#prepare-a-structure) |
 | Read a sequence, align sequences, fit structures on each other | [Work with sequences and alignments](sequences.md) |
 | Compare many objects by numbers, rate them, import a spreadsheet | [Compare objects in the property table](properties.md) |
 | Store views, build a movie and export it | [Scenes and movies](scenes-movies.md) |

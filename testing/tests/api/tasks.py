@@ -342,6 +342,7 @@ def test_menu_and_toolbar():
     rows = [row[:2] for row in data[labels.index("Tasks")][2]]
     assert rows == [
         ("command", "Predict Structure..."),
+        ("command", "Prepare Structure..."),
         ("separator",),
         ("command", "Runs..."),
     ]
@@ -396,7 +397,7 @@ def test_window_opens_without_process(window, monkeypatch):
     import subprocess
 
     with mock.patch.object(subprocess, "Popen", side_effect=AssertionError):
-        window.show(1)
+        window.show(2)
         window.form.program.setEditText("/no/such/boltz")
     assert "is not installed" in window.form.programStatus.text()
     assert not window.form.predict.isEnabled()
@@ -437,7 +438,7 @@ def test_window_predicts_and_loads(window, fake, tmp_path, monkeypatch):
     form.msa.setCurrentIndex(2)  # none
     form.name.setText("test")
     window.predict()
-    assert window.running() and form.pages.currentIndex() == 1
+    assert window.running() and form.pages.currentWidget() is form.page_runs
     assert not form.predict.isEnabled()
     for _ in range(300):
         QtWidgets.QApplication.processEvents()
