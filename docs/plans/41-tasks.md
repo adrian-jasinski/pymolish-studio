@@ -2,6 +2,26 @@
 
 [Roadmap](../../PLAN.md) · requested and researched **2026-11-30**
 
+**41c shipped 2026-12-02 in 4.102.0; the engines are found and listed
+since 4.101.0.** 41c: Tasks > Prepare Structure... and the page
+Preparation (inspect, parts to keep, findings, repaired copy, report, run
+folder). Measured: 1OKY prepared in 2.4 s in the real window (four lysines
+rebuilt, SEP replaced, three alternate conformers, staurosporine kept with
+35 atoms), 1RX1 in 0.4 s and 29.9 s with Relax (energy 26,723 to -40,937
+kJ/mol, heavy atoms 0.18 Å), inspect 1.0 s for 1AON (59,192 atoms). Checks
+of the slice table that pass as tests: missing side chain (1OKY), altloc
+by occupancy and insertion code, ligand bond order, water and ion kept by
+default, source unchanged on failure and cancel, pH 4 histidine through
+the relaxation, no download (PDBFixer's `urlopen` not called). Left out:
+per-residue choices of conformer and replacement, suspect geometry, termini
+and caps, the original file as provenance (the loaded object is the
+source), Cancel inside a stage, Windows and macOS. 4.101.0: Program is a
+list of the engines found (installed environment, `PATH`, conda
+environments), 17 ms per search here. 41f was not built: no database was
+downloaded, as the user asked, and running the downloaded MMseqs2 was
+refused by the session's permission check (question 149). Question 148 is
+answered A: OpenFold3 is the OpenFold of this plan.
+
 **41b, 41d, 41e shipped 2026-12-01 in 4.100.0.** On the user's request
 the folding slices came before 41c: LocalFold in the browser with import
 of its Download All zip, ESMFold v1 through transformers, and OpenFold3

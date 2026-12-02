@@ -1,11 +1,18 @@
 # pymolish-studio — current roadmap
 
-Updated 2026-12-01 at **4.100.0**. Tasks > Predict Structure... has four
+Updated 2026-12-02 at **4.102.0**. Tasks > Prepare Structure... is new
+(41c, 4.102.0): inspect a loaded structure, choose what to keep, make a
+repaired copy with a report; ligands and ions are carried over untouched.
+In Predict Structure... the Program field lists every copy of the engine
+found on this computer (4.101.0, a request). **Question 148** is answered
+with A: OpenFold3 covers "OpenFold", 41e is done. **Question 149** is
+open: the local alignment search (41f) could not be tried here.
+
+Tasks > Predict Structure... has four
 engines: Boltz-2 (41a, 4.99.0), and ESMFold v1, OpenFold3 and LocalFold in
 the browser (41d, 41e, 41b, 4.100.0). Each installs into its own
 environment on Python 3.13, as the user asked, from the window, from
-`./install --engines=...` or `python -m pymol.tasks.install`. **Question
-148** is open: OpenFold3 was built where "OpenFold" was asked. Questions 140 and 141 are answered
+`./install --engines=...` or `python -m pymol.tasks.install`. Questions 140 and 141 are answered
 with B: pymolish goes to the browser through WebAssembly, with a static
 HTML and JavaScript page in the new repository `pymolish-wasm`. Slice
 **40b** shipped the same day: the core builds as a Pyodide wheel (4.98.1,
@@ -51,8 +58,11 @@ current-extra preparation before advanced chemistry). **41a shipped in
 4.99.0** (the Tasks menu and button, Boltz-2). On 2026-12-01 the user asked
 for more folding engines, installable with Python 3.13, and for measured
 speed: **41b, 41d and 41e shipped in 4.100.0** (LocalFold, ESMFold v1,
-OpenFold3, the installer, the faster PAE picture). Next is 41c, the
-preparation core.
+OpenFold3, the installer, the faster PAE picture). On 2026-12-02 the
+user asked for the engines to be found automatically (4.101.0), for the
+rest of folding without a database download, and for the preparation:
+**41c shipped in 4.102.0**. Left: 41g, the advanced preparation, and 41f,
+which waits for question 149.
 
 | Read more | Contents |
 | --- | --- |
@@ -76,7 +86,7 @@ in `AGENTS.md`; documentation alone takes no version.
 | 4 | **5d trial** — [Windows installer](docs/plans/05-builds-binaries.md#5d--windows-installer-and-code-signing) | Installer built in 4.97.0; CI installs, upgrades, launches headless and uninstalls it on a runner. Try the downloaded installer by hand on a clean Windows desktop. Signing waits for question 138. | The downloaded installer installs, opens a real window, upgrades and uninstalls on clean Windows with protections on; checksums verify. The expected "unknown publisher" SmartScreen prompt is recorded, not hidden. |
 | 5 | **39 trials** — [Install after cloning](docs/plans/39-source-install.md) | Scripts implemented in 4.96.1. Try complete installations on clean Debian/Ubuntu, Fedora, Windows x64 and Apple silicon, including the Linux Pixi fallback. | Record actual system-package installation, compiler/Pixi bootstrap, core/extras, rerun and a real Qt window on each system. Command simulations and a local Linux build already pass. |
 | 6 | **40c** — [Browser interface](docs/plans/40-web-browser.md#slices-if-chosen) | 40b shipped in 4.98.1 and 4.98.2 (one view, a command line). Next: the panels in HTML and JavaScript in `pymolish-wasm`, the Objects panel first; publication through GitHub Pages is approved by answer 142 A and is being prepared. | Each panel works on the static page with the pinned wheel; `npm test` in `pymolish-wasm` passes. |
-| 7 | **41** — [Tasks: folding and structure preparation](docs/plans/41-tasks.md) | 41a in 4.99.0; 41b, 41d, 41e in 4.100.0 (four engines, installed on Python 3.13). Next 41c preparation core, then 41f local alignment search (about 1 TB of databases: not testable on this machine, 203 GB free) and 41g advanced preparation. The AlphaFold 2 OpenFold waits for question 148. Engine trials on Windows and macOS are open. | Each selected slice passes its input, consent, result-preservation and real-backend checks; unsupported chemistry/platforms are explicit. No scientific engine or new dependency is added by the plan. |
+| 7 | **41** — [Tasks: folding and structure preparation](docs/plans/41-tasks.md) | 41a in 4.99.0; 41b, 41d, 41e in 4.100.0; the engines found and listed in 4.101.0; 41c, the preparation core, in 4.102.0. Next 41g advanced preparation, one part per release (absent residues and caps, site-specific protonation, ligand states, metals and covalent ligands, whole-complex relaxation; each needs its own dependency choice). 41f local alignment search waits for question 149: no database was downloaded, as the user asked, and running MMseqs2 was refused here. Engine and preparation trials on Windows and macOS are open. | Each selected slice passes its input, consent, result-preservation and real-backend checks; unsupported chemistry/platforms are explicit. No scientific engine or new dependency is added by the plan. |
 | any time | **1b** — [Measured performance work](docs/plans/01-performance-gpu.md) | Profile surface triangulation and sticks/lines drawn as triangles on a quiet machine; driver comparisons also need Windows/macOS. | Each change has before/after measurements. |
 
 The remaining documentation, the Windows installer trial and the
@@ -102,19 +112,31 @@ on 2026-11-30 and 40b is built (4.98.1, 4.98.2).
 2026-11-30: publish the browser page through GitHub Pages and follow all
 recommended Tasks choices. **No question among 142–147 remains open.**
 Publication is being prepared. Tasks is order 7: 41a in 4.99.0, 41b, 41d
-and 41e in 4.100.0; next the preparation core. New preparation dependencies
+and 41e in 4.100.0, 41c in 4.102.0; next the advanced preparation (41g). New preparation dependencies
 will be selected in their own later slices. The folding engines are not
 dependencies of pymolish: they install, on request, into environments of
 their own.
 
-**Question 148 (open), OpenFold.** Asked on 2026-12-01 for "OpenFold";
-built: OpenFold3 0.5.1, the same lab's AlphaFold 3 reproduction, which
-installs with pip on Python 3.13 and ran here. The AlphaFold 2 OpenFold
-has no PyPI package and needs a CUDA compiler build (none on this machine).
+[Answer 148 A](PLAN-DONE.md#decision-148) was given on 2026-12-02:
+OpenFold3 covers "OpenFold"; 41e is done.
 
-- **A (recommended):** OpenFold3 covers the request; plan 41e is done.
-- **B:** also try the AlphaFold 2 OpenFold (CUDA toolkit build, alignments
-  and template databases; may not build for an RTX 50 card).
+**Question 149 (open), local alignment search (41f).** The user asked on
+2026-12-02 to continue folding without downloading the databases. Only the
+MMseqs2 program was downloaded (19 MB,
+`~/.cache/pymolish-tools/mmseqs-download/mmseqs.tar.gz`, not unpacked);
+the session's permission check refused to run it, so no search was tried
+and nothing of 41f was built.
+
+- **A (recommended):** a search with plain MMseqs2 in any database you make
+  yourself with `mmseqs createdb` from a FASTA file: one alignment per
+  chain, fed to Boltz-2 and OpenFold3 as files; chains of a complex are not
+  paired. Needs MMseqs2 runnable here: allow the session to run it, or
+  install it (`sudo apt install mmseqs2`, or bioconda).
+- **B:** ColabFold's own search (`colabfold_search`) with its databases,
+  paired for complexes. Its databases are about 1 TB by its documentation
+  (an estimate, not measured), so it cannot be tried on this machine
+  without the download you ruled out.
+- **C:** leave 41f out; alignments stay files or the ColabFold server.
 
 [Answer 139 A](PLAN-DONE.md#decision-139) is recorded and built.
 [Answer 137 A](PLAN-DONE.md#decision-137) is recorded
@@ -128,8 +150,9 @@ The following checks remain:
 - `feature16` was merged through `1867d0cb` (PRs 14 and 15); CI run
   46011573049 passed every job, Windows py313 included. 4.98.0 (the
   Movie button), 4.98.1 to 4.98.2 (the browser build, with the new
-  CI job `build-Pyodide`), 4.99.0 (Tasks, 41a) and 4.100.0 (engines, 41b,
-  41d, 41e) are committed locally, not pushed;
+  CI job `build-Pyodide`), 4.99.0 (Tasks, 41a), 4.100.0 (engines, 41b,
+  41d, 41e), 4.101.0 (engines found) and 4.102.0 (preparation, 41c) are
+  committed locally, not pushed (7 commits ahead of `origin/feature16`);
   `pymolish-wasm` has two local commits, not pushed.
 - Open the browser page in your own browser, on your GPU: in
   `~/code/pymolish-wasm` run `python3 -m http.server 8000` and open
@@ -145,6 +168,16 @@ The following checks remain:
   optional extras, refusal/retry path and the printed launch command.
   Windows cmd preview was checked here, not a compiler installation;
   macOS/Fedora routes were simulated, not run on those systems.
+- `.venv` still holds 4.100.0, because your pymolish ran from it on
+  2026-12-02: rebuild it to get 4.101.0 and 4.102.0 (they were built and
+  tested in a scratch environment).
+- Try Tasks > Prepare Structure... on a structure of yours
+  ([docs](docs/editing-analysis.md#prepare-a-structure)): untick a ligand,
+  choose a finding, prepare with and without Relax, read the report, Cancel
+  a relaxation. Here it ran in the real window only on 1OKY, by keyboard.
+- In Predict Structure... open the Program list: it should show the three
+  engines installed here; with an engine of your own in a conda environment
+  it should show that one too (tried here only with a stand-in on `PATH`).
 - Try Tasks > Predict Structure... with each engine
   ([docs](docs/structures.md#predict-a-structure)): fold one of your
   proteins, try the consent window, Cancel and quitting during a run. The

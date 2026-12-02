@@ -2,7 +2,17 @@
 
 [Back to the roadmap](PLAN.md).
 
-**Shipped state, checked 2026-12-01: 4.100.0.** Tasks has four engines:
+**Shipped state, checked 2026-12-02: 4.102.0.** Tasks > Prepare
+Structure... (41c): a Preparation page that inspects a loaded object
+(parts to keep, findings that select their atoms) and makes a repaired
+copy `<name>_prepared` with a report: PDBFixer for protein, nucleic acid
+and water, optional OpenMM relaxation that keeps the hydrogens of the
+chosen pH, ligands and ions carried over with their bond orders, no
+download, the source never changed. In Predict Structure... the Program
+field lists every copy of the engine found (installed environment, `PATH`,
+conda environments; 4.101.0). Suite: 1269 passed, 226 skipped.
+
+At 4.100.0, Tasks has four engines:
 Boltz-2, ESMFold v1 (transformers), OpenFold3 0.5.1 and LocalFold in the
 browser (import of its Download All zip). Each of the first three installs
 into its own environment on Python 3.13 (Install... in the window,
@@ -141,6 +151,8 @@ since 4.97.0, the unsigned per-user installer (answer 137 A); signing
 | 4.98.0 | Movie button moved from the action toolbar to the row under the object list, after SEQ; the row fills its width, the mouse mode button taking the spare width (a request, step 32). |
 | 4.98.1 | Build: the core as a Pyodide wheel (Emscripten, WebGL 2, GLSL ES 3.00 shaders); CI job `build-Pyodide` with a Node smoke test; the wheel joins the release (40b). |
 | 4.98.2 | No feature on desktops: in WebGL 2 spheres, surfaces and labels draw; the surface transparency sort takes the shaders' matrix instead of asking GL (40b). |
+| 4.102.0 | Tasks > Prepare Structure... (41c): Preparation page, inspection with findings, parts to keep, repair by PDBFixer, optional relaxation, ligands and ions untouched, report and run folder. |
+| 4.101.0 | Predict Structure...: Program is a list of the engines found on this computer (installed, `PATH`, conda environments); a path can still be typed or chosen. The installed copy is now the default before `PATH`. |
 | 4.100.0 | Tasks engines (41b, 41d, 41e): ESMFold v1, OpenFold3, LocalFold in the browser with Import Result...; Install... and `--engines` set engines up on Python 3.13; the PAE picture built once. |
 | 4.99.0 | Tasks (41a): menu Tasks and a Tasks button; Predict Structure... with Boltz-2 in its own environment, alignment files, a consented ColabFold search or none; Runs page with Cancel, scores and PAE; results as `boltz_<name>` colored by pLDDT. |
 
