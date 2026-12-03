@@ -119,7 +119,7 @@ def test_refuses_strangers(url):
     assert post(url, [ping])[0] == 400  # no batches
     try:  # refused unread: the client sees 413 or a closed connection
         assert post(url, "x" * (agent_server.MAX_BODY + 1))[0] == 413
-    except urllib.error.URLError:
+    except OSError:  # URLError while sending, a reset while reading (Windows)
         pass
     with pytest.raises(urllib.error.HTTPError) as error:  # no event stream
         urllib.request.urlopen(url, timeout=10)
