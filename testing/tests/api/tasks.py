@@ -291,20 +291,25 @@ def test_programs_found(tmp_path, monkeypatch):
     from pymol import tasks
     from pymol.tasks import esmfold
 
+    # an environment as this system lays it out
+    sub, exe = ("Scripts", ".exe") if os.name == "nt" else ("bin", "")
+
     def env(folder, *packages):
-        (folder / "bin").mkdir(parents=True)
+        (folder / sub).mkdir(parents=True)
         for name in ("boltz", "python"):
-            (folder / "bin" / name).write_text("")
-            (folder / "bin" / name).chmod(0o755)
+            (folder / sub / (name + exe)).write_text("")
+            (folder / sub / (name + exe)).chmod(0o755)
         for package in packages:
             (
                 folder / "lib/python3.13/site-packages" / (package + "-1.dist-info")
             ).mkdir(parents=True)
-        return str(folder / "bin" / "boltz")
+        return str(folder / sub / ("boltz" + exe))
 
     home = tmp_path / "home"
     monkeypatch.setenv("HOME", str(home))
+    monkeypatch.setenv("USERPROFILE", str(home))  # Path.home() on Windows
     monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "data"))
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "data"))
     on_path = env(tmp_path / "on path")
     listed = env(tmp_path / "listed", "transformers", "torch")
     globbed = env(home / "miniforge3" / "envs" / "fold", "transformers")
@@ -312,15 +317,16 @@ def test_programs_found(tmp_path, monkeypatch):
     (home / ".conda" / "environments.txt").write_text(
         "%s\n%s\n" % (tmp_path / "listed", tmp_path / "gone")
     )
-    monkeypatch.setenv("PATH", str(tmp_path / "on path" / "bin"))
+    monkeypatch.setenv("PATH", str(tmp_path / "on path" / sub))
     own = env(tasks.engines_dir() / "boltz")
     assert boltz.programs() == [on_path, listed, globbed]  # install not finished
     tasks.complete("boltz").write_text("boltz")
     assert boltz.programs() == [own, on_path, listed, globbed]
     assert boltz.executable() == own and boltz.executable(listed) == listed
-    assert esmfold.programs() == [str(tmp_path / "listed" / "bin" / "python")]
-    (tmp_path / "on path" / "bin" / "boltz").chmod(0o644)  # not a program
-    assert boltz.programs() == [own, listed, globbed]
+    assert esmfold.programs() == [str(tmp_path / "listed" / sub / ("python" + exe))]
+    if os.name != "nt":  # there every file counts as a program
+        (tmp_path / "on path" / "bin" / "boltz").chmod(0o644)  # not a program
+        assert boltz.programs() == [own, listed, globbed]
 
 
 def test_menu_and_toolbar():
@@ -368,11 +374,17 @@ def window(tmp_path, monkeypatch):
     import pmg_qt
     from pmg_qt import tasks
 
-    QtCore.QSettings.setPath(
-        QtCore.QSettings.Format.NativeFormat,
-        QtCore.QSettings.Scope.UserScope,
-        str(tmp_path / "settings"),
-    )
+    class Settings(QtCore.QSettings):
+        """A file of this test: the native format of Windows is the
+        registry, which setPath does not redirect, so one test's choices
+        reached the next."""
+
+        def __init__(self, *names):
+            super().__init__(
+                str(tmp_path / "settings.ini"), QtCore.QSettings.Format.IniFormat
+            )
+
+    monkeypatch.setattr(QtCore, "QSettings", Settings)
     monkeypatch.setenv("BOLTZ_CACHE", str(tmp_path / "cache"))
     # no engine of this machine: an empty engines folder, nothing on PATH
     monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "data"))
