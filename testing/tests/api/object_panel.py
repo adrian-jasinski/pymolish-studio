@@ -661,7 +661,9 @@ def test_footer_row():
     assert all(b.iconSize() == QtCore.QSize(20, 20) for b in buttons)
     host.show()
     try:
-        for width in (footer.minimumSizeHint().width(), 400, 700):
+        # from the narrowest the row can be: on Windows that is above 400
+        least = footer.minimumSizeHint().width()
+        for width in (least, least + 60, least + 360):
             footer.resize(width, 40)
             for _ in range(3):
                 QtWidgets.QApplication.processEvents()
