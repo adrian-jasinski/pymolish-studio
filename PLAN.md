@@ -6,9 +6,9 @@ or SDF files in; cleanup, charge states for a pH, tautomers, stereoisomers
 and conformers; 3D structures with hydrogens out, as one object and an SDF
 file. All of it is RDKit, but the charge states: by **answer 150 B** they
 come from our own table of 27 common groups with typical pKa values, not
-from a prediction for the molecule. Step 42 is finished; **question 151**
-(its name, the form of the result, the defaults) is open and built as
-recommended.
+from a prediction for the molecule. Step 42 is finished. Of **question
+151** the name is answered with A (Prepare Ligands..., as built); the form
+of the result and the defaults are open and built as recommended.
 
 Tasks > Prepare Structure... came the day before
 (41c, 4.102.0): inspect a loaded structure, choose what to keep, make a
@@ -152,11 +152,11 @@ and nothing of 41f was built.
 42 (ligand preparation) and is built in 4.103.0: the charge states for a pH
 come from our own table of common groups on RDKit, with no new dependency.
 
-**Question 151 (open), small choices of step 42**, built as recommended
-in 4.103.0 until you say otherwise:
+**Question 151, small choices of step 42.** The name is answered
+(2026-12-03, **A**): Tasks > Prepare Ligands..., page Ligands, as built in
+4.103.0. Two parts are **open**, built as recommended until you say
+otherwise:
 
-- Name: **A (built)** Tasks > Prepare Ligands..., page Ligands. **B:**
-  Ligand Preparation.
 - The result in the session: **A (built)** one object with a state per
   structure, as `load` does with an SDF file. **B:** one object per
   structure. **C:** one object per ligand.

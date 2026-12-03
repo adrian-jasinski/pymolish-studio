@@ -145,7 +145,7 @@ Built as recommended; each is a small change if another is preferred.
 
 | Choice | Built | Alternatives |
 | --- | --- | --- |
-| Name | **Prepare Ligands...**, page **Ligands** | Ligand Preparation; LigPrep (a Schrödinger product name: avoided) |
+| Name (answered **A** on 2026-12-03) | **Prepare Ligands...**, page **Ligands** | Ligand Preparation; LigPrep (a Schrödinger product name: avoided) |
 | Result in the session | One object, one state per structure (what `load` does with an SDF file) | One object per structure; one object per ligand |
 | Defaults | pH 7.0 ± 2.0, 32 structures, tautomers and stereoisomers on, one conformer (LigPrep's defaults as remembered, not checked here) | pH 7.4; a narrower range, which gives fewer states |
 
