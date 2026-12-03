@@ -343,6 +343,7 @@ def test_menu_and_toolbar():
     assert rows == [
         ("command", "Predict Structure..."),
         ("command", "Prepare Structure..."),
+        ("command", "Prepare Ligands..."),
         ("separator",),
         ("command", "Runs..."),
     ]

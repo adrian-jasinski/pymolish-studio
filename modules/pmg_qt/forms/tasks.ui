@@ -357,6 +357,187 @@
        </item>
       </layout>
      </widget>
+     <widget class="QWidget" name="page_ligands">
+      <attribute name="title"><string notr="true">Ligands</string></attribute>
+      <layout class="QGridLayout" name="grid_ligands">
+       <item row="0" column="0">
+        <widget class="QLabel" name="label_ligandInput">
+         <property name="text"><string notr="true">&amp;Ligands</string></property>
+         <property name="alignment"><set>Qt::AlignLeading|Qt::AlignTop</set></property>
+         <property name="buddy"><cstring>ligandInput</cstring></property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QPlainTextEdit" name="ligandInput">
+         <property name="tabChangesFocus"><bool>true</bool></property>
+         <property name="lineWrapMode"><enum>QPlainTextEdit::NoWrap</enum></property>
+         <property name="placeholderText"><string notr="true">One ligand per line: a SMILES, then a name if you like
+CC(=O)Oc1ccccc1C(=O)O aspirin</string></property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <layout class="QHBoxLayout" name="row_ligandFile" stretch="0,1">
+         <item>
+          <widget class="QPushButton" name="ligandFile">
+           <property name="text"><string notr="true">Add &amp;File...</string></property>
+           <property name="toolTip"><string notr="true">Add the molecules of SDF, MOL, MOL2, SMILES or CSV files as lines</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="ligandCount">
+           <property name="alignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="label_ligandCharges">
+         <property name="text"><string notr="true">&amp;Charges</string></property>
+         <property name="buddy"><cstring>ligandCharges</cstring></property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <layout class="QHBoxLayout" name="row_ligandCharges" stretch="0,0,0,0,0,1">
+         <item>
+          <widget class="QComboBox" name="ligandCharges">
+           <property name="toolTip"><string notr="true">States for the pH: from a short table of typical pKa values of common groups</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="label_ligandPh">
+           <property name="text"><string notr="true">p&amp;H</string></property>
+           <property name="buddy"><cstring>ligandPh</cstring></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QDoubleSpinBox" name="ligandPh">
+           <property name="decimals"><number>1</number></property>
+           <property name="maximum"><double>14.0</double></property>
+           <property name="singleStep"><double>0.5</double></property>
+           <property name="value"><double>7.0</double></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="label_ligandPhRange">
+           <property name="text"><string notr="true">±</string></property>
+           <property name="buddy"><cstring>ligandPhRange</cstring></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QDoubleSpinBox" name="ligandPhRange">
+           <property name="accessibleName"><string notr="true">pH range</string></property>
+           <property name="toolTip"><string notr="true">A group whose typical pKa is this near the pH gives both forms; 0 gives one state</string></property>
+           <property name="decimals"><number>1</number></property>
+           <property name="maximum"><double>7.0</double></property>
+           <property name="singleStep"><double>0.5</double></property>
+           <property name="value"><double>2.0</double></property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="spacer_ligandCharges">
+           <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item row="3" column="1">
+        <widget class="QCheckBox" name="ligandTautomers">
+         <property name="text"><string notr="true">&amp;Tautomers: the drawn form and the forms ranked best</string></property>
+         <property name="toolTip"><string notr="true">Ranked by a rule score of RDKit, which is not an energy</string></property>
+         <property name="checked"><bool>true</bool></property>
+        </widget>
+       </item>
+       <item row="4" column="1">
+        <widget class="QCheckBox" name="ligandStereo">
+         <property name="text"><string notr="true">&amp;Stereoisomers: vary the centers and double bonds left open</string></property>
+         <property name="toolTip"><string notr="true">A stated configuration is never changed. Unticked: one isomer is built</string></property>
+         <property name="checked"><bool>true</bool></property>
+        </widget>
+       </item>
+       <item row="5" column="1">
+        <widget class="QCheckBox" name="ligandDesalt">
+         <property name="text"><string notr="true">Largest f&amp;ragment only (takes away salts, counterions, solvent)</string></property>
+         <property name="checked"><bool>true</bool></property>
+        </widget>
+       </item>
+       <item row="6" column="1">
+        <layout class="QHBoxLayout" name="row_ligandLimits" stretch="0,0,0,0,0,0,1">
+         <item>
+          <widget class="QLabel" name="label_ligandMax">
+           <property name="text"><string notr="true">At &amp;most</string></property>
+           <property name="buddy"><cstring>ligandMax</cstring></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QSpinBox" name="ligandMax">
+           <property name="toolTip"><string notr="true">Structures per ligand: tautomers, charge states and stereoisomers together</string></property>
+           <property name="minimum"><number>1</number></property>
+           <property name="maximum"><number>256</number></property>
+           <property name="value"><number>32</number></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="label_ligandConformers">
+           <property name="text"><string notr="true">structures per ligand;  c&amp;onformers of each</string></property>
+           <property name="buddy"><cstring>ligandConformers</cstring></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QSpinBox" name="ligandConformers">
+           <property name="toolTip"><string notr="true">More than one: five times as many are built and the lowest in energy kept</string></property>
+           <property name="minimum"><number>1</number></property>
+           <property name="maximum"><number>20</number></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="label_ligandWeight">
+           <property name="text"><string notr="true">lea&amp;ve out above</string></property>
+           <property name="buddy"><cstring>ligandWeight</cstring></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QSpinBox" name="ligandWeight">
+           <property name="toolTip"><string notr="true">Ligands heavier than this are left out</string></property>
+           <property name="specialValueText"><string notr="true">no limit</string></property>
+           <property name="suffix"><string notr="true"> Da</string></property>
+           <property name="maximum"><number>5000</number></property>
+           <property name="singleStep"><number>50</number></property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="spacer_ligandLimits">
+           <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item row="7" column="0">
+        <widget class="QLabel" name="label_ligandName">
+         <property name="text"><string notr="true">N&amp;ame</string></property>
+         <property name="buddy"><cstring>ligandName</cstring></property>
+        </widget>
+       </item>
+       <item row="7" column="1">
+        <widget class="QLineEdit" name="ligandName">
+         <property name="placeholderText"><string notr="true">ligands</string></property>
+        </widget>
+       </item>
+       <item row="8" column="0" colspan="2">
+        <layout class="QHBoxLayout" name="row_prepareLigands" stretch="1,0">
+         <item>
+          <widget class="QLabel" name="ligandStatus">
+           <property name="wordWrap"><bool>true</bool></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="prepareLigands">
+           <property name="text"><string notr="true">&amp;Prepare</string></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
      <widget class="QWidget" name="page_runs">
       <attribute name="title"><string notr="true">Runs</string></attribute>
       <layout class="QVBoxLayout" name="layout_runs">

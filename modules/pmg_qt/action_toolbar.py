@@ -260,7 +260,9 @@ class ActionToolbar(QtWidgets.QToolBar):
 
         # icon and text, as asked (docs/plans/41-tasks.md)
         self.tasks = self._menu_button(
-            "Tasks", "Predict or prepare a structure; the runs", icon="play"
+            "Tasks",
+            "Predict or prepare a structure, prepare ligands; the runs",
+            icon="play",
         )
         if tasks is not None:
             self.tasks.setMenu(tasks)

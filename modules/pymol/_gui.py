@@ -65,6 +65,7 @@ class PyMOLDesktopGUI(object):
     shortcut_menu_edit_dialog = None
     predict_structure_dialog = None
     prepare_structure_dialog = None
+    prepare_ligands_dialog = None
     task_runs_dialog = None
 
     def new_window(self, extra_argv=()):
@@ -675,6 +676,7 @@ class PyMOLDesktopGUI(object):
             ('menu', 'Tasks', [
                 ('command', 'Predict Structure...', self.predict_structure_dialog),
                 ('command', 'Prepare Structure...', self.prepare_structure_dialog),
+                ('command', 'Prepare Ligands...', self.prepare_ligands_dialog),
                 ('separator',),
                 ('command', 'Runs...', self.task_runs_dialog),
             ]),

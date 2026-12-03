@@ -1160,8 +1160,11 @@ PyMOL> color ye<TAB>    (will autocomplete "yellow")
     def prepare_structure_dialog(self):
         self.tasks_window(1)
 
-    def task_runs_dialog(self):
+    def prepare_ligands_dialog(self):
         self.tasks_window(2)
+
+    def task_runs_dialog(self):
+        self.tasks_window(3)
 
     def timeline_panel_dialog(self):
         self.timeline_panel.show()

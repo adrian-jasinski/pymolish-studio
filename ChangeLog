@@ -2,6 +2,43 @@
 CHANGE LOG
 =========================================================================
 
+2026-12-03 pymolish-studio
+
+	* 4.103.0
+
+	* Tasks: Prepare Ligands... (plan 42a)
+	  - New page Ligands in the Tasks window, and Tasks >
+	    Prepare Ligands...: one ligand per line (a SMILES, then a
+	    name), or Add File... for SDF, MOL, MOL2, SMILES and CSV
+	    files. Prepare makes 3D structures with hydrogens: the
+	    charge states for a pH, tautomers, stereoisomers and, on
+	    request, several conformers of each. The result is one new
+	    object with a state per structure; the run with its report
+	    is on the Runs page and in a run folder (input.smi,
+	    ligands.sdf, report.txt, run.json, log.txt).
+	  - Per ligand: cleanup, the largest fragment only (salts,
+	    counterions and solvent taken away), neutral, as given or
+	    the states inside pH +/- a range, the drawn tautomer and
+	    the ones RDKit ranks best, every center and double bond
+	    left open varied (a stated configuration is never
+	    changed), ETKDG and MMFF94 (UFF where MMFF94 has no
+	    parameters). At most 32 structures per ligand by default.
+	  - The charge states come from a table of 27 common groups
+	    with typical pKa values (RULES in pymol/tasks/ligprep.py,
+	    listed in docs/editing-analysis.md), not from a pKa
+	    predicted for the molecule; the values were written from
+	    memory and not checked against a source. Window, report
+	    and docs say so. No new dependency: rdkit (extra chem).
+	  - Left out with the reason, the others are prepared: a line
+	    RDKit cannot read, elements outside H B C N O F Si P S Cl
+	    Se Br I, a weight above the chosen limit, a molecule
+	    already in the list, no 3D coordinates.
+	  - Nothing is downloaded. Not there: a loaded object as
+	    input, the data fields of an SDF file, stereoisomers of
+	    stated centers.
+	  - The Runs page is page 4 of the Tasks window now; the
+	    Tasks button's tooltip names the new entry.
+
 2026-12-02 pymolish-studio
 
 	* 4.102.0

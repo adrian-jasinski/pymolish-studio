@@ -319,7 +319,7 @@ alignments searched on this computer. One prediction runs at a time.
 | `list_uniprot_structures`, `fetch_by_uniprot` | `rest.uniprot.org`, then as `fetch` |
 | `fetch_uniprot_ligands` | `rest.uniprot.org`, `data.rcsb.org`, `files.rcsb.org` |
 | `fetch_fold` | `alphafold.ebi.ac.uk`; for a sequence `api.esmatlas.com` (and `rest.uniprot.org` to look one up) |
-| Tasks > Prepare Structure... | Nothing. |
+| Tasks > Prepare Structure..., Tasks > Prepare Ligands... | Nothing. |
 | Tasks > Predict Structure... | Only with the ColabFold alignment and your yes: `api.colabfold.com` (the protein sequences). Installing an engine: `pypi.org`, `download.pytorch.org`, and for the model files `huggingface.co`, `model-gateway.boltz.bio` or OpenFold3's AWS bucket (nothing of yours). LocalFold: whatever its page does, in your browser. |
 
 A UniProt or prediction request that gets no answer within two minutes ends

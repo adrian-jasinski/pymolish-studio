@@ -1,11 +1,12 @@
 """
-Tasks window: the Prediction, Preparation and Runs pages
-(docs/plans/41-tasks.md). One run at a time: a prediction in a separately
-installed program, or a preparation in a worker thread; closing the window
-does not stop it.
+Tasks window: the Prediction, Preparation, Ligands and Runs pages
+(docs/plans/41-tasks.md, 42-ligand-preparation.md). One run at a time: a
+prediction in a separately installed program, or a preparation in a worker
+thread; closing the window does not stop it.
 """
 
 import html
+import importlib.util
 import json
 import sys
 import threading
@@ -15,7 +16,15 @@ from pathlib import Path
 from pymol import CmdException, sequence, tasks
 from pymol.Qt import QtCore, QtGui, QtWidgets
 from pymol.Qt.utils import AsyncFunc, getMonospaceFont
-from pymol.tasks import boltz, esmfold, localfold, log_tail, openfold3, prepare
+from pymol.tasks import (
+    boltz,
+    esmfold,
+    ligprep,
+    localfold,
+    log_tail,
+    openfold3,
+    prepare,
+)
 
 Qt = QtCore.Qt
 DOCS = (
@@ -38,6 +47,11 @@ MSA_NOTES = (
     "One file per different chain; its first sequence must be that chain.",
     "You see what is sent, and to where, before anything leaves this computer.",
     "Without an alignment, natural proteins are usually predicted less well.",
+)
+CHARGES = (  # the Charges list of the Ligands page: label, ligprep's word
+    ("States for the pH", "ph"),
+    ("Neutral", "neutral"),
+    ("As given", "given"),
 )
 PAE_MAX = 30.0  # Å: white in the PAE picture, 0 is green
 PAE_SIDE = 180  # pixels
@@ -107,8 +121,14 @@ class TasksWindow:
         form.findings.currentRowChanged.connect(self.select_finding)
         form.findings.itemActivated.connect(lambda _: self.select_finding(zoom=True))
         form.prepare.clicked.connect(self.prepare)
+        form.ligandCharges.addItems([label for label, _ in CHARGES])
+        form.ligandCharges.currentIndexChanged.connect(lambda _: self.show_ligands())
+        form.ligandInput.textChanged.connect(self.show_ligands)
+        form.ligandFile.clicked.connect(self.add_ligand_file)
+        form.prepareLigands.clicked.connect(self.prepare_ligands)
         form.pages.currentChanged.connect(self.show_page)
         self.show_engine()
+        self.show_ligands()
         self.show_run()
         self.dialog.resize(640, 680)
 
@@ -574,6 +594,83 @@ class TasksWindow:
             lambda: prepare.run(folder, record, self.cancel, _self=self.cmd),
         )
 
+    # Ligands page
+
+    def show_ligands(self):
+        """The count of ligands, the pH fields only where they count, and
+        Prepare only with RDKit and something to prepare."""
+        form = self.form
+        count = len(ligprep.read_text(form.ligandInput.toPlainText()))
+        form.ligandCount.setText("%d ligand%s" % (count, "" if count == 1 else "s"))
+        by_ph = CHARGES[form.ligandCharges.currentIndex()][1] == "ph"
+        for widget in (
+            form.label_ligandPh,
+            form.ligandPh,
+            form.label_ligandPhRange,
+            form.ligandPhRange,
+        ):
+            widget.setEnabled(by_ph)
+        missing = importlib.util.find_spec("rdkit") is None
+        form.ligandStatus.setText(
+            "Ligand preparation needs RDKit: pip install 'pymolish[chem]'"
+            if missing
+            else "The result is one new object with a state per structure. "
+            "Charge states follow typical pKa values of common groups, not a "
+            "prediction for the molecule: review them."
+        )
+        form.prepareLigands.setEnabled(
+            bool(count) and not missing and not self.running()
+        )
+
+    def add_ligand_file(self):
+        """The molecules of the chosen files as lines of the box."""
+        names, _ = QtWidgets.QFileDialog.getOpenFileNames(
+            self.dialog,
+            "Add ligands",
+            "",
+            "Molecules (*.sdf *.sd *.mol *.mol2 *.smi *.smiles *.csv *.txt);;All (*)",
+        )
+        unread = 0
+        for name in names:
+            try:
+                rows = ligprep.read_file(name)
+            except (CmdException, OSError, ValueError) as exc:
+                self.form.ligandStatus.setText("%s: %s" % (Path(name).name, exc))
+                return
+            unread += len([smiles for smiles, _ in rows if not smiles])
+            self.form.ligandInput.appendPlainText(
+                "\n".join(("%s %s" % row).strip() for row in rows if row[0])
+            )
+        if unread:
+            self.form.ligandStatus.setText(
+                "%d molecules could not be read and were not added." % unread
+            )
+
+    def prepare_ligands(self):
+        form = self.form
+        if self.running():
+            return
+        options = {
+            "charges": CHARGES[form.ligandCharges.currentIndex()][1],
+            "ph": form.ligandPh.value(),
+            "ph_range": form.ligandPhRange.value(),
+            "tautomer": form.ligandTautomers.isChecked(),
+            "stereo": form.ligandStereo.isChecked(),
+            "desalt": form.ligandDesalt.isChecked(),
+            "limit": form.ligandMax.value(),
+            "conformers": form.ligandConformers.value(),
+            "max_weight": form.ligandWeight.value(),
+            "name": form.ligandName.text().strip(),
+        }
+        try:
+            folder, record = ligprep.start(
+                form.output.text(), form.ligandInput.toPlainText(), options
+            )
+        except (CmdException, OSError) as exc:
+            form.ligandStatus.setText(str(exc))
+            return
+        self.start(folder, record, lambda: ligprep.run(folder, record, self.cancel))
+
     def close_ok(self, close):
         """Before quitting: False while a prediction runs. Asks whether to
         stop it; once it has stopped, `close` is called again."""
@@ -618,6 +715,7 @@ class TasksWindow:
         )
         self.form.predict.setEnabled(False)
         self.form.prepare.setEnabled(False)
+        self.form.prepareLigands.setEnabled(False)
         self.form.pages.setCurrentWidget(self.form.page_runs)
         self.timer.start()
         self.show_run()
@@ -631,15 +729,25 @@ class TasksWindow:
         self.fill_programs()  # a new install is in the list; Predict usable again
         self.show_page()  # Prepare usable again, the prepared copy in the list
         self.form.prepare.setEnabled(self.ready)
+        self.show_ligands()
         if run["record"]["status"] == "done":
             self.load(run)
         self.show_run()
 
     def load(self, run):
         """Each prediction of a run into a new object, colored by pLDDT,
-        which every engine here writes into the B-factor column (0 to 100)."""
+        which every engine here writes into the B-factor column (0 to 100).
+        Prepared ligands into one object, a state per structure."""
         from pymol.fetching import color_plddt
 
+        record = run["record"] if run else {}
+        if record.get("engine") == ligprep.NAME:
+            name = self.cmd.get_unused_name(
+                record["options"].get("name") or "ligands", 0
+            )
+            self.cmd.load(str(Path(run["folder"], ligprep.OUTPUT)), name)
+            run["objects"][ligprep.OUTPUT] = name
+            return self.show_run()
         adapter = run and ADAPTERS.get(run["record"].get("engine"))
         if not adapter:
             return
@@ -681,7 +789,15 @@ class TasksWindow:
         active = run is not None and run["record"]["status"] == "running"
         form.busy.setVisible(active)
         form.cancel.setEnabled(active and not self.cancel.is_set())
-        form.load.setEnabled(bool(run and run["record"].get("results")))
+        form.load.setEnabled(
+            bool(
+                run
+                and (
+                    run["record"].get("results")
+                    or (run["record"].get("report") or {}).get("structures")
+                )
+            )
+        )
         form.openFolder.setEnabled(run is not None)
         if run is None:
             form.runInfo.setText("No run yet. Predictions you start appear here.")
@@ -739,6 +855,8 @@ def _info(run, log):
     if record.get("error"):
         lines.append("Error: " + html.escape(record["error"]))
     lines += [html.escape(line) for line in record.get("summary") or ()]
+    if run["objects"] and not record.get("results"):
+        lines.append("Loaded as " + html.escape(", ".join(run["objects"].values())))
     for result in record.get("results") or ():
         scores = result.get("confidence")
         text = (

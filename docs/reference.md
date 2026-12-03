@@ -212,7 +212,7 @@ installation with `pip` adds the Python packages by name.
 
 | For | Package | Install |
 | --- | --- | --- |
-| Molecules from SMILES, optimize a ligand, stereochemistry, ligand in 2D | rdkit | `pip install 'pymolish[chem]'` |
+| Molecules from SMILES, optimize a ligand, prepare ligands, stereochemistry, ligand in 2D | rdkit | `pip install 'pymolish[chem]'` |
 | Fix a structure, relax a protein | pdbfixer, openmm | `pip install 'pymolish[fix]'` |
 | Chat with an API key or a browser sign-in | anthropic, openai, keyring | `pip install 'pymolish[ai]'` |
 | Align sequences | MAFFT, a separate program | [Install](install.md#optional-sequence-alignment) |
