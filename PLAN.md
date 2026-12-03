@@ -1,6 +1,12 @@
 # pymolish-studio — current roadmap
 
-Updated 2026-12-03 at **4.103.0**. Tasks > Prepare Ligands... is new
+Updated 2026-12-03 at **4.103.0**. The browser page has its first
+interface (40c, first part, in `pymolish-wasm`, no version here): a
+toolbar, the Objects panel with the A, S, H, L, C menus of `pymol.menu`,
+and saving to the browser's downloads. **Question 152** asks what comes
+next there.
+
+Tasks > Prepare Ligands... is new
 (step 42, 4.103.0, a request of 2026-12-02 for a task like LigPrep): SMILES
 or SDF files in; cleanup, charge states for a pH, tautomers, stereoisomers
 and conformers; 3D structures with hydrogens out, as one object and an SDF
@@ -28,8 +34,9 @@ HTML and JavaScript page in the new repository `pymolish-wasm`. Slice
 **40b** shipped the same day: the core builds as a Pyodide wheel (4.98.1,
 CI job `build-Pyodide`), spheres, surfaces and labels draw in WebGL 2
 (4.98.2), and the first page in `pymolish-wasm` loads, draws, rotates and
-picks. What is left of step 40 is 40c, order 6. Answer 142 A authorizes
-publication of the existing page through GitHub Pages; deployment is being prepared. Earlier
+picks. What is left of step 40 is the rest of 40c, order 6. Answer 142 A
+authorizes publication of the page through GitHub Pages; it is not
+deployed (nothing is pushed and no release has the wheel). Earlier
 the same day the Movie button moved to the row under the object list
 (step 32, finished again).
 
@@ -95,7 +102,7 @@ in `AGENTS.md`; documentation alone takes no version.
 | 3 | **38 rest** — [Documentation and demos](docs/plans/38-documentation.md) | Verify MP4 playback from GitHub posters after pushing; add a finished Chat turn picture/clip after order 2; complete the checklist's manual, platform and new-reader checks. | Clips play or fallback links are documented; the Chat picture is in `docs/assistant.md`; outstanding checks are recorded. |
 | 4 | **5d trial** — [Windows installer](docs/plans/05-builds-binaries.md#5d--windows-installer-and-code-signing) | Installer built in 4.97.0; CI installs, upgrades, launches headless and uninstalls it on a runner. Try the downloaded installer by hand on a clean Windows desktop. Signing waits for question 138. | The downloaded installer installs, opens a real window, upgrades and uninstalls on clean Windows with protections on; checksums verify. The expected "unknown publisher" SmartScreen prompt is recorded, not hidden. |
 | 5 | **39 trials** — [Install after cloning](docs/plans/39-source-install.md) | Scripts implemented in 4.96.1. Try complete installations on clean Debian/Ubuntu, Fedora, Windows x64 and Apple silicon, including the Linux Pixi fallback. | Record actual system-package installation, compiler/Pixi bootstrap, core/extras, rerun and a real Qt window on each system. Command simulations and a local Linux build already pass. |
-| 6 | **40c** — [Browser interface](docs/plans/40-web-browser.md#slices-if-chosen) | 40b shipped in 4.98.1 and 4.98.2 (one view, a command line). Next: the panels in HTML and JavaScript in `pymolish-wasm`, the Objects panel first; publication through GitHub Pages is approved by answer 142 A and is being prepared. | Each panel works on the static page with the pinned wheel; `npm test` in `pymolish-wasm` passes. |
+| 6 | **40c** — [Browser interface](docs/plans/40-web-browser.md#slices-if-chosen) | 40b shipped in 4.98.1 and 4.98.2. First part of 40c built on 2026-12-03 in `pymolish-wasm` (toolbar, Objects panel, menus, downloads; local commit `5ba9a52`). Left: state controls, Scenes, Sequence, the menu bar and the other panels, in the order of question 152; `png` without a size in the core, with the next wheel. Publication (answer 142 A) waits for the pushes and a release that has the wheel. | Each panel works on the static page with the pinned wheel; `npm test` in `pymolish-wasm` passes. |
 | 7 | **41** — [Tasks: folding and structure preparation](docs/plans/41-tasks.md) | 41a in 4.99.0; 41b, 41d, 41e in 4.100.0; the engines found and listed in 4.101.0; 41c, the preparation core, in 4.102.0. Next 41g advanced preparation, one part per release (absent residues and caps, site-specific protonation, ligand states inside a complex (free ligands shipped as step 42 in 4.103.0), metals and covalent ligands, whole-complex relaxation; each needs its own dependency choice). 41f local alignment search waits for question 149: no database was downloaded, as the user asked, and running MMseqs2 was refused here. Engine and preparation trials on Windows and macOS are open. | Each selected slice passes its input, consent, result-preservation and real-backend checks; unsupported chemistry/platforms are explicit. No scientific engine or new dependency is added by the plan. |
 | any time | **1b** — [Measured performance work](docs/plans/01-performance-gpu.md) | Profile surface triangulation and sticks/lines drawn as triangles on a quiet machine; driver comparisons also need Windows/macOS. | Each change has before/after measurements. |
 
@@ -121,7 +128,7 @@ on 2026-11-30 and 40b is built (4.98.1, 4.98.2).
 [Answers 142–147 A](PLAN-DONE.md#decisions-142147) were also given on
 2026-11-30: publish the browser page through GitHub Pages and follow all
 recommended Tasks choices. **No question among 142–147 remains open.**
-Publication is being prepared. Tasks is order 7: 41a in 4.99.0, 41b, 41d
+The page is not published yet (see the checks below). Tasks is order 7: 41a in 4.99.0, 41b, 41d
 and 41e in 4.100.0, 41c in 4.102.0; next the advanced preparation (41g). New preparation dependencies
 will be selected in their own later slices. The folding engines are not
 dependencies of pymolish: they install, on request, into environments of
@@ -164,6 +171,19 @@ otherwise:
   tautomers and stereoisomers on, one conformer. **B:** pH 7.4. **C:** a
   narrower pH range (fewer states).
 
+**Question 152 (open), what comes next in the browser (40c).** The first
+part is built; the [plan](docs/plans/40-web-browser.md#question-152--what-comes-next-in-40c)
+has the detail.
+
+- **A (recommended):** state controls under the object list and the
+  Scenes panel, then Sequence; one panel per commit, on the 4.98.2 wheel.
+- **B:** the menu bar of the desktop first (written again by hand: it is
+  Qt code, not data).
+- **C:** publish before more panels: push, release a wheel, turn Pages on.
+
+Built as recommended until you say otherwise: the toolbar has words, not
+icons; a new wheel comes with the next core change the page needs.
+
 [Answer 139 A](PLAN-DONE.md#decision-139) is recorded and built.
 [Answer 137 A](PLAN-DONE.md#decision-137) is recorded
 with signing skipped for now; question 138 (signing provider) is
@@ -179,15 +199,18 @@ The following checks remain:
   CI job `build-Pyodide`), 4.99.0 (Tasks, 41a), 4.100.0 (engines, 41b,
   41d, 41e), 4.101.0 (engines found), 4.102.0 (preparation, 41c) and
   4.103.0 (ligand preparation, step 42) are committed locally on
-  `feature17`, not pushed (it has no upstream branch; 12 commits ahead of
+  `feature17`, not pushed (it has no upstream branch; 14 commits ahead of
   `origin/feature16` with the plan commit of this run);
-  `pymolish-wasm` has two local commits, not pushed.
-- Open the browser page in your own browser, on your GPU: in
-  `~/code/pymolish-wasm` run `python3 -m http.server 8000` and open
-  <http://localhost:8000/> (the 4.98.2 wheel is in its `wheels/`, not
-  committed). Rotate 1tii, try `?pdb=` with an entry of yours, spheres,
-  surface and labels; note the frame rate and anything missing. Here it
-  ran only in headless Chrome with software WebGL. Try UI scale,
+  `pymolish-wasm` has four local commits, not pushed. No release has the
+  4.98.2 wheel (the newest is v4.97.0; pull request 16 is open), so the
+  Pages workflow cannot deploy yet.
+- Reload the browser page (<http://localhost:8000/>, served from
+  `~/code/pymolish-wasm`; the 4.98.2 wheel is in its `wheels/`, not
+  committed) and try the new interface on your GPU: the rows and the A,
+  S, H, L, C menus, Presets, Open, Get with a PDB ID, Save, a menu with
+  the keyboard alone, a narrow window, another browser than Chrome. Note
+  the frame rate and anything missing. Here it ran only in headless
+  Chrome 158 with software WebGL. Try UI scale,
   right-button dragging and FXAA on Windows and macOS by hand.
 - Download the Windows installer from CI or the release, run it on a
   clean Windows desktop (order 4): note the SmartScreen prompt, open a

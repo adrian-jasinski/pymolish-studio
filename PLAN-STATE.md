@@ -45,7 +45,10 @@ WebAssembly wheel for Pyodide (4.98.1): CI job `build-Pyodide` builds it,
 tests it in Node and adds it to the release. In WebGL 2 it draws
 cartoon, sticks, lines, spheres, surfaces and labels and picks atoms
 (4.98.2); the page that uses it is in `pymolish-wasm` (plan 40b).
-Desktop builds are unchanged; suite: 1238 passed, 226 skipped.
+Desktop builds are unchanged; suite: 1238 passed, 226 skipped. Since
+2026-12-03 that page has a toolbar, the Objects panel with the menus of
+`pymol.menu` and saving to the browser's downloads (40c, first part; no
+version here, still the 4.98.2 wheel; its own test: 32 checks pass).
 
 At 4.98.0, the Movie button is in the
 row under the object list, after SEQ, no longer in the action toolbar; it

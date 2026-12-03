@@ -2,6 +2,82 @@
 
 [Roadmap](../../PLAN.md) · requested 2026-11-27
 
+## Result 2026-12-03 — 40c, first part: toolbar, Objects panel, menus
+
+No version: nothing that ships from this repository changed. Built in
+`pymolish-wasm` (commit `5ba9a52`, local, not pushed) against the 4.98.2
+wheel, on the user's request to build the interface.
+
+The page is laid out like the desktop window:
+
+- **Toolbar:** Open (file picker), PDB ID with Get (from the RCSB), Save
+  (session, picture, mmCIF, PDB), what a click selects, P, L, S, All, None,
+  Undo, Redo, Zoom, Orient, Rock, Presets. Words, no icons.
+- **Objects panel:** one row per object and selection, members of a group
+  indented; a click hides or shows, a double click zooms, Delete deletes
+  (a group asks first); a filter by name; A, S, H, L, C.
+- **Menus:** `pymol.menu` itself, from the wheel: the page's `ui.py` turns
+  its rows into JSON and `app.js` draws them as nested popovers. Submenus
+  that are functions are filled when opened. "rename" asks with the
+  browser's own prompt (`menu.rename_hook`).
+- **Keyboard:** every control is a native button, field or list; in a
+  menu the arrow keys move, Right opens a submenu, Left leaves it, Esc
+  closes.
+- **Files out:** every file a command writes to the working directory
+  (`save`, `png` with a size) goes to the browser's downloads; Save uses
+  the same way.
+
+Measured in this run (WSL2, headless Chrome with software WebGL):
+
+| What | Measured |
+| --- | --- |
+| Size of the page's code | `app.js` 377 lines, `ui.py` 175, `index.html` 123, `test/page.mjs` 230. |
+| `npm test` | 32 checks pass in 22.5 s: 40b's six, then rows, hide, zoom, filter, menus by mouse and by keyboard alone, rename, Delete, quick select, presets with Undo, Zoom, the four downloads, Open, Get (1crn from the RCSB), a 480 px wide window. |
+| Ray-traced picture, 810 × 520, 1tii cartoon | 3.34 s on one core. |
+
+Found on the way:
+
+- The log showed every line of the core twice (stdout and the feedback
+  queue). The page now takes stdout only and empties the queue.
+- `png file` without a size writes no file in the browser build (4.98.2);
+  with a size, or with `ray=1`, it does. Save > Picture passes the size of
+  the view. A fault of the core, **not fixed**: it needs a new wheel.
+- The table of menu functions per row type is a copy of `MENUS` in
+  `pmg_qt/object_panel.py`, which imports Qt (marked `ponytail:` in
+  `ui.py`). A wheel with that table in a module without Qt removes the copy.
+- The wheel's toolchain is no longer on this machine
+  (`~/.cache/pymolish-wasm` and `~/.cache/pyodide-build` are gone). A new
+  wheel needs it installed again, or the CI job `build-Pyodide`.
+
+Left out: the menu bar; the Sequence, Scenes, Movie, Builder, 2D, Table,
+Tasks and Chat panels; state controls; folding of groups, moving rows,
+right-click menus; icons; the Background and Palette buttons, the menus
+of Zoom and Rock, "more kinds" of quick select. Not measured: a GPU, the
+download size with the new files, other browsers than Chrome 158.
+Publication (answer 142 A) has not happened: no release has the 4.98.2
+wheel (the newest is v4.97.0, pull request 16 is open) and neither
+repository's work is pushed.
+
+### Question 152 — what comes next in 40c
+
+- **A (recommended):** what a viewer needs first: state controls under
+  the object list (step, play) and the Scenes panel, then Sequence. One
+  panel per commit in `pymolish-wasm`, still on the 4.98.2 wheel.
+- **B:** the menu bar of the desktop first. It is Qt code, not data: each
+  menu is written again by hand.
+- **C:** publish before more panels: push both repositories, release a
+  wheel, turn the Pages workflow on.
+
+Two smaller choices, built as recommended until you say otherwise:
+
+- Toolbar: **A (built)** words. **B:** the desktop's icons (they are
+  drawn in `pmg_qt/icons.py` with Qt; they would have to be exported as
+  SVG first).
+- A new wheel (fixes `png` without a size, ends the copied table):
+  **A (recommended)** with the next core change that the page needs,
+  built by CI. **B:** now, after installing the toolchain here again
+  (about 2 GB when it was installed on 2026-11-30).
+
 ## Result 2026-11-30 — 40b at 4.98.1 and 4.98.2
 
 Built: the core as a Pyodide wheel here, and a first page in
@@ -209,7 +285,9 @@ The C++ core and the Python `cmd` layer compile to WebAssembly and run in
   size and frame rate. Stop here if it is not usable. **Done 2026-11-30
   (4.98.1, 4.98.2)**, see the result at the top.
 - **40c** — the browser interface in a separate repository, panel by
-  panel, starting with the command line and the Objects panel.
+  panel, starting with the command line and the Objects panel. **First
+  part done 2026-12-03** (toolbar, Objects panel, menus), see the result
+  at the top; the rest follows question 152.
 
 ## Questions
 
