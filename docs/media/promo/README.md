@@ -2,7 +2,7 @@
 
 [How the pictures and clips were made](../README.md) · Made with version 4.102.0, 2026-12-03.
 
-A clip of 47.5 seconds for a post on LinkedIn. It shows the window of
+A clip of 51.3 seconds for a post on LinkedIn. It shows the window of
 Open-Source PyMOL 3, lets it turn into the window of pymolish-studio around
 the same turning protein, and then goes through nine looks of the Presets
 and Palette buttons.
@@ -15,7 +15,7 @@ and Palette buttons.
 | Viewer | Structural biologists and people who used PyMOL once; most see it without sound, so every step has a caption |
 | Format | 1920 x 1080, 30 pictures per second, MP4 (H.264, AAC) |
 | Protein | Hemoglobin, `4hhb`: four chains and four hemes, so palettes and surfaces have something to show |
-| Voice and music | Not made yet: the first cut is silent. Planned with ElevenLabs (text to speech and music); `edit.py` mixes them in when the files are there |
+| Voice and music | ElevenLabs: the voice "Aabo - Engaging Confident Explainer Voice" with the model `eleven_v4`, the music with `eleven_music_v2_5`; `edit.py` mixes them in |
 | Not in it | Ray-traced pictures, the Tasks menu, the sequence and ligand panels: one idea per clip |
 
 ## Storyboard
@@ -37,17 +37,31 @@ looks trigger the same menu rows without showing the menu.
 | 33.0 to 36.0 | Palette pastel, atoms and bonds > illustrated atoms | Presets › atoms and bonds › illustrated atoms |
 | 36.0 to 39.0 | cartoon > pretty, light > comic | Presets › light › comic |
 | 39.0 to 42.0 | theme > night, light > glow | Presets › theme › night, light › glow |
-| 42.0 to 47.5 | End card: logo, the question, the address, the notice about Schrödinger | |
+| 42.0 to 51.3 | End card: logo, the question, the address, the notice about Schrödinger | |
 
 ## Voice
 
-Five lines, in `plan.VOICE` with the second at which each starts.
+Five takes, cut into eleven pieces so that each sentence comes with its
+look; the seconds at which they start are in `plan.VOICE`.
 
-1. (0.4) This is PyMOL. Open source, and a workhorse of structural biology for more than twenty years.
-2. (6.9) Same engine underneath. A completely new window. This is pymolish studio.
-3. (12.7) One click on Presets restyles the whole structure. Pick a palette. Turn the surface into glass. Add a neon glow.
-4. (28.6) Soft clay. Illustrated atoms. Comic outlines. All of it live, in the viewport.
-5. (42.3) Is this still open-source PyMOL? Yes, and no. pymolish studio. Free, open source, on GitHub.
+| Start | Line |
+| --- | --- |
+| 0.3 | This is PyMOL. Open source, and a workhorse of structural biology for more than twenty years. |
+| 6.9 | Same engine underneath. A completely new window. This is PyMOL-ish Studio. |
+| 13.1 | One click on Presets restyles the whole structure. |
+| 16.5 | Pick a palette. |
+| 20.2 | Turn the surface into glass. |
+| 24.4 | Add a neon glow. |
+| 30.1 | Soft clay. |
+| 33.1 | Illustrated atoms. |
+| 36.1 | Comic outlines. |
+| 39.2 | All of it live, in the viewport. |
+| 42.0 | Is this still open-source PyMOL? Yes, and no. PyMOL-ish Studio. Free, open source, on GitHub. |
+
+The name is written "PyMOL-ish Studio" for the voice model. The music is one
+instrumental track of 50 s (asked for: minimal electronic, calm, about 100
+BPM), slowed by 2.6 % to the length of the clip and mixed about 15 dB under
+the voice.
 
 ## Text for the post
 
@@ -75,7 +89,7 @@ export PROMO=/an/empty/folder
 env -u PYMOL_PATH -u PYMOL_DATA -u PYMOL_SCRIPTS -u TUT QT_SCALE_FACTOR=1.5 \
   XDG_CONFIG_HOME=$PROMO/cfg3 <PyMOL 3>/bin/pymol -qk $PWD/docs/media/promo/take_pymol3.py
 XDG_CONFIG_HOME=$PROMO/cfg pymolish -qk $PWD/docs/media/promo/take_pymolish.py
-python docs/media/promo/edit.py $PROMO promo.mp4     # sound: $PROMO/audio/vo1.mp3 ... music.mp3
+python docs/media/promo/edit.py $PROMO promo.mp4     # sound: $PROMO/audio/vo1.mp3 ... vo5.mp3, music.mp3
 ```
 
 `plan.py` holds the timing for all three: the view, the frames of the morph
@@ -95,3 +109,15 @@ What is real and what is not:
   picked: a palette alone colors whole objects. Its output shows in the
   Command tab.
 - **The looks are the viewport**, not ray-traced pictures.
+- **The voice and the music are generated** (ElevenLabs), not recorded.
+
+## Checked and not checked
+
+Measured on the clip of 2026-12-03: 51.3 s, 1920 x 1080, 30 pictures per
+second, 32 MB, sound at -16.7 LUFS; it decodes from start to end with
+ffmpeg. Looked at: frames of every scene and of the morph. The places of
+the voice were checked by the silent stretches of the sound track, and the
+music was run through speech recognition, which found no words in it.
+
+Not checked: nobody has listened to it here. How the voice says "PyMOL" and
+"PyMOL-ish", and whether the music fits, is for a person to judge.

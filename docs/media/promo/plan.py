@@ -19,7 +19,7 @@ VIEW = (
 
 MORPH = (195, 255)  # PyMOL 3 becomes pymolish; both takes cover these frames
 END = 1260  # end of the pymolish take
-CARD = 165  # frames of the end card
+CARD = 280  # frames of the end card: as long as the last voice line
 
 # (frame at which the look is on, caption: the rows that set it)
 LOOKS = [
@@ -41,11 +41,21 @@ CAPTIONS = [
     (MORPH[1] + 20, LOOKS[0][0] - 55, "…in a new window. This is pymolish-studio."),
 ]
 
-# (second at which the line starts, file in the audio folder, text)
+# The voice: (second at which it starts, file in the audio folder, cut from,
+# cut to, text). Lines 3 and 4 are one take each, cut between the sentences
+# so that each sentence comes with its look.
 VOICE = [
-    (0.4, "vo1", "This is PyMOL. Open source, and a workhorse of structural biology for more than twenty years."),
-    (6.9, "vo2", "Same engine underneath. A completely new window. This is pymolish studio."),
-    (12.7, "vo3", "One click on Presets restyles the whole structure. Pick a palette. Turn the surface into glass. Add a neon glow."),
-    (28.6, "vo4", "Soft clay. Illustrated atoms. Comic outlines. All of it live, in the viewport."),
-    (42.3, "vo5", "Is this still open-source PyMOL? Yes, and no. pymolish studio. Free, open source, on GitHub."),
+    (0.3, "vo1", 0, 99, "This is PyMOL. Open source, and a workhorse of structural biology for more than twenty years."),
+    (6.9, "vo2", 0, 99, "Same engine underneath. A completely new window. This is PyMOL-ish Studio."),
+    (13.1, "vo3", 0, 3.45, "One click on Presets restyles the whole structure."),
+    (16.5, "vo3", 3.45, 4.76, "Pick a palette."),
+    (20.2, "vo3", 4.76, 6.92, "Turn the surface into glass."),
+    (24.4, "vo3", 6.92, 99, "Add a neon glow."),
+    (30.1, "vo4", 0, 1.24, "Soft clay."),
+    (33.1, "vo4", 1.24, 2.94, "Illustrated atoms."),
+    (36.1, "vo4", 2.94, 4.36, "Comic outlines."),
+    (39.2, "vo4", 4.36, 99, "All of it live, in the viewport."),
+    (42.0, "vo5", 0, 99, "Is this still open-source PyMOL? Yes, and no. PyMOL-ish Studio. Free, open source, on GitHub."),
 ]  # fmt: skip
+MUSIC = 0.09  # volume of music.mp3: about 15 dB under the voice
+MUSIC_TEMPO = 0.974  # the track of 50 s, slowed to the length of the clip

@@ -4,7 +4,7 @@ take, captions, the end card and the sound.
     python docs/media/promo/edit.py <folder> [out.mp4]
 
 <folder> holds pymol3/ and pymolish/ (the takes) and, for sound, audio/ with
-vo1.mp3 ... (plan.VOICE) and music.mp3. Without audio/ the clip is silent.
+vo1.mp3 ... vo5.mp3 (plan.VOICE) and music.mp3. Without audio/ the clip is silent.
 Needs Pillow and ffmpeg.
 """
 
@@ -143,30 +143,31 @@ def sound(folder):
     """ffmpeg inputs and the filter that mixes the voice lines and the music."""
     seconds = TOTAL / plan.FPS
     inputs, parts = [], []
-    for start, name, _ in plan.VOICE:
+    for start, name, cut, to, _ in plan.VOICE:
         path = "%s/audio/%s.mp3" % (folder, name)
         if os.path.exists(path):
             inputs += ["-i", path]
-            n = len(inputs) // 2
-            parts.append("[%d:a]adelay=%d:all=1[a%d]" % (n, start * 1000, n))
+            n = len(parts) + 1
+            parts.append(
+                "[%d:a]atrim=%s:%s,asetpts=PTS-STARTPTS,adelay=%d:all=1[a%d]"
+                % (n, cut, to, start * 1000, n)
+            )
     path = folder + "/audio/music.mp3"
     if os.path.exists(path):
-        inputs += ["-stream_loop", "-1", "-i", path]
+        inputs += ["-i", path]
         n = len(parts) + 1
         parts.append(
-            "[%d:a]atrim=0:%.2f,volume=0.16,afade=t=in:d=1.5,afade=t=out:st=%.2f:d=2.5[a%d]"
-            % (n, seconds, seconds - 2.5, n)
+            "[%d:a]atempo=%s,volume=%s,afade=t=in:d=1.5,afade=t=out:st=%.2f:d=3[a%d]"
+            % (n, plan.MUSIC_TEMPO, plan.MUSIC, seconds - 3, n)
         )
     if not parts:
         return [], ["-an"]
     mix = "".join("[a%d]" % (i + 1) for i in range(len(parts)))
-    mix += "amix=inputs=%d:normalize=0:duration=longest,atrim=0:%.2f[out]" % (
-        len(parts),
-        seconds,
-    )
+    mix += "amix=inputs=%d:normalize=0:duration=longest," % len(parts)
+    mix += "atrim=0:%.2f,volume=2,alimiter=limit=0.84[out]" % seconds
     return inputs, [
         "-filter_complex", ";".join(parts + [mix]), "-map", "0:v", "-map", "[out]",
-        "-c:a", "aac", "-b:a", "192k",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
     ]  # fmt: skip
 
 
