@@ -2,7 +2,18 @@
 
 [Back to the roadmap](PLAN.md).
 
-**Shipped state, checked 2026-12-02: 4.102.0.** Tasks > Prepare
+**Shipped state, checked 2026-12-03: 4.103.0.** Tasks > Prepare
+Ligands... (step 42): a Ligands page that takes SMILES lines or the
+molecules of SDF, MOL, MOL2, SMILES and CSV files and makes 3D structures
+with hydrogens, loaded as one object with a state per structure and written
+as `ligands.sdf` with a report. Per ligand: cleanup, largest fragment,
+filters, charge states for a pH from a table of 27 common groups with
+typical pKa values (not a prediction for the molecule), the drawn tautomer
+and the ones RDKit ranks best, stereoisomers of what was left open, ETKDG
+with MMFF94 or UFF, optional conformers. RDKit only, nothing downloaded.
+Suite: 1291 passed, 226 skipped.
+
+At 4.102.0, Tasks > Prepare
 Structure... (41c): a Preparation page that inspects a loaded object
 (parts to keep, findings that select their atoms) and makes a repaired
 copy `<name>_prepared` with a report: PDBFixer for protein, nucleic acid

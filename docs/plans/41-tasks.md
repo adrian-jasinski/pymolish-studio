@@ -2,6 +2,11 @@
 
 [Roadmap](../../PLAN.md) · requested and researched **2026-11-30**
 
+**2026-12-03, 4.103.0:** the free-ligand half of "ligand
+ionization/tautomers" in 41g shipped as its own step,
+[42](42-ligand-preparation.md) (Tasks > Prepare Ligands...). The states of
+a ligand inside a prepared complex stay in 41g.
+
 **41c shipped 2026-12-02 in 4.102.0; the engines are found and listed
 since 4.101.0.** 41c: Tasks > Prepare Structure... and the page
 Preparation (inspect, parts to keep, findings, repaired copy, report, run

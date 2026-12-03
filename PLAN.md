@@ -1,6 +1,16 @@
 # pymolish-studio — current roadmap
 
-Updated 2026-12-02 at **4.102.0**. Tasks > Prepare Structure... is new
+Updated 2026-12-03 at **4.103.0**. Tasks > Prepare Ligands... is new
+(step 42, 4.103.0, a request of 2026-12-02 for a task like LigPrep): SMILES
+or SDF files in; cleanup, charge states for a pH, tautomers, stereoisomers
+and conformers; 3D structures with hydrogens out, as one object and an SDF
+file. All of it is RDKit, but the charge states: by **answer 150 B** they
+come from our own table of 27 common groups with typical pKa values, not
+from a prediction for the molecule. Step 42 is finished; **question 151**
+(its name, the form of the result, the defaults) is open and built as
+recommended.
+
+Tasks > Prepare Structure... came the day before
 (41c, 4.102.0): inspect a loaded structure, choose what to keep, make a
 repaired copy with a report; ligands and ions are carried over untouched.
 In Predict Structure... the Program field lists every copy of the engine
@@ -86,8 +96,7 @@ in `AGENTS.md`; documentation alone takes no version.
 | 4 | **5d trial** — [Windows installer](docs/plans/05-builds-binaries.md#5d--windows-installer-and-code-signing) | Installer built in 4.97.0; CI installs, upgrades, launches headless and uninstalls it on a runner. Try the downloaded installer by hand on a clean Windows desktop. Signing waits for question 138. | The downloaded installer installs, opens a real window, upgrades and uninstalls on clean Windows with protections on; checksums verify. The expected "unknown publisher" SmartScreen prompt is recorded, not hidden. |
 | 5 | **39 trials** — [Install after cloning](docs/plans/39-source-install.md) | Scripts implemented in 4.96.1. Try complete installations on clean Debian/Ubuntu, Fedora, Windows x64 and Apple silicon, including the Linux Pixi fallback. | Record actual system-package installation, compiler/Pixi bootstrap, core/extras, rerun and a real Qt window on each system. Command simulations and a local Linux build already pass. |
 | 6 | **40c** — [Browser interface](docs/plans/40-web-browser.md#slices-if-chosen) | 40b shipped in 4.98.1 and 4.98.2 (one view, a command line). Next: the panels in HTML and JavaScript in `pymolish-wasm`, the Objects panel first; publication through GitHub Pages is approved by answer 142 A and is being prepared. | Each panel works on the static page with the pinned wheel; `npm test` in `pymolish-wasm` passes. |
-| 7 | **41** — [Tasks: folding and structure preparation](docs/plans/41-tasks.md) | 41a in 4.99.0; 41b, 41d, 41e in 4.100.0; the engines found and listed in 4.101.0; 41c, the preparation core, in 4.102.0. Next 41g advanced preparation, one part per release (absent residues and caps, site-specific protonation, ligand states, metals and covalent ligands, whole-complex relaxation; each needs its own dependency choice). 41f local alignment search waits for question 149: no database was downloaded, as the user asked, and running MMseqs2 was refused here. Engine and preparation trials on Windows and macOS are open. | Each selected slice passes its input, consent, result-preservation and real-backend checks; unsupported chemistry/platforms are explicit. No scientific engine or new dependency is added by the plan. |
-| 8 | **42** — [Tasks: ligand preparation](docs/plans/42-ligand-preparation.md) | Requested 2026-12-02: a task like LigPrep with free tools or new code. 42a: Tasks > Prepare Ligands..., a page Ligands (SMILES and SDF/MOL/MOL2 in; cleanup, largest fragment, filters; charge states for a pH from our own table of groups, answer 150 B; tautomers, stereoisomers, conformers; 3D with RDKit; an SDF file and one object). | The checks of slice 42a pass as tests and the window runs end to end; the limits of the table are said in the window, the report and the docs. |
+| 7 | **41** — [Tasks: folding and structure preparation](docs/plans/41-tasks.md) | 41a in 4.99.0; 41b, 41d, 41e in 4.100.0; the engines found and listed in 4.101.0; 41c, the preparation core, in 4.102.0. Next 41g advanced preparation, one part per release (absent residues and caps, site-specific protonation, ligand states inside a complex (free ligands shipped as step 42 in 4.103.0), metals and covalent ligands, whole-complex relaxation; each needs its own dependency choice). 41f local alignment search waits for question 149: no database was downloaded, as the user asked, and running MMseqs2 was refused here. Engine and preparation trials on Windows and macOS are open. | Each selected slice passes its input, consent, result-preservation and real-backend checks; unsupported chemistry/platforms are explicit. No scientific engine or new dependency is added by the plan. |
 | any time | **1b** — [Measured performance work](docs/plans/01-performance-gpu.md) | Profile surface triangulation and sticks/lines drawn as triangles on a quiet machine; driver comparisons also need Windows/macOS. | Each change has before/after measurements. |
 
 The remaining documentation, the Windows installer trial and the
@@ -139,14 +148,12 @@ and nothing of 41f was built.
   without the download you ruled out.
 - **C:** leave 41f out; alignments stay files or the ColabFold server.
 
-**Answer 150 B** was given on 2026-12-02 for the new step 42 (ligand
-preparation): the charge states for a pH come from our own short table of
-common groups on RDKit, with no new dependency. Dimorphite-DL (A, the
-recommendation), Gypsum-DL (C) and no pH states (D) were not chosen; see
-[plan 42](docs/plans/42-ligand-preparation.md#decision-150--the-ph-states-answered-2026-12-02-b).
+[Answer 150 B](PLAN-DONE.md#decision-150) was given on 2026-12-02 for step
+42 (ligand preparation) and is built in 4.103.0: the charge states for a pH
+come from our own table of common groups on RDKit, with no new dependency.
 
 **Question 151 (open), small choices of step 42**, built as recommended
-until you say otherwise:
+in 4.103.0 until you say otherwise:
 
 - Name: **A (built)** Tasks > Prepare Ligands..., page Ligands. **B:**
   Ligand Preparation.
@@ -170,8 +177,10 @@ The following checks remain:
   46011573049 passed every job, Windows py313 included. 4.98.0 (the
   Movie button), 4.98.1 to 4.98.2 (the browser build, with the new
   CI job `build-Pyodide`), 4.99.0 (Tasks, 41a), 4.100.0 (engines, 41b,
-  41d, 41e), 4.101.0 (engines found) and 4.102.0 (preparation, 41c) are
-  committed locally, not pushed (7 commits ahead of `origin/feature16`);
+  41d, 41e), 4.101.0 (engines found), 4.102.0 (preparation, 41c) and
+  4.103.0 (ligand preparation, step 42) are committed locally on
+  `feature17`, not pushed (it has no upstream branch; 12 commits ahead of
+  `origin/feature16` with the plan commit of this run);
   `pymolish-wasm` has two local commits, not pushed.
 - Open the browser page in your own browser, on your GPU: in
   `~/code/pymolish-wasm` run `python3 -m http.server 8000` and open
@@ -187,9 +196,17 @@ The following checks remain:
   optional extras, refusal/retry path and the printed launch command.
   Windows cmd preview was checked here, not a compiler installation;
   macOS/Fedora routes were simulated, not run on those systems.
-- `.venv` still holds 4.100.0, because your pymolish ran from it on
-  2026-12-02: rebuild it to get 4.101.0 and 4.102.0 (they were built and
-  tested in a scratch environment).
+- `.venv` holds 4.102.0 (read on 2026-12-03); your pymolish ran from it
+  during this run, so 4.103.0 was built and tested in a scratch
+  environment: rebuild `.venv` to get it.
+- Try Tasks > Prepare Ligands... on ligands of yours
+  ([docs](docs/editing-analysis.md#prepare-ligands)): paste SMILES, add an
+  SDF file, read the groups and states in the report and in `ligands.sdf`,
+  step through the states of the object, try Cancel with several
+  conformers. Look hardest at the charge states: the pKa values of the
+  table were written from memory and not checked against a source. Here
+  the page ran in the real window code without a screen (offscreen), not
+  by mouse or keyboard, and not on Windows or macOS.
 - Try Tasks > Prepare Structure... on a structure of yours
   ([docs](docs/editing-analysis.md#prepare-a-structure)): untick a ligand,
   choose a finding, prepare with and without Relax, read the report, Cancel
