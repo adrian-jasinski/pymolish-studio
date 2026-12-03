@@ -87,6 +87,7 @@ in `AGENTS.md`; documentation alone takes no version.
 | 5 | **39 trials** — [Install after cloning](docs/plans/39-source-install.md) | Scripts implemented in 4.96.1. Try complete installations on clean Debian/Ubuntu, Fedora, Windows x64 and Apple silicon, including the Linux Pixi fallback. | Record actual system-package installation, compiler/Pixi bootstrap, core/extras, rerun and a real Qt window on each system. Command simulations and a local Linux build already pass. |
 | 6 | **40c** — [Browser interface](docs/plans/40-web-browser.md#slices-if-chosen) | 40b shipped in 4.98.1 and 4.98.2 (one view, a command line). Next: the panels in HTML and JavaScript in `pymolish-wasm`, the Objects panel first; publication through GitHub Pages is approved by answer 142 A and is being prepared. | Each panel works on the static page with the pinned wheel; `npm test` in `pymolish-wasm` passes. |
 | 7 | **41** — [Tasks: folding and structure preparation](docs/plans/41-tasks.md) | 41a in 4.99.0; 41b, 41d, 41e in 4.100.0; the engines found and listed in 4.101.0; 41c, the preparation core, in 4.102.0. Next 41g advanced preparation, one part per release (absent residues and caps, site-specific protonation, ligand states, metals and covalent ligands, whole-complex relaxation; each needs its own dependency choice). 41f local alignment search waits for question 149: no database was downloaded, as the user asked, and running MMseqs2 was refused here. Engine and preparation trials on Windows and macOS are open. | Each selected slice passes its input, consent, result-preservation and real-backend checks; unsupported chemistry/platforms are explicit. No scientific engine or new dependency is added by the plan. |
+| 8 | **42** — [Tasks: ligand preparation](docs/plans/42-ligand-preparation.md) | Requested 2026-12-02: a task like LigPrep with free tools or new code. 42a: Tasks > Prepare Ligands..., a page Ligands (SMILES and SDF/MOL/MOL2 in; cleanup, largest fragment, filters; charge states for a pH from our own table of groups, answer 150 B; tautomers, stereoisomers, conformers; 3D with RDKit; an SDF file and one object). | The checks of slice 42a pass as tests and the window runs end to end; the limits of the table are said in the window, the report and the docs. |
 | any time | **1b** — [Measured performance work](docs/plans/01-performance-gpu.md) | Profile surface triangulation and sticks/lines drawn as triangles on a quiet machine; driver comparisons also need Windows/macOS. | Each change has before/after measurements. |
 
 The remaining documentation, the Windows installer trial and the
@@ -137,6 +138,24 @@ and nothing of 41f was built.
   (an estimate, not measured), so it cannot be tried on this machine
   without the download you ruled out.
 - **C:** leave 41f out; alignments stay files or the ColabFold server.
+
+**Answer 150 B** was given on 2026-12-02 for the new step 42 (ligand
+preparation): the charge states for a pH come from our own short table of
+common groups on RDKit, with no new dependency. Dimorphite-DL (A, the
+recommendation), Gypsum-DL (C) and no pH states (D) were not chosen; see
+[plan 42](docs/plans/42-ligand-preparation.md#decision-150--the-ph-states-answered-2026-12-02-b).
+
+**Question 151 (open), small choices of step 42**, built as recommended
+until you say otherwise:
+
+- Name: **A (built)** Tasks > Prepare Ligands..., page Ligands. **B:**
+  Ligand Preparation.
+- The result in the session: **A (built)** one object with a state per
+  structure, as `load` does with an SDF file. **B:** one object per
+  structure. **C:** one object per ligand.
+- Defaults: **A (built)** pH 7.0 ± 2.0, at most 32 structures per ligand,
+  tautomers and stereoisomers on, one conformer. **B:** pH 7.4. **C:** a
+  narrower pH range (fewer states).
 
 [Answer 139 A](PLAN-DONE.md#decision-139) is recorded and built.
 [Answer 137 A](PLAN-DONE.md#decision-137) is recorded
