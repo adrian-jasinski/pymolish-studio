@@ -48,7 +48,10 @@ cartoon, sticks, lines, spheres, surfaces and labels and picks atoms
 Desktop builds are unchanged; suite: 1238 passed, 226 skipped. Since
 2026-12-03 that page has a toolbar, the Objects panel with the menus of
 `pymol.menu` and saving to the browser's downloads (40c, first part; no
-version here, still the 4.98.2 wheel; its own test: 32 checks pass).
+version here; its own test: 32 checks pass). Since 2026-12-04 it is
+live at <https://adrian-jasinski.github.io/pymolish-wasm/> with the
+4.103.0 wheel. Release v4.103.0 was published by hand without a macOS
+bundle (no macOS runner on GitHub that day).
 
 At 4.98.0, the Movie button is in the
 row under the object list, after SEQ, no longer in the action toolbar; it

@@ -2,6 +2,28 @@
 
 [Roadmap](../../PLAN.md) · requested 2026-11-27
 
+## Result 2026-12-04 — the page is live
+
+<https://adrian-jasinski.github.io/pymolish-wasm/> serves the page with
+the 4.103.0 wheel. Checked in this run: the Pages workflow of
+`pymolish-wasm` passed (run 47337294026, its third attempt, after the
+release existed); `BASE_URL=https://adrian-jasinski.github.io/pymolish-wasm/ npm test`
+passes against the live page, 32 checks (headless Chrome, software WebGL);
+the landing page shows "Try it in the browser"; the personal page
+<https://adrian-jasinski.github.io/> has a card for it.
+
+How the release came about, against the plan: pull request 17 was merged
+by the user, but master's CI (run 47336539143) never finished, because
+GitHub gave no macOS runner to `build-MacOS (py313)` in four tries of 15
+minutes (a fifth was queued when this was written) ("capacity constraints" for macOS arm64 runners; every other job
+passed). On the user's choice, release v4.103.0 was made by hand with the
+release job's own commands from that run's artifacts: Linux bundle,
+Windows ZIP and installer, three wheels, `SHA256SUMS`. **It has no macOS
+bundle** until that job runs (`gh run rerun 47336539143 --failed`); the
+release job then adds it and rewrites the checksums.
+
+Not checked: the live page on a GPU or in another browser than Chrome.
+
 ## Answer 2026-12-04 — 153 A: a button on the landing page
 
 The user asked to publish the interface on github.io as the main
