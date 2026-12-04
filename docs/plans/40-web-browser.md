@@ -2,6 +2,93 @@
 
 [Roadmap](../../PLAN.md) · requested 2026-11-27
 
+## Result 2026-11-30 — 40b at 4.98.1 and 4.98.2
+
+Built: the core as a Pyodide wheel here, and a first page in
+`pymolish-wasm` (one view and a command line). Measured in this run, on
+this WSL2 machine, headless Chrome 158 with software WebGL 2
+(SwiftShader), the 4.98.2 wheel served from localhost and Pyodide 314.0.8
+from jsDelivr:
+
+| What | Measured |
+| --- | --- |
+| Wheel | 7.63 MB: `_cmd` 3.3 MB packed (7.5 MB unpacked), `pymol_path` data 3.2 MB packed (icons, demo and test files), Python 1 MB. |
+| Page, cache off | 16.8 MB: wheel 7.63, `pyodide.asm.wasm` 3.44, numpy 2.93, stdlib 2.51. Ready 3.5 s after opening. |
+| One frame, 1tii cartoon, 900 × 650 | 9.8 ms median of 30 turned frames (7.2 ms fastest), software WebGL. 28 ms before the core's own command line was turned off. |
+| Node (Pyodide 314, no WebGL) | Start 0.6 s; 1tii loaded, `dss`, mmCIF saved; ray trace 400 × 300 in 1.07 s on one core. |
+| Draws | cartoon, sticks, lines, spheres, surface, labels, the pick marks; a click picks an atom; drag rotates, wheel moves the clipping planes. |
+
+How, under `__EMSCRIPTEN__` only unless said:
+
+- `setup.py`: target `emscripten`, no OpenMP, VMD plugins or `/usr`;
+  libpng and freetype from Emscripten's ports, built relocatable by
+  `embuilder --pic` (Pyodide side modules do not link ports by
+  themselves); Python headers left to pywasmcross; port libraries as
+  linker flags because pywasmcross reads the link libraries with
+  `llvm-readobj`. Built with `pyodide build --exports pyinit` (pinned
+  pyodide-build 0.39.4).
+- `os_gl.h`: no GLEW (Pyodide's main module has no `libglew.js`); the
+  GLEW feature flags as WebGL 2 constants.
+- `WebGLStubs.h/.cpp`: 56 GL calls WebGL 2 lacks are renamed to stand-ins
+  that do nothing and say so once in the console (or pass on only
+  WebGL 2's capabilities, for `glEnable`/`glDisable`). A call left for
+  Pyodide would abort, and any unknown enum leaves `GL_INVALID_ENUM`,
+  which the next `CheckGLErrorOK` (in `genBuffer`) takes for its own
+  failure: whole representations then vanished. The same reason removed
+  the `GL_STEREO`, `GL_DOUBLEBUFFER` and pixel-store queries.
+- Shaders: the existing `PURE_OPENGL_ES_2`/`PYMOL_WEBGL_IOS` branches,
+  turned into GLSL ES 3.00 word by word in `glShaderSource1String`. No
+  volume program (volumes draw in immediate mode).
+- Spheres: `GL_QUADS` as two triangles each from one index buffer.
+  Labels: the shader path (needs no geometry shader). Surfaces: never on
+  a thread.
+- All platforms: the surface transparency sort takes
+  `SceneGetModelViewMatrixPtr` instead of `glGetFloatv(GL_MODELVIEW_MATRIX)`
+  (desktops always load GL's matrix from there).
+
+Checks left behind: `testing/pyodide/smoke.mjs` (CI, Node) here, and
+`npm test` in `pymolish-wasm` (headless Chrome: start-up, drawing, drag,
+pick, spheres, surface).
+
+Not done or not measured: frame rate on a GPU (headless Chrome here gets
+none; order 6 has the user's check); volumes, and everything drawn in
+immediate mode (the console names the skipped calls); a smaller wheel
+for the browser (3.2 MB of data it does not need); `fetch` inside PyMOL
+(no network in Pyodide; the page fetches `?pdb=` itself); the public
+page (question 142). Differs from the slice text: no gl4es, JavaScript
+without TypeScript or a build step, and the command line already in 40b
+as the test tool.
+
+## Answer 2026-11-30 — 142 A: publish through GitHub Pages
+
+The user answered **A, yes**. Publish the existing page from `pymolish-wasm`
+through GitHub Pages, using the pinned wheel from this repository's release
+and running `npm test` before deployment. Publication is authorized; work
+on the remaining browser panels (40c) is a separate milestone.
+
+Deployment is being prepared. The result and public URL will be recorded
+here after verification; this decision alone does not mean the page is live.
+
+### Question 142 — alternatives considered
+
+**142 — Publish the page?**
+
+- **A (recommended):** GitHub Pages from `pymolish-wasm`. A workflow
+  there, on a push to `main`, downloads the wheel named in `app.js` from
+  the pymolish-studio release, runs `npm test` and deploys the folder.
+  Needs this repository pushed (the release gets the wheel from
+  `build-Pyodide`) and Pages turned on in the settings of
+  `pymolish-wasm`.
+- **B:** no public page until 40c has panels; run it locally.
+
+## Answers 2026-11-30 — 140 B, 141 B
+
+The user chose **B**, WebAssembly, "with static interface (rewritten for
+HTML/js)", and the new repository [pymolish-wasm](https://github.com/adrian-jasinski/pymolish-wasm).
+Read as: a static page, no server; plain HTML and JavaScript, no
+TypeScript or npm build step (my reading of "HTML/js"); the core's
+browser build stays here (141 as recommended for B). Next slice: 40b.
+
 ## Result 2026-11-27 — research only, no version
 
 Nothing is built. This page compares the ways to run pymolish in a browser
@@ -119,7 +206,8 @@ The C++ core and the Python `cmd` layer compile to WebAssembly and run in
   download a file; measure latency on LAN and from outside.
 - **40b** — wasm proof of the core: `pymolish` wheel built for Pyodide,
   one page that loads a PDB, shows cartoon and rotates. Measure download
-  size and frame rate. Stop here if it is not usable.
+  size and frame rate. Stop here if it is not usable. **Done 2026-11-30
+  (4.98.1, 4.98.2)**, see the result at the top.
 - **40c** — the browser interface in a separate repository, panel by
   panel, starting with the command line and the Objects panel.
 

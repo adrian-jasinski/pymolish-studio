@@ -12,3 +12,4 @@ dist/
 .venv-install/
 pixi.lock
 plan_images/
+node_modules/

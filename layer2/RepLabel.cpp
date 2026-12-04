@@ -1709,8 +1709,10 @@ void RepLabel::render(RenderInfo* info)
     RepLabelPick(I, info);
     return;
   }
-  auto use_shader = SettingGet<bool>(G, cSetting_use_shaders) &&
-                    G->ShaderMgr->GeometryShadersPresent();
+  auto use_shader = SettingGet<bool>(G, cSetting_use_shaders);
+#ifndef __EMSCRIPTEN__ // WebGL 2: no geometry shaders, and no immediate mode
+  use_shader = use_shader && G->ShaderMgr->GeometryShadersPresent();
+#endif
 
   if (!use_shader) {
     RepLabelRenderImmediate(I, info);

@@ -19,7 +19,29 @@
 #define GLEW_NO_GLU
 #endif
 
+#ifdef __EMSCRIPTEN__
+// WebGL 2 in Pyodide: no GLEW library; these are the features it has
+#include "WebGLStubs.h"
+#include <GL/gl.h>
+#include <GL/glext.h>
+#define GLEW_OK 0
+#define glewInit() GLEW_OK
+#define glewGetErrorString(err) ""
+#define GLEW_VERSION_2_0 true
+#define GLEW_VERSION_3_0 true
+#define GLEW_EXT_gpu_shader4 false
+#define GLEW_EXT_geometry_shader4 false
+#define GLEW_EXT_draw_buffers2 false
+#define GLEW_ARB_tessellation_shader false
+#define GLEW_ARB_gpu_shader5 false
+#define GLEW_KHR_debug false
+#undef GL_CLAMP // texture wraps WebGL 2 does not have
+#define GL_CLAMP GL_CLAMP_TO_EDGE
+#undef GL_CLAMP_TO_BORDER
+#define GL_CLAMP_TO_BORDER GL_CLAMP_TO_EDGE
+#else
 #include <GL/glew.h>
+#endif
 
 #if   defined(_PYMOL_OSX)
 #import <OpenGL/gl.h>

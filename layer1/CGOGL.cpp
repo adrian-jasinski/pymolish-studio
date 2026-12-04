@@ -340,10 +340,9 @@ void TransparentInfoSortIX(PyMOLGlobals* G, float* sum, float* z_value, int* ix,
 {
   float* zv;
   float* sv;
-  float matrix[16];
   int idx;
 
-  glGetFloatv(GL_MODELVIEW_MATRIX, matrix);
+  const float* matrix = SceneGetModelViewMatrixPtr(G);
   zv = z_value;
   sv = sum;
 
@@ -628,7 +627,30 @@ static void CGO_gl_draw_sphere_buffers(CCGORenderer* I, CGO_op_data pc)
   }
 
   vbo->bind(shaderPrg->id);
+#ifdef __EMSCRIPTEN__
+  // WebGL 2 has no GL_QUADS: each sphere's four corners as two triangles
+  // shortcut: one index buffer for the one context a page has
+  static GLuint quads = 0;
+  static int capacity = 0;
+  if (!quads)
+    glGenBuffers(1, &quads);
+  glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, quads);
+  if (num_spheres > capacity) {
+    std::vector<GLuint> index(num_spheres * 6);
+    for (GLuint i = 0; i < GLuint(num_spheres); ++i) {
+      const GLuint q[] = {
+          4 * i, 4 * i + 1, 4 * i + 2, 4 * i, 4 * i + 2, 4 * i + 3};
+      std::copy(q, q + 6, &index[6 * i]);
+    }
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, index.size() * sizeof(GLuint),
+        index.data(), GL_STATIC_DRAW);
+    capacity = num_spheres;
+  }
+  glDrawElements(GL_TRIANGLES, num_spheres * 6, GL_UNSIGNED_INT, nullptr);
+  glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
+#else
   glDrawArrays(GL_QUADS, 0, num_spheres * 4);
+#endif
 
   vbo->unbind();
 }

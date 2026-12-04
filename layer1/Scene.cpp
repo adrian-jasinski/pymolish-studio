@@ -4213,6 +4213,9 @@ void SceneUpdateForWindow(PyMOLGlobals* G)
 
 bool SceneBuildsInBackground(PyMOLGlobals* G)
 {
+#ifdef __EMSCRIPTEN__
+  return false; // Pyodide has no threads
+#endif
   return G->HaveGUI && G->Scene->BackgroundBuilds &&
          SettingGet<bool>(G, cSetting_async_surface);
 }

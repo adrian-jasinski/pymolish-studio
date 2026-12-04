@@ -607,9 +607,8 @@ static int RepSurfaceCGOGenerate(RepSurface* I, RenderInfo* info)
         int* ix = ix_own.get();
         int n_tri = 0;
         float sum[3];
-        float matrix[16];
 
-        glGetFloatv(GL_MODELVIEW_MATRIX, matrix);
+        const float* matrix = SceneGetModelViewMatrixPtr(G);
 
         zv = z_value;
         tb = t_buf;
@@ -1960,9 +1959,8 @@ void RepSurface::render(RenderInfo* info)
             int* ix = ix_own.get();
             int n_tri = 0;
             float sum[3];
-            float matrix[16];
 
-            glGetFloatv(GL_MODELVIEW_MATRIX, matrix);
+            const float* matrix = SceneGetModelViewMatrixPtr(G);
 
             zv = z_value;
             tb = t_buf;

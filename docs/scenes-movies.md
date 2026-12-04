@@ -177,9 +177,9 @@ movie has per second: a shot of 4 seconds has 120 frames at 30.
 The Timeline panel shows the movie as a list of *shots*. A shot is one
 step: go to a scene, turn once, hold still.
 
-1. Click the **Movie** button of the toolbar, an icon like **Scenes**. A
-   second click closes the panel. Movie > Timeline and Display > Panels >
-   Timeline open it too.
+1. Click the **Movie** button under the object list, the icon after
+   SEQ. A second click closes the panel. Movie > Timeline and Display >
+   Panels > Timeline open it too.
 2. Click **Add** > Scene and choose a scene. The first shot shows it.
 3. Click **Add** > Turn 360°. The view turns once around the vertical axis.
 4. Click **Add** > Scene and choose another scene. The camera flies there.

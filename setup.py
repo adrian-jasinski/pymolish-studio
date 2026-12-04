@@ -17,7 +17,7 @@ import sys
 import sysconfig
 import time
 from collections import defaultdict
-from subprocess import PIPE, Popen
+from subprocess import PIPE, Popen, check_call
 
 import numpy
 from setuptools import Extension, setup
@@ -29,6 +29,8 @@ from setuptools.command.install import install
 DEBUG = bool(os.getenv("DEBUG", ""))
 WIN = sys.platform.startswith("win")
 MAC = sys.platform.startswith("darwin")
+# Pyodide wheel, built with `pyodide build` (plan 40b)
+EMSCRIPTEN = sysconfig.get_platform().startswith("emscripten")
 
 
 # check for mingw compiler on windows
@@ -196,8 +198,8 @@ class options:
     json = False
     use_msgpackc = "guess"
     testing = False
-    use_openmp = "no" if MAC else "yes"
-    vmd_plugins = True
+    use_openmp = "no" if MAC or EMSCRIPTEN else "yes"
+    vmd_plugins = not EMSCRIPTEN
 
 
 parser = argparse.ArgumentParser()
@@ -268,7 +270,8 @@ def get_prefix_path() -> list[str]:
         if os.path.isdir(sys.prefix):
             paths.append(os.path.normpath(sys.prefix))
 
-    paths += ["/usr"]
+    if not EMSCRIPTEN:
+        paths += ["/usr"]
 
     return paths
 
@@ -378,6 +381,7 @@ class build_ext_pymol(build_ext):
             f"-DALL_COMP_ARGS={all_comp_args}",
             f"-DALL_EXT_LINK={all_ext_link}",
             f"-DSHARED_SUFFIX={shared_suffix}",
+            *cmake_extra_args,
         ]
 
         # example of build args
@@ -576,6 +580,7 @@ else:  # MSVC
         "/std:c++17",
     ])
 ext_link_args = []
+cmake_extra_args = []
 ext_objects = []
 data_files = []
 ext_modules = []
@@ -689,7 +694,20 @@ if WIN:
         # TODO: Remove when we move to setup-CMake
         ext_comp_args += ["/std:c++17"]
 
-if not (MAC or WIN):
+if EMSCRIPTEN:
+    # libpng and freetype: Emscripten's ports, built relocatable for a
+    # Pyodide side module; zlib and WebGL 2 come from Pyodide itself
+    libs = []
+    ports = ["png-legacysjlj", "freetype-legacysjlj"]
+    check_call(
+        ["embuilder", "--pic", "build", "libpng-legacysjlj", "freetype-legacysjlj"]
+    )
+    ext_comp_args += ["-sUSE_LIBPNG=1", "-sUSE_FREETYPE=1"]  # their headers
+    # not in the link libraries: pywasmcross reads those with llvm-readobj
+    cmake_extra_args.append(
+        "-DCMAKE_SHARED_LINKER_FLAGS=" + " ".join(f"-l{p}" for p in ports)
+    )
+elif not (MAC or WIN):
     libs += [
         "GL",
         "GLEW",
@@ -754,13 +772,13 @@ package_dir = dict(
     (x, os.path.join(base, x)) for base in ["modules"] for x in get_packages(base)
 )
 
-# Python includes
-inc_dirs.append(sysconfig.get_paths()["include"])
-inc_dirs.append(sysconfig.get_paths()["platinclude"])
-
-champ_inc_dirs = ["contrib/champ"]
-champ_inc_dirs.append(sysconfig.get_paths()["include"])
-champ_inc_dirs.append(sysconfig.get_paths()["platinclude"])
+# Python includes; for Emscripten pywasmcross adds the target's
+py_inc_dirs = []
+if not EMSCRIPTEN:
+    py_paths = sysconfig.get_paths()
+    py_inc_dirs += [py_paths["include"], py_paths["platinclude"]]
+inc_dirs += py_inc_dirs
+champ_inc_dirs = ["contrib/champ"] + py_inc_dirs
 
 champ_libs = []
 

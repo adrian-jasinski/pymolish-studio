@@ -2,7 +2,19 @@
 
 [Back to the roadmap](PLAN.md).
 
-**Shipped state, checked 2026-11-27: 4.97.0.** Windows gets an unsigned
+**Shipped state, checked 2026-11-30: 4.98.2.** The core also builds as a
+WebAssembly wheel for Pyodide (4.98.1): CI job `build-Pyodide` builds it,
+tests it in Node and adds it to the release. In WebGL 2 it draws
+cartoon, sticks, lines, spheres, surfaces and labels and picks atoms
+(4.98.2); the page that uses it is in `pymolish-wasm` (plan 40b).
+Desktop builds are unchanged; suite: 1238 passed, 226 skipped.
+
+At 4.98.0, the Movie button is in the
+row under the object list, after SEQ, no longer in the action toolbar; it
+opens and closes the Timeline and is lit while the Timeline is open. The
+row fills its width: the mouse mode button takes what the others leave.
+
+At 4.97.0, Windows gets an unsigned
 per-user installer, `pymolish-<version>-Windows-X64-setup.exe`, built with
 Inno Setup 6.7.1 (pinned, SHA-256 checked) from the same bundle as the
 ZIP: wizard, Start entry, upgrade in place that keeps user files and
@@ -109,6 +121,9 @@ since 4.97.0, the unsigned per-user installer (answer 137 A); signing
 | 4.96.0 | Buttons under the object list in one row, icons except SEQ, with equal gaps; already present before the source-install work. |
 | 4.96.1 | Build tooling: `./install` and `install.cmd`, apt/dnf or existing Pixi, local environments, optional extras, preview, checks and launch instructions (39a). |
 | 4.97.0 | Windows installer (5d): an unsigned per-user Inno Setup `setup.exe` beside the ZIP, with upgrade, uninstall and executable version metadata; built, tested and checksummed in CI. |
+| 4.98.0 | Movie button moved from the action toolbar to the row under the object list, after SEQ; the row fills its width, the mouse mode button taking the spare width (a request, step 32). |
+| 4.98.1 | Build: the core as a Pyodide wheel (Emscripten, WebGL 2, GLSL ES 3.00 shaders); CI job `build-Pyodide` with a Node smoke test; the wheel joins the release (40b). |
+| 4.98.2 | No feature on desktops: in WebGL 2 spheres, surfaces and labels draw; the surface transparency sort takes the shaders' matrix instead of asking GL (40b). |
 
 Of the ten features requested on 2026-11-20, all ten have a working
 version: the tenth, the surface looks, shipped in 4.82.0 on the grid

@@ -1,6 +1,17 @@
 # pymolish-studio — current roadmap
 
-Updated 2026-11-27 at **4.97.0**. Step **5d** ships an unsigned per-user
+Updated 2026-11-30 at **4.98.2**. Questions 140 and 141 are answered
+with B: pymolish goes to the browser through WebAssembly, with a static
+HTML and JavaScript page in the new repository `pymolish-wasm`. Slice
+**40b** shipped the same day: the core builds as a Pyodide wheel (4.98.1,
+CI job `build-Pyodide`), spheres, surfaces and labels draw in WebGL 2
+(4.98.2), and the first page in `pymolish-wasm` loads, draws, rotates and
+picks. What is left of step 40 is 40c, order 6. Answer 142 A authorizes
+publication of the existing page through GitHub Pages; deployment is being prepared. Earlier
+the same day the Movie button moved to the row under the object list
+(step 32, finished again).
+
+Step **5d** (4.97.0) ships an unsigned per-user
 Windows installer (`pymolish-<version>-Windows-X64-setup.exe`, Inno Setup
 6.7.1) beside the portable ZIP; CI builds it, installs, upgrades, launches
 and uninstalls it. What is left of 5d is the clean-machine trial, order 4.
@@ -28,6 +39,14 @@ note at the top of [plan 5](docs/plans/05-builds-binaries.md).
 Keep Qt Widgets with PySide6. Follow [AGENTS.md](AGENTS.md): smaller,
 faster, simpler, prettier.
 
+**Tasks planned 2026-11-30:** new [step 41](docs/plans/41-tasks.md), order 7,
+adds the requested menu/toolbar entry, folding (Boltz-2, LocalFold, ESMFold,
+OpenFold) and a structure-preparation workflow. Research and planning only;
+4.98.2 is unchanged. The user answered **143–147 A**: directories here,
+external model environments, **Structure Preparation**, folding first,
+LocalFold through the browser and current-extra preparation before advanced
+chemistry. Tasks implementation has not started.
+
 | Read more | Contents |
 | --- | --- |
 | [Shipped state](PLAN-STATE.md) | Released versions and current capabilities. |
@@ -49,10 +68,13 @@ in `AGENTS.md`; documentation alone takes no version.
 | 3 | **38 rest** — [Documentation and demos](docs/plans/38-documentation.md) | Verify MP4 playback from GitHub posters after pushing; add a finished Chat turn picture/clip after order 2; complete the checklist's manual, platform and new-reader checks. | Clips play or fallback links are documented; the Chat picture is in `docs/assistant.md`; outstanding checks are recorded. |
 | 4 | **5d trial** — [Windows installer](docs/plans/05-builds-binaries.md#5d--windows-installer-and-code-signing) | Installer built in 4.97.0; CI installs, upgrades, launches headless and uninstalls it on a runner. Try the downloaded installer by hand on a clean Windows desktop. Signing waits for question 138. | The downloaded installer installs, opens a real window, upgrades and uninstalls on clean Windows with protections on; checksums verify. The expected "unknown publisher" SmartScreen prompt is recorded, not hidden. |
 | 5 | **39 trials** — [Install after cloning](docs/plans/39-source-install.md) | Scripts implemented in 4.96.1. Try complete installations on clean Debian/Ubuntu, Fedora, Windows x64 and Apple silicon, including the Linux Pixi fallback. | Record actual system-package installation, compiler/Pixi bootstrap, core/extras, rerun and a real Qt window on each system. Command simulations and a local Linux build already pass. |
+| 6 | **40c** — [Browser interface](docs/plans/40-web-browser.md#slices-if-chosen) | 40b shipped in 4.98.1 and 4.98.2 (one view, a command line). Next: the panels in HTML and JavaScript in `pymolish-wasm`, the Objects panel first; publication through GitHub Pages is approved by answer 142 A and is being prepared. | Each panel works on the static page with the pinned wheel; `npm test` in `pymolish-wasm` passes. |
+| 7 | **41** — [Tasks: folding and structure preparation](docs/plans/41-tasks.md) | Plan only. Native Tasks menu between Setting and Scene, icon/text after Presets; isolated folding tools, explicit MSA consent, LocalFold browser route and preparation built on existing chemistry extras. Answers 143–147 A are accepted; slices 41a–g retain all requested engines and advanced preparation. Implementation has not started. | Each selected slice passes its input, consent, result-preservation and real-backend checks; unsupported chemistry/platforms are explicit. No scientific engine or new dependency is added by the plan. |
 | any time | **1b** — [Measured performance work](docs/plans/01-performance-gpu.md) | Profile surface triangulation and sticks/lines drawn as triangles on a quiet machine; driver comparisons also need Windows/macOS. | Each change has before/after measurements. |
 
 The remaining documentation, the Windows installer trial and the
-source-install trials are orders 3, 4 and 5. Answer 129 needs no code change: Solid stays the
+source-install trials are orders 3, 4 and 5; they wait for a push or a
+clean machine, so the browser work (order 6) can go ahead here. Answer 129 needs no code change: Solid stays the
 default and Solid (grid) remains optional.
 
 The Windows request reopens step 5 after its completed bundle work; 5c
@@ -67,14 +89,15 @@ Step 39 choices were answered on 2026-11-27: Linux system packages with
 Pixi on Windows/macOS and as a Python fallback; core with an extras prompt.
 Both recommended options are implemented in 4.96.1; no choice is pending.
 
-Two questions are open, from the browser research of
-[step 40](docs/plans/40-web-browser.md#questions) (2026-11-27):
-
-- **140 — Which route to a browser?** A: stream the desktop window from a
-  container (recommended). B: WebAssembly in the browser with a rewritten
-  interface. Or A now and a WebAssembly proof later.
-- **141 — Where does it live?** A in this repository (recommended); for B
-  the core build here and the browser interface in a new repository.
+[Answers 140 B and 141 B](PLAN-DONE.md#decisions-140-and-141) were given
+on 2026-11-30 and 40b is built (4.98.1, 4.98.2).
+[Answers 142–147 A](PLAN-DONE.md#decisions-142147) were also given on
+2026-11-30: publish the browser page through GitHub Pages and follow all
+recommended Tasks choices. **No question among 142–147 remains open.**
+Publication is being prepared; Tasks remains planned, order 7. The approved
+Tasks order is Boltz-2, LocalFold, preparation core, then remaining engines
+and advanced work. New preparation dependencies will be selected in their
+own later slices; none is installed by the decision update.
 
 [Answer 139 A](PLAN-DONE.md#decision-139) is recorded and built.
 [Answer 137 A](PLAN-DONE.md#decision-137) is recorded
@@ -85,14 +108,18 @@ Details are in [5d](docs/plans/05-builds-binaries.md#choices-before-implementati
 
 The following checks remain:
 
-- `feature16` is pushed through `7c04ffd5` (4.97.0). CI run
-  45978675595 on it passed every job except Windows py313, whose
-  installer check passed install, upgrade, launch and uninstall and then
-  failed in its own cleanup (a second uninstall while Inno's first was
-  finishing). The fix `cd3ee158` and this plan update are committed
-  locally, not pushed: push `feature16` and rerun CI. No PR is open for
-  `feature16`. Try UI scale, right-button dragging and FXAA on Windows
-  and macOS by hand.
+- `feature16` was merged through `1867d0cb` (PRs 14 and 15); CI run
+  46011573049 passed every job, Windows py313 included. 4.98.0 (the
+  Movie button) and 4.98.1 to 4.98.2 (the browser build, with the new
+  CI job `build-Pyodide`) are committed locally, not pushed;
+  `pymolish-wasm` has two local commits, not pushed.
+- Open the browser page in your own browser, on your GPU: in
+  `~/code/pymolish-wasm` run `python3 -m http.server 8000` and open
+  <http://localhost:8000/> (the 4.98.2 wheel is in its `wheels/`, not
+  committed). Rotate 1tii, try `?pdb=` with an entry of yours, spheres,
+  surface and labels; note the frame rate and anything missing. Here it
+  ran only in headless Chrome with software WebGL. Try UI scale,
+  right-button dragging and FXAA on Windows and macOS by hand.
 - Download the Windows installer from CI or the release, run it on a
   clean Windows desktop (order 4): note the SmartScreen prompt, open a
   window, install a newer build over it, uninstall from Installed apps.

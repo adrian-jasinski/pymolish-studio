@@ -1,5 +1,16 @@
 # 32 — Icons in the row under the object list, and a Movie button
 
+**Request done 2026-11-30 in 4.98.0.** The Movie button moved from the
+action toolbar (32b) to the row under the object list, after SEQ: a
+checkable button like Cmd, lit while the Timeline is open, `video` icon
+kept. The row no longer spreads its buttons with equal gaps; the mouse
+mode button takes the width the others leave. Measured in the real window
+under WSLg at 150 %, dark theme: row minimum 227 px; with panels of 240, 300 and 420
+px the mouse mode button is 33, 93 and 213 px wide, SEQ 77 px, the four
+icon buttons 28 px each; the action toolbar needs 1211 px and no button
+falls into its overflow menu. Left out: 100 % and 200 %, the light theme,
+Windows and macOS.
+
 **32c done 2026-11-26 in 4.86.0; the step is finished again.** As built:
 `Footer` in `object_panel.py`, two plain rows instead of the planned grid
 (a grid column would have made Chat as wide as the mouse mode above it);

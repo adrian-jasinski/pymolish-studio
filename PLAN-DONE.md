@@ -3,12 +3,26 @@
 Steps of the [roadmap](PLAN.md) whose last milestone has shipped. Open work
 stays in `PLAN.md`; the detailed plans stay in `docs/plans/`. Step numbers and
 order numbers in the finished-work table are historical. “Open, order N”
-references below follow the current roadmap (updated 2026-11-27).
+references below follow the current roadmap (updated 2026-11-30).
 
 Step 5 is reopened by the Windows installer and signing request of
 2026-11-26. The installer of **5d** shipped in 4.97.0 (answer 137 A); its
 clean-desktop trial is open, order 4; signing (138) is deferred. Its earlier build and bundle
 milestones remain complete; 5c stays shelved.
+
+## Decisions 142–147
+
+Answered by the user on **2026-11-30**, all with **A**. Recorded at 4.98.2;
+Tasks remains planned and adds no dependency or program version.
+
+| No. | Decision | State |
+| --- | --- | --- |
+| 142 | Publish the existing browser page through GitHub Pages from `pymolish-wasm`, using the released wheel and testing before deployment. | Authorized; deployment being prepared ([plan 40](docs/plans/40-web-browser.md)). |
+| 143 | Tasks lives in separate directories in this repository; model environments stay outside the app. | Accepted; implementation open, order 7 ([plan 41](docs/plans/41-tasks.md)). |
+| 144 | Panel **Structure Preparation**, menu **Prepare Structure...**. | Accepted; implementation open, order 7. |
+| 145 | Boltz-2, LocalFold, preparation core, then the remaining engines and advanced work. | Accepted; slices 41a–g open, order 7. |
+| 146 | LocalFold in the external browser with explicit input/result transfer first. | Accepted; 41b open, order 7. |
+| 147 | Preparation with current extras first; choose and validate optional PROPKA/PDB2PQR and advanced chemistry tools per later slice. | Accepted; 41c/41g open, order 7. No new dependency approved now. |
 
 ## Source-install choices (step 39)
 
@@ -23,6 +37,16 @@ The plan was committed before implementation (`27a8ab62`), followed by
 the installer (`2574f54c`). Native clean-machine trials remain open,
 order 5; these are separate from the Windows bundle installer of 5d
 (4.97.0).
+
+## Decisions 140 and 141
+
+Answered by the user on **2026-11-30**, both with **B**; recorded at
+4.98.0, and 40b was built the same day (4.98.1, 4.98.2).
+
+| No. | Decision | State |
+| --- | --- | --- |
+| 140 | WebAssembly in the browser: the core runs in Pyodide, a static page (no server), the interface rewritten in HTML and JavaScript. Streaming the desktop window (A) and "A then B" were not selected. | 40b in 4.98.1 and 4.98.2; 40c open, order 6 ([plan 40](docs/plans/40-web-browser.md)). |
+| 141 | Split: the core's browser build (`__EMSCRIPTEN__` paths, ES shaders, the wasm wheel in CI) stays in this repository; the page lives in the user's new repository [pymolish-wasm](https://github.com/adrian-jasinski/pymolish-wasm). Everything in one repository was not selected. | Built that way in 40b (4.98.1, 4.98.2). |
 
 ## Decision 139
 
@@ -416,7 +440,7 @@ on 2026-11-24 (table above):
 | 5 | [Builds and test binaries](docs/plans/05-builds-binaries.md): 5a build iteration and 5b downloadable bundles; archives published since 4.5.1. | [5d — Windows installer and code signing](docs/plans/05-builds-binaries.md#5d--windows-installer-and-code-signing), installer shipped 2026-11-27 in 4.97.0 (answer 137 A); clean-desktop trial open, order 4; signing provider (138) deferred. 5c stays shelved. |
 | 15 | [Presets and looks](docs/plans/15-presets.md): 15a to 15p (4.14.0 to 4.88.0) and the glow row of the light menu (answer 128 A, 4.91.0). | [15q and 15r — glow in saved pictures](docs/plans/15-presets.md#request-2026-11-26-evening-glow-in-saved-pictures-15q-15r): done 2026-11-26 in 4.92.0 and 4.93.0 (answer 139 A). The step is finished again. |
 | 34 | [Independent ball-and-stick](docs/plans/34-ball-and-stick.md), 34a–34c in 4.48.0/4.49.0: representation 21, its own visibility and three settings, native bond orders, ligand defaults without changing sphere/stick settings, and compatible storage of fork-specific atom settings. | 34d, transparency: done 2026-11-26 in 4.84.0. The step is finished again. |
-| 32 | [Footer icons and Movie button](docs/plans/32-footer-icons-movie-button.md), 32a/32b in 4.42.0/4.43.0: mouse mode/SEQ with text, Wizard/Command as icons, Movie opens/closes Timeline. In 4.67.0 AI moved after SEQ and SEQ opens its tab; 4.73.0 shortened the mouse-mode label. | 32c, larger icons and short labels with a second row when narrow: done 2026-11-26 in 4.86.0. The step is finished again. |
+| 32 | [Footer icons and Movie button](docs/plans/32-footer-icons-movie-button.md), 32a/32b in 4.42.0/4.43.0: mouse mode/SEQ with text, Wizard/Command as icons, Movie opens/closes Timeline. In 4.67.0 AI moved after SEQ and SEQ opens its tab; 4.73.0 shortened the mouse-mode label; 4.98.0 moved Movie from the toolbar to after SEQ, the mouse mode button filling the row. | 32c, larger icons and short labels with a second row when narrow: done 2026-11-26 in 4.86.0. The step is finished again. |
 
 ## Finished work, in execution order
 
@@ -544,10 +568,12 @@ ones, the new ones win.
 
 ## Finished milestones of open steps
 
-Steps 1, 5, 27, 31, 38 and 39 stay in the roadmap.
+Steps 1, 5, 27, 31, 38, 39 and 40 stay in the roadmap.
 These parts of them have shipped. The rows of steps 3, 11, 15, 17, 18, 19, 20, 21, 22, 26,
 23, 24, 25, 28, 30, 32, 34, 35, 36 and 37, which are finished, are kept here as the record of
-their milestones. The rows are not in order of time: the Windows
+their milestones. The rows are not in order of time: the core in the
+browser (40b, 4.98.1 and 4.98.2), the Movie button
+under the object list (4.98.0), the Windows
 installer (5d, 4.97.0), the source installer (39a, 4.96.1), one-row footer (4.96.0) and neon palette (4.95.0) precede
 21g and its removal (4.94.0, 4.94.1), 15r and 15q (4.93.0, 4.92.0), the glow menu (4.91.0), the
 alignment window without the line of characters (4.90.0), the
@@ -570,6 +596,8 @@ the one from "25b-2" to "17f".
 
 | Step | Milestone | Result |
 | --- | --- | --- |
+| 40 | 40b — the core in the browser | Done 2026-11-30 (4.98.1, 4.98.2), answers 140 B and 141 B: [docs/plans/40-web-browser.md](docs/plans/40-web-browser.md). `pyodide build --exports pyinit` makes a Pyodide 314 wheel (Emscripten 5.0.3, Python 3.14); CI job `build-Pyodide` builds it, runs `testing/pyodide/smoke.mjs` in Node and adds it to the release. Under Emscripten: no GLEW, OpenMP, VMD plugins or threads; libpng and freetype from Emscripten's ports; shaders turned into GLSL ES 3.00 from their `PURE_OPENGL_ES_2` branches; 56 fixed-function GL calls do nothing; spheres as triangles; labels on the shader path. On all platforms: the surface transparency sort takes the shaders' modelview matrix instead of asking GL. The page in `pymolish-wasm` (plain HTML and JavaScript, no build step): view, mouse, picking, command line, dropped files, `?pdb=`; `npm test` in headless Chrome. Measured: wheel 7.63 MB, 16.8 MB in all with Pyodide and numpy, ready 3.5 s after opening (cache off, wheel from localhost); a frame of 1tii cartoon 9.8 ms median in software WebGL (SwiftShader, 900 × 650). Differs from the plan: no gl4es (legacy calls do nothing; enable/disable filtered, glVertexAttrib4ubv mapped, sphere quads as triangles), JavaScript not TypeScript, a command line already in 40b; the GPU frame rate is not measured (headless Chrome here gets no GPU); volumes and immediate-mode drawing are not drawn; no public page (question 142). |
+| 32 | Movie button under the object list | Done 2026-11-30 (4.98.0), a request, not a planned slice: [docs/plans/32-footer-icons-movie-button.md](docs/plans/32-footer-icons-movie-button.md). The Movie button left the action toolbar for the row under the object list, after SEQ; checkable like Cmd, lit while the Timeline is open. The row fills its width: the mouse mode button is `Expanding`, the rest keep their natural width. Measured in the real window under WSLg at the default 150 %: row minimum 227 px; at panels of 240, 300 and 420 px the mouse mode button is 33, 93 and 213 px wide; action toolbar hint 1211 px, window 1219 px, no button in the overflow menu. Against the request: the icon stays `video` (answer 51); no other icon was needed. |
 | 5 | 5d — Windows installer | Done 2026-11-27 (4.97.0): `packaging/windows.iss` and `packaging/build_windows_installer.ps1` turn `dist/pymolish` into `pymolish-<version>-Windows-X64-setup.exe` with Inno Setup 6.7.1, downloaded and SHA-256 checked. Per-user install under `%LOCALAPPDATA%\Programs`, Start entry, Installed apps uninstall, Restart Manager for files in use, a payload manifest that removes only obsolete bundled files on upgrade (never outside the app folder), executable version metadata, no UPX on Windows. CI builds, tests and uploads it with the ZIP and `SHA256SUMS`. Measured in CI run 45978675595: compile 59.0 s; install into a path with spaces and `żółć`, upgrade from a 0.0.1 build, headless launch with PDB/mmCIF/SDF/PSE/PNG round trips and the optional chemistry modules, uninstall: about 14 s, all asserts passed; the check then failed in its own cleanup (a second uninstall racing Inno's temporary uninstaller), fixed in `cd3ee158`, CI not yet rerun. Installer size not recorded. Difference from the plan: none in scope; the clean-desktop trial with SmartScreen and a real window is open, order 4. |
 | 39 | 39a — install from a clone | Done 2026-11-27 (4.96.1): `./install` and `install.cmd`; system detection, apt/dnf, existing Pixi fallback, compiler/bootstrap instructions, optional extras, preview, local environments, checks and launch commands. Standalone checks: 11 passed, 1 Windows-only case skipped on Linux. Full suite: 1257 passed, 206 skipped, 17 subtests passed, 1 existing Biopython warning. Real Linux build with JSON and msgpack C++ enabled, pip check and headless/Qt checks passed; Windows cmd preview also ran. Difference from the plan: Windows extras use `--extras "chem,fix,ai"` because cmd splits equals and commas. Clean-machine installations and GUI launch on target systems remain open, order 5. |
 | 32 | One-row footer follow-up | Shipped 2026-11-27 (4.96.0), recorded during the source-install run: mouse mode, Chat, Wizard and Cmd use icons; SEQ keeps text; one row with equal gaps. No new UI measurements in this run. |

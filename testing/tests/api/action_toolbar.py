@@ -161,7 +161,7 @@ def test_icons():
         panels=[
             ("Builder", lambda: None),
             ("Scenes", lambda: None),
-            ("Movie", lambda: None),
+            ("Table", lambda: None),
             ("Draw", QtWidgets.QMenu()),
         ],
     )
@@ -185,13 +185,13 @@ def test_icons():
         "Builder",
         "Draw",
         "More view actions",
-        "Movie",
         "Orient",
         "Palette: colors of objects and chains",
         "Redo",
         "Rock or spin the view",
         "Scenes",
         "Select nothing",
+        "Table",
         "Undo",
         "Zoom",
     ]

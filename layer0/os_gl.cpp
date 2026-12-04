@@ -11,6 +11,15 @@ void PyMOLReadPixels(GLint x,
 
   /* special "safe" version of glReadPixels for buggy OpenGL implementations */
 
+#ifdef __EMSCRIPTEN__
+  // WebGL 2 has no swapped or LSB-first pixel store, and the GL_INVALID_ENUM
+  // of asking for them would stay for the next error check
+  glPixelStorei(GL_PACK_ALIGNMENT, 1);
+  glReadPixels(x, y, width, height, format, type, pixels);
+  glPixelStorei(GL_PACK_ALIGNMENT, 4);
+  return;
+#endif
+
   GLint swapbytes, lsbfirst, rowlength;
   GLint skiprows, skippixels, alignment;
 
@@ -59,6 +68,10 @@ void PyMOLDrawPixels(GLsizei width,
 {
 
   /* special "safe" version of glDrawPixels for buggy OpenGL implementations */
+
+#ifdef __EMSCRIPTEN__
+  return; // no glDrawPixels in WebGL 2
+#endif
 
   GLint swapbytes, lsbfirst, rowlength;
   GLint skiprows, skippixels, alignment;

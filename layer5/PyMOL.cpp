@@ -1883,8 +1883,10 @@ static void PyMOL_LaunchStatus_Feedback(PyMOLGlobals * G)
 static void check_gl_stereo_capable(PyMOLGlobals * G)
 {
   // quad buffer stereo available?
-  GLboolean state;
+  GLboolean state = false;
+#ifndef __EMSCRIPTEN__ // WebGL 2 has no such query
   glGetBooleanv(GL_STEREO, &state);
+#endif
   G->StereoCapable = state || G->Option->force_stereo > 0;
   if (!state && G->Option->force_stereo > 0) {
     printf("Warning: forcing stereo despite GL_STEREO=0\n");
@@ -1917,7 +1919,11 @@ static void check_gl_stereo_capable(PyMOLGlobals * G)
   G->ShaderMgr->defaultBackbuffer.drawBuffer = buf;
 
   // double buffer check
+#ifdef __EMSCRIPTEN__
+  state = true; // WebGL 2 has no such query
+#else
   glGetBooleanv(GL_DOUBLEBUFFER, &state);
+#endif
   if (!state && buf <= GL_BACK) {
     printf("Warning: GL_DOUBLEBUFFER=0\n");
   }
