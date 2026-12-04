@@ -2,6 +2,144 @@
 CHANGE LOG
 =========================================================================
 
+2026-12-03 pymolish-studio
+
+	* 4.103.0
+
+	* Tasks: Prepare Ligands... (plan 42a)
+	  - New page Ligands in the Tasks window, and Tasks >
+	    Prepare Ligands...: one ligand per line (a SMILES, then a
+	    name), or Add File... for SDF, MOL, MOL2, SMILES and CSV
+	    files. Prepare makes 3D structures with hydrogens: the
+	    charge states for a pH, tautomers, stereoisomers and, on
+	    request, several conformers of each. The result is one new
+	    object with a state per structure; the run with its report
+	    is on the Runs page and in a run folder (input.smi,
+	    ligands.sdf, report.txt, run.json, log.txt).
+	  - Per ligand: cleanup, the largest fragment only (salts,
+	    counterions and solvent taken away), neutral, as given or
+	    the states inside pH +/- a range, the drawn tautomer and
+	    the ones RDKit ranks best, every center and double bond
+	    left open varied (a stated configuration is never
+	    changed), ETKDG and MMFF94 (UFF where MMFF94 has no
+	    parameters). At most 32 structures per ligand by default.
+	  - The charge states come from a table of 27 common groups
+	    with typical pKa values (RULES in pymol/tasks/ligprep.py,
+	    listed in docs/editing-analysis.md), not from a pKa
+	    predicted for the molecule; the values were written from
+	    memory and not checked against a source. Window, report
+	    and docs say so. No new dependency: rdkit (extra chem).
+	  - Left out with the reason, the others are prepared: a line
+	    RDKit cannot read, elements outside H B C N O F Si P S Cl
+	    Se Br I, a weight above the chosen limit, a molecule
+	    already in the list, no 3D coordinates.
+	  - Nothing is downloaded. Not there: a loaded object as
+	    input, the data fields of an SDF file, stereoisomers of
+	    stated centers.
+	  - The Runs page is page 4 of the Tasks window now; the
+	    Tasks button's tooltip names the new entry.
+
+2026-12-02 pymolish-studio
+
+	* 4.102.0
+
+	* Tasks: Prepare Structure... (plan 41c, the preparation core)
+	  - New page Preparation in the Tasks window, and Tasks >
+	    Prepare Structure...: choose the object and state, untick
+	    the chains, water, ligands and ions to leave out, read the
+	    findings (alternate conformers, residues that lack atoms,
+	    nonstandard residues, breaks in a chain, bonds between
+	    protein and ligand; a finding selects its atoms), then
+	    Prepare. The copy is a new object <name>_prepared; the run
+	    with its report is on the Runs page and in a run folder
+	    (run.json, report.txt, log.txt, the copy as mmCIF).
+	  - Protein, nucleic acid and water go through PDBFixer:
+	    missing heavy atoms, nonstandard residues, hydrogens for
+	    a pH. Ligands and ions are carried over as they are, with
+	    their bond orders, and nothing is downloaded. Of alternate
+	    conformers the one with the highest occupancy is kept per
+	    residue. Optional: relaxation of protein and water with
+	    OpenMM; the hydrogens of the chosen pH are kept, never
+	    built again for pH 7.
+	  - Refused, with the reason: hydrogens when the protein is
+	    bonded to a ligand, chain names of more than one letter,
+	    relaxation of a chain with a break. The source object is
+	    never changed.
+	  - fix_structure and minimize behave as before; their
+	    PDBFixer steps moved into one helper that both use.
+	  - Not done: pKa prediction, Asn/Gln/His flips, absent
+	    residues, hydrogens or checks for ligands (plan 41g).
+
+	* 4.101.0
+
+	* Tasks: the engines on this computer are found and listed
+	  - Program in Predict Structure... is a list of every copy of
+	    the engine found: the environment installed from the window
+	    first, then PATH, then conda, mamba and micromamba
+	    environments (~/.conda/environments.txt and ~/*/envs/*). For
+	    ESMFold a python counts only with transformers and torch
+	    beside it. The first is used unless another is picked; a
+	    path can still be typed or chosen. Only file checks: no
+	    program is started.
+	  - Changed: with boltz or run_openfold both on PATH and
+	    installed from the window, the installed one is now the
+	    default (it was the one on PATH).
+	  - Not found by the search: a conda Python on Windows
+	    (python.exe is in the environment's root); choose it by path.
+
+2026-12-01 pymolish-studio
+
+	* 4.100.0
+
+	* Tasks: ESMFold v1, OpenFold3 and LocalFold; engines install on
+	  Python 3.13 (plan 41b, 41d, 41e)
+	  - Predict Structure... has an Engine list: Boltz-2, ESMFold v1
+	    (Meta's weights through transformers, one chain, no
+	    alignment), OpenFold3 0.5.1 (proteins and ligands; A3M files,
+	    ColabFold server or none) and LocalFold in the browser. Fields
+	    an engine cannot use are off, with the reason.
+	  - Install... in the window, `./install --engines=...`,
+	    `install.cmd --engines "..."` and
+	    `python -m pymol.tasks.install boltz esmfold openfold3` set
+	    an engine up in its own environment, made with pymolish's
+	    Python 3.13, then fetch its model files. Boltz-2 2.2.1 runs
+	    on 3.13 with five of its pins moved (numpy, scipy, dm-tree,
+	    biopython, gemmi): same input and seed gave the same
+	    structure as on 3.12. An interrupted install starts over.
+	  - LocalFold: the input goes to the clipboard as FASTA and the
+	    page opens in the browser (no sequence in the address);
+	    Import Result... reads its Download All zip, refusing file
+	    names that leave the run folder and links.
+	  - Faster: the PAE picture is reduced to its 180 pixels before
+	    it is colored and built once per result; with 8,211 tokens
+	    a refresh of the Runs page took 2.1 s, now 0.1 ms after a
+	    first build of 0.9 s.
+	  - Scores are shown on each engine's own scale.
+
+2026-11-30 pymolish-studio
+
+	* 4.99.0
+
+	* Tasks: predict a structure with Boltz-2 (plan 41a)
+	  - New menu Tasks between Setting and Scene, and a Tasks button
+	    (icon and text) after Presets in the toolbar; both show the
+	    same menu: Predict Structure..., Runs....
+	  - The Tasks window folds proteins, complexes and proteins with
+	    ligands (SMILES, CCD:<code>, SDF/MOL) with Boltz-2, which the
+	    user installs in its own environment; it runs as a separate
+	    process. Alignment from A3M or Boltz CSV files (nothing is
+	    sent), from the ColabFold server only after a window that
+	    lists the sequences and where they go, or none.
+	  - Runs page: state, time, last log line, log, Cancel (stops the
+	    process and its children), Load Result, Boltz's scores and a
+	    PAE picture. The best model loads as boltz_<name>, colored by
+	    pLDDT. Each run keeps its folder: inputs, log, Boltz's output
+	    and run.json. Quitting during a run asks first.
+	  - No new dependency. Opening the window starts no process and
+	    contacts nothing. Tried with boltz 2.2.1 on an RTX 5070 Laptop
+	    GPU: ubiquitin, a dimer of it without network, streptavidin
+	    with biotin.
+
 2026-11-30 pymolish-studio
 
 	* 4.98.2

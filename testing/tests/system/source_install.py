@@ -158,6 +158,7 @@ class UnixInstaller(unittest.TestCase):
             ({"python": False, "arch": "aarch64"}, ["--dry-run"]),
             ({}, ["--extras=dev"]),
             ({}, ["--extras=aichem"]),
+            ({}, ["--engines=alphafold"]),
             ({}, ["--unknown"]),
         ):
             with self.subTest(config=config, args=args):
@@ -214,6 +215,23 @@ class UnixInstaller(unittest.TestCase):
         self.assertIn("pip check", result.stdout)
         self.assertIn("p.cmd.fragment", result.stdout)
 
+    def test_engines(self):
+        """Folding engines: named on the command line, or one question each;
+        --yes alone installs none."""
+        result = self.run_install("--dry-run", "--engines=boltz,esmfold")
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertIn("-m pymol.tasks.install boltz esmfold", result.stdout)
+        result = self.run_install("--yes")
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertNotIn("pymol.tasks.install", result.stdout)
+        # extras no, then Boltz-2 yes, ESMFold no, OpenFold3 yes
+        result = self.run_install(stdin="n\ny\nn\ny\n")
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertIn(
+            ["python", "-m", "pymol.tasks.install", "boltz", "openfold3"],
+            self.commands(),
+        )
+
     @unittest.skipIf(hasattr(os, "geteuid") and os.geteuid() == 0, "normal-user flow")
     def test_existing_non_environment_is_untouched(self):
         target = self.root / ".venv-install"
@@ -231,7 +249,8 @@ class WindowsInstaller(unittest.TestCase):
             shutil.copy(ROOT / "install.cmd", root)
             driver = root / "check.cmd"
             driver.write_text(
-                '@echo off\ncall "%~dp0install.cmd" --dry-run --extras "chem,fix,ai"\n'
+                '@echo off\ncall "%~dp0install.cmd" --dry-run --extras "chem,fix,ai"'
+                ' --engines "boltz,esmfold"\n'
                 "exit /b %errorlevel%\n"
             )
             result = subprocess.run(
@@ -245,6 +264,7 @@ class WindowsInstaller(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 0, result.stdout)
             self.assertIn(".[chem,fix,ai]", result.stdout)
+            self.assertIn("pymol.tasks.install boltz esmfold", result.stdout)
             self.assertIn(str(root / "pixi.toml"), result.stdout)
             self.assertIn("Preview only", result.stdout)
             self.assertFalse((root / ".pixi").exists())

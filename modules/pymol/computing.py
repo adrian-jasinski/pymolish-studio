@@ -118,7 +118,11 @@ def _openmm():
         # ponytail: PDBFixer 1.12 stops on a ligand definition without
         # ideal coordinates ("?", for example PID). Such a ligand gets no
         # hydrogens; delete this class when PDBFixer reads these files.
+        download = True  # False: nothing is asked of files.rcsb.org
+
         def _downloadCCDDefinition(self, residueName):
+            if not self.download:
+                return None
             try:
                 return super()._downloadCCDDefinition(residueName)
             except ValueError:
@@ -136,6 +140,57 @@ def _new_object(pdbstr, name, _self):
     _self.read_pdbstr(pdbstr, _self.get_unused_name(name, 0), zoom=0)
     # ask for the name: a reserved word like "all" is loaded as "all_"
     return [n for n in _self.get_names('objects') if n not in known][0]
+
+
+def _fix(pdbstr, missing_atoms, hydrogens, ph, nonstandard,
+         keep_heterogens=1, download=True, build=True):
+    '''PDBFixer on PDB text. Returns the new PDB text, the residues it
+    replaced as (chain, number, old name, new name) and the heavy atoms it
+    built as (chain, number, residue name, atom names). With build=False
+    it only finds them: the text is None.'''
+    import io
+
+    PDBFixer, app = _openmm()
+
+    def number(residue):
+        return residue.id + residue.insertionCode.strip()
+
+    try:
+        fixer = PDBFixer(pdbfile=io.StringIO(pdbstr))
+        fixer.download = download
+        fixer.findMissingResidues()  # none without SEQRES; the later steps ask
+        replaced, built = [], []
+        if int(nonstandard):
+            fixer.findNonstandardResidues()
+            replaced = [(r.chain.id, number(r), r.name, new)
+                        for r, new in fixer.nonstandardResidues]
+            if build:
+                fixer.replaceNonstandardResidues()
+        if not int(keep_heterogens):
+            fixer.removeHeterogens(keepWater=True)
+        if int(missing_atoms):
+            fixer.findMissingAtoms()
+            names = {}
+            for residue, atoms in fixer.missingAtoms.items():
+                names.setdefault(residue, []).extend(a.name for a in atoms)
+            for residue, terminal in fixer.missingTerminals.items():
+                names.setdefault(residue, []).extend(terminal)
+            built = [(r.chain.id, number(r), r.name, atoms)
+                     for r, atoms in names.items()]
+            if build:
+                fixer.addMissingAtoms(seed=0)
+        if not build:
+            return None, replaced, built
+        if int(hydrogens):
+            fixer.addMissingHydrogens(float(ph))
+        out = io.StringIO()
+        app.PDBFile.writeFile(
+            fixer.topology, fixer.positions, out, keepIds=True)
+    except pymol.CmdException:
+        raise
+    except Exception as error:  # PDBFixer and OpenMM raise many types
+        raise pymol.CmdException('fix_structure: %s' % error) from None
+    return out.getvalue(), replaced, built
 
 
 def fix_structure(selection, missing_atoms=1, hydrogens=1, ph=7.0,
@@ -199,14 +254,12 @@ SEE ALSO
 
     minimize, clean, h_add
     '''
-    import io
-
     if int(async_):
         return _self.async_(
             fix_structure, selection, missing_atoms, hydrogens, ph,
             nonstandard, keep_water, keep_heterogens, name, 0, quiet,
             _self=_self)
-    PDBFixer, app = _openmm()
+    _openmm()
     objects = _self.get_object_list(selection)
     if len(objects) != 1:
         raise pymol.CmdException('fix_structure: give atoms of one object')
@@ -217,27 +270,9 @@ SEE ALSO
         # other names and PDBFixer would add a second set next to them
         selection = '(%s) and not hydro' % selection
     before = _self.count_atoms(selection)
-    try:
-        fixer = PDBFixer(pdbfile=io.StringIO(_self.get_pdbstr(selection)))
-        fixer.findMissingResidues()  # none without SEQRES; the later steps ask
-        if int(nonstandard):
-            fixer.findNonstandardResidues()
-            fixer.replaceNonstandardResidues()
-        if not int(keep_heterogens):
-            fixer.removeHeterogens(keepWater=True)
-        if int(missing_atoms):
-            fixer.findMissingAtoms()
-            fixer.addMissingAtoms(seed=0)
-        if int(hydrogens):
-            fixer.addMissingHydrogens(float(ph))
-        out = io.StringIO()
-        app.PDBFile.writeFile(
-            fixer.topology, fixer.positions, out, keepIds=True)
-    except pymol.CmdException:
-        raise
-    except Exception as error:  # PDBFixer and OpenMM raise many types
-        raise pymol.CmdException('fix_structure: %s' % error) from None
-    name = _new_object(out.getvalue(), name or objects[0] + '_fixed', _self)
+    pdbstr = _fix(_self.get_pdbstr(selection), missing_atoms, hydrogens, ph,
+                  nonstandard, keep_heterogens)[0]
+    name = _new_object(pdbstr, name or objects[0] + '_fixed', _self)
     if not int(quiet):
         print(' fix_structure: "%s" has %d atoms, the selection had %d'
               % (name, _self.count_atoms('%' + name), before))
@@ -249,7 +284,7 @@ MINIMIZE_RESTRAINT = 4184.0
 
 
 def minimize(selection, maxiter=500, name='', async_=0, quiet=1, *,
-             _self=cmd_module):
+             _rebuild=1, _self=cmd_module):
     '''
 DESCRIPTION
 
@@ -326,6 +361,8 @@ SEE ALSO
         except ValueError:
             # hydrogens are missing, or come from "h_add" or "fab" with
             # names the force field does not know: build them all
+            if not _rebuild:  # Structure Preparation: the chosen pH stays
+                raise
             modeller = app.Modeller(topology, positions)
             modeller.delete([a for a in topology.atoms()
                              if a.element is not None

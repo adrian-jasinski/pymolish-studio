@@ -14,6 +14,7 @@ connection.
 [Hydrogens](#add-or-remove-hydrogens) · [Bonds](#change-bonds) ·
 [Remove waters and additives](#remove-waters-ions-ligands-and-additives) ·
 [Optimize, fix or relax](#optimize-fix-or-relax-which-one-do-i-need) ·
+[Prepare ligands](#prepare-ligands) ·
 [Measure](#measure-distances-angles-and-dihedrals) ·
 [Contacts](#find-contacts) · [Compare](#compare-two-structures) ·
 [Morph](#morph-between-two-conformations) ·
@@ -156,6 +157,7 @@ The atoms are gone from the object, not hidden. To hide water instead use
 | | optimize ligand geometry | fix structure... | optimize protein geometry |
 | --- | --- | --- | --- |
 | Command | `clean` | `fix_structure` | `minimize` |
+| Guided, with a report, ligands untouched | | [Prepare Structure...](#prepare-a-structure) | [Prepare Structure...](#prepare-a-structure) with Relax |
 | For | one small molecule | a protein or nucleic acid from a file | a protein with complete residues |
 | Does | corrects bond lengths, angles and clashes inside the molecule | builds missing atoms, adds hydrogens for a pH, replaces nonstandard residues | removes clashes and strain; heavy atoms are held near their place |
 | With | rdkit, MMFF94 | PDBFixer | OpenMM, Amber14, implicit solvent |
@@ -225,11 +227,165 @@ protein geometry does the same for the object or selection of the row.
   one piece at a time`.
 - The calculation runs on the CPU.
 
+### Prepare a structure
+
+**Tasks** > **Prepare Structure...** looks at a loaded structure, lets you
+choose what to keep, and makes a repaired copy with a report. Unlike fix
+structure it never sends a ligand through the repair: ligands and ions come
+over as they are, with their bond orders, and nothing is downloaded.
+
+1. **Structure** and **State**: the object to prepare. **Inspect** reads
+   the loaded objects again.
+2. **Keep**: every chain, the water, and each ligand and ion. Untick what
+   the copy should leave out. Everything is kept unless you untick it.
+3. **Findings**: residues with alternate conformers, residues that lack
+   atoms, nonstandard residues, breaks in a chain, bonds between the protein
+   and a ligand. Choose a finding to select its atoms as `(sele)`; Enter or
+   a double click zooms on them.
+4. Tick what to do: **Build missing heavy atoms**, **Replace nonstandard
+   residues**, **Add hydrogens** for a pH, **Relax**.
+5. **Prepare**. The run appears on the Runs page with its report; the copy
+   is the new object `<name>_prepared`. Your object is not changed, also
+   when the run fails or you cancel it.
+
+What the copy holds:
+
+- Of a residue with alternate conformers, the one with the highest occupancy
+  as a whole (the first letter when they are equal).
+- Protein, nucleic acid and water repaired by PDBFixer; hydrogens for the pH
+  by standard rules. Chain names, residue numbers and insertion codes stay.
+- Ligands, ions and anything else exactly as they were: no hydrogens added,
+  not checked, not relaxed. The report lists them.
+- With **Relax**: protein and water relaxed by OpenMM (Amber14, implicit
+  solvent, heavy atoms held near their places). The ligands are absent
+  during it, so look at their contacts afterwards. The hydrogens of your pH
+  are kept; if the force field cannot use them the run stops instead of
+  building them again for pH 7.
+
+The run folder (under the output folder of the Prediction page) holds
+`run.json` with the options and the report, `report.txt`, `log.txt` and the
+copy as mmCIF.
+
+Not done, and said so in every report: no pKa is predicted, no Asn, Gln or
+His is flipped, absent residues are not built, and the copy is not checked
+for docking or dynamics. Also:
+
+- A bond between the protein and a ligand (a glycan, a covalent inhibitor)
+  stops the hydrogens: leave that ligand out or untick the hydrogens. Without
+  new hydrogens the bond is kept.
+- A chain name of more than one letter is refused: rename it first.
+- A chain with a break cannot be relaxed.
+- Cancel takes effect between the stages, not inside one.
+
+Measured here: 1OKY (2,475 atoms; four lysines rebuilt, SEP replaced, three
+alternate conformers, staurosporine kept) took 2.4 s; 1RX1 0.4 s, and 30 s
+with Relax (heavy atoms moved 0.18 Å). Inspect took 1.0 s for 1AON (59,192
+atoms).
+
+### Prepare ligands
+
+**Tasks** > **Prepare Ligands...** turns a list of SMILES into clean 3D
+structures with hydrogens: the charge states for a pH, tautomers,
+stereoisomers and, if you ask, several conformers of each. It needs rdkit;
+see [packages](#the-packages-and-what-you-see-without-them). Nothing is
+downloaded.
+
+1. **Ligands**: one per line, a SMILES and, after a space, a name.
+   **Add File...** appends the molecules of SDF, MOL, MOL2, SMILES or CSV
+   files as such lines; the stereochemistry of wedges or of 3D coordinates
+   comes along, the coordinates themselves and the data fields do not.
+2. **Charges**: **States for the pH** gives the states inside pH ± the
+   range, the most populated first; **Neutral** removes the charges that can
+   be removed; **As given** changes nothing.
+3. **Tautomers**: the form you drew first, then the forms RDKit ranks best.
+   **Stereoisomers**: every center and double bond you left open is varied.
+   A configuration you stated is never changed. **Largest fragment only**
+   takes away salts, counterions and solvent.
+4. **At most** so many structures per ligand, so many **conformers of
+   each**, and a weight above which a ligand is left out.
+5. **Prepare**. The run appears on the Runs page with its report. The
+   result is one new object (`ligands`, or the **Name** you gave) with one
+   state per structure; the title of a state is the ligand's name, with a
+   number when it has several structures. Step through them with the arrow
+   keys, or `split_states ligands` for one object each.
+
+The run folder (under the output folder of the Prediction page) holds
+`input.smi`, `ligands.sdf`, `report.txt`, `run.json` and `log.txt`. Each
+record of `ligands.sdf` carries the ligand's name, the SMILES you gave, the
+SMILES of this state, its charge, the groups found with the state of each,
+the energy and the force field.
+
+Left out, each with its reason in the report: a line RDKit cannot read, a
+molecule with an element other than H, B, C, N, O, F, Si, P, S, Cl, Se, Br
+or I, a molecule above the weight limit, a molecule that is already in the
+list, a molecule RDKit cannot build in 3D. The other ligands are prepared.
+
+How the charge states are found. The molecule is searched for the groups of
+this table; a group whose typical pKa lies inside the pH range gives both
+forms, any other group the form that dominates at the pH.
+
+| Group | Loses or gains a proton | Typical pKa |
+| --- | --- | --- |
+| sulfonic acid | loses (acid) | -1.0 |
+| sulfinic acid | loses (acid) | 2.0 |
+| phosphoric acid | loses (acid) | 2.0, then 6.5, then 12.3 |
+| carboxylic acid | loses (acid) | 4.2 |
+| tetrazole | loses (acid) | 4.9 |
+| acyl sulfonamide | loses (acid) | 5.0 |
+| thiophenol | loses (acid) | 6.6 |
+| hydroxamic acid | loses (acid) | 9.0 |
+| imide | loses (acid) | 9.5 |
+| phenol | loses (acid) | 10.0 |
+| sulfonamide | loses (acid) | 10.1 |
+| thiol | loses (acid) | 10.5 |
+| biguanide | gains (base) | 11.5 |
+| guanidine | gains (base) | 12.5 |
+| amidine | gains (base) | 11.6 |
+| amine next to a carbonyl | gains (base) | 7.8 |
+| morpholine | gains (base) | 8.4 |
+| N-alkylmorpholine | gains (base) | 7.4 |
+| primary amine | gains (base) | 10.6 |
+| secondary amine | gains (base) | 11.0 |
+| tertiary amine | gains (base) | 9.8 |
+| aniline | gains (base) | 4.6 |
+| 4-aminopyridine | gains (base) | 9.2 |
+| 2-aminopyridine | gains (base) | 6.9 |
+| pyridine | gains (base) | 5.2 |
+| benzimidazole | gains (base) | 5.5 |
+| imidazole | gains (base) | 7.0 |
+
+What that means, and every report says so:
+
+- The values are typical for a group, **not predicted for your molecule**:
+  a nitro group next to a phenol or a fluorine next to an amine changes
+  nothing here. They were written down from memory and not checked against
+  a source. Review the states; a group that is not in the table stays as
+  drawn.
+- Of two basic nitrogens within three bonds the weaker one counts 4.4 units
+  lower (a piperazine takes one proton at pH 7), a fixed step.
+- The tautomers are chosen by a rule score of RDKit, not by energy.
+- The 3D structures are built in vacuum (ETKDG, then MMFF94, or UFF where
+  MMFF94 has no parameters) from the SMILES, not placed in a pocket, and
+  not checked for docking or dynamics. With one conformer it is one
+  embedding, not a search; with more, five times as many are built and the
+  lowest in energy are kept.
+- Cancel takes effect between two structures; what was written stays in
+  `ligands.sdf`.
+
+Not there yet: a loaded object as input (save it as SDF and add the file),
+the data fields of an SDF file carried over, stereoisomers of centers you
+stated.
+
+Measured here: 24 ligands from aspirin to erythromycin gave 46 structures
+in 1.6 s. Imatinib alone: 4 structures in 0.3 s, and 7.4 s with five
+conformers of each; erythromycin 0.3 s and 8.7 s. The window stayed usable
+during the runs (longest pause 0.35 s).
+
 ### The packages and what you see without them
 
 | Package | Needed by | With pip |
 | --- | --- | --- |
-| rdkit | `load_smiles`, `clean`, `assign_stereo` | `pip install 'pymolish[chem]'` |
+| rdkit | `load_smiles`, `clean`, `assign_stereo`, Tasks > Prepare Ligands... | `pip install 'pymolish[chem]'` |
 | pdbfixer and openmm | `fix_structure`, `minimize` | `pip install 'pymolish[fix]'` |
 
 The downloadable builds include all three. Without a package the command

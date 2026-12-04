@@ -59,6 +59,8 @@ a = Analysis(
         ("../LICENSE-MIT", "pymol/pymol_path"),
         # Qt is LGPL: a bundle that ships it must ship the text
         ("licenses", "pymol/pymol_path/licenses"),
+        # run as a script by the Python of the ESMFold environment
+        ("../modules/pymol/tasks/esmfold_worker.py", "pymol/tasks"),
     ]
     + collect_data_files("pmg_qt")
     + collect_data_files("pymol")

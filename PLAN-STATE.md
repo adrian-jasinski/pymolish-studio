@@ -2,12 +2,53 @@
 
 [Back to the roadmap](PLAN.md).
 
-**Shipped state, checked 2026-11-30: 4.98.2.** The core also builds as a
+**Shipped state, checked 2026-12-03: 4.103.0.** Tasks > Prepare
+Ligands... (step 42): a Ligands page that takes SMILES lines or the
+molecules of SDF, MOL, MOL2, SMILES and CSV files and makes 3D structures
+with hydrogens, loaded as one object with a state per structure and written
+as `ligands.sdf` with a report. Per ligand: cleanup, largest fragment,
+filters, charge states for a pH from a table of 27 common groups with
+typical pKa values (not a prediction for the molecule), the drawn tautomer
+and the ones RDKit ranks best, stereoisomers of what was left open, ETKDG
+with MMFF94 or UFF, optional conformers. RDKit only, nothing downloaded.
+Suite: 1291 passed, 226 skipped.
+
+At 4.102.0, Tasks > Prepare
+Structure... (41c): a Preparation page that inspects a loaded object
+(parts to keep, findings that select their atoms) and makes a repaired
+copy `<name>_prepared` with a report: PDBFixer for protein, nucleic acid
+and water, optional OpenMM relaxation that keeps the hydrogens of the
+chosen pH, ligands and ions carried over with their bond orders, no
+download, the source never changed. In Predict Structure... the Program
+field lists every copy of the engine found (installed environment, `PATH`,
+conda environments; 4.101.0). Suite: 1269 passed, 226 skipped.
+
+At 4.100.0, Tasks has four engines:
+Boltz-2, ESMFold v1 (transformers), OpenFold3 0.5.1 and LocalFold in the
+browser (import of its Download All zip). Each of the first three installs
+into its own environment on Python 3.13 (Install... in the window,
+`./install --engines`, `python -m pymol.tasks.install`); Boltz 2.2.1 runs
+there with five pins moved. The PAE picture is built once per result.
+Suite: 1258 passed, 226 skipped.
+
+At 4.99.0, Tasks (41a): a Tasks menu
+between Setting and Scene and a Tasks button after Presets open the Tasks
+window. Predict Structure... folds proteins, complexes and proteins with
+ligands with Boltz-2, installed by the user in its own environment and run
+as a separate process; alignments from A3M/CSV files, from the ColabFold
+server after a consent window, or none; Runs page with log, Cancel, scores,
+PAE picture and the model loaded colored by pLDDT. Suite: 1251 passed,
+226 skipped.
+
+At 4.98.2 the core also builds as a
 WebAssembly wheel for Pyodide (4.98.1): CI job `build-Pyodide` builds it,
 tests it in Node and adds it to the release. In WebGL 2 it draws
 cartoon, sticks, lines, spheres, surfaces and labels and picks atoms
 (4.98.2); the page that uses it is in `pymolish-wasm` (plan 40b).
-Desktop builds are unchanged; suite: 1238 passed, 226 skipped.
+Desktop builds are unchanged; suite: 1238 passed, 226 skipped. Since
+2026-12-03 that page has a toolbar, the Objects panel with the menus of
+`pymol.menu` and saving to the browser's downloads (40c, first part; no
+version here, still the 4.98.2 wheel; its own test: 32 checks pass).
 
 At 4.98.0, the Movie button is in the
 row under the object list, after SEQ, no longer in the action toolbar; it
@@ -124,6 +165,10 @@ since 4.97.0, the unsigned per-user installer (answer 137 A); signing
 | 4.98.0 | Movie button moved from the action toolbar to the row under the object list, after SEQ; the row fills its width, the mouse mode button taking the spare width (a request, step 32). |
 | 4.98.1 | Build: the core as a Pyodide wheel (Emscripten, WebGL 2, GLSL ES 3.00 shaders); CI job `build-Pyodide` with a Node smoke test; the wheel joins the release (40b). |
 | 4.98.2 | No feature on desktops: in WebGL 2 spheres, surfaces and labels draw; the surface transparency sort takes the shaders' matrix instead of asking GL (40b). |
+| 4.102.0 | Tasks > Prepare Structure... (41c): Preparation page, inspection with findings, parts to keep, repair by PDBFixer, optional relaxation, ligands and ions untouched, report and run folder. |
+| 4.101.0 | Predict Structure...: Program is a list of the engines found on this computer (installed, `PATH`, conda environments); a path can still be typed or chosen. The installed copy is now the default before `PATH`. |
+| 4.100.0 | Tasks engines (41b, 41d, 41e): ESMFold v1, OpenFold3, LocalFold in the browser with Import Result...; Install... and `--engines` set engines up on Python 3.13; the PAE picture built once. |
+| 4.99.0 | Tasks (41a): menu Tasks and a Tasks button; Predict Structure... with Boltz-2 in its own environment, alignment files, a consented ColabFold search or none; Runs page with Cancel, scores and PAE; results as `boltz_<name>` colored by pLDDT. |
 
 Of the ten features requested on 2026-11-20, all ten have a working
 version: the tenth, the surface looks, shipped in 4.82.0 on the grid

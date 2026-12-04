@@ -661,7 +661,9 @@ def test_footer_row():
     assert all(b.iconSize() == QtCore.QSize(20, 20) for b in buttons)
     host.show()
     try:
-        for width in (footer.minimumSizeHint().width(), 400, 700):
+        # from the narrowest the row can be: on Windows that is above 400
+        least = footer.minimumSizeHint().width()
+        for width in (least, least + 60, least + 360):
             footer.resize(width, 40)
             for _ in range(3):
                 QtWidgets.QApplication.processEvents()
@@ -671,7 +673,8 @@ def test_footer_row():
             assert boxes[0].left() == 0 and boxes[-1].right() == width - 1
             gaps = {b.left() - a.right() for a, b in zip(boxes, boxes[1:])}
             assert gaps == {footer.row.spacing() + 1}, gaps
-            assert all(b.width() == b.sizeHint().width() for b in buttons[1:])
+            sizes = [(b.width(), b.sizeHint().width()) for b in buttons[1:]]
+            assert all(now == hint for now, hint in sizes), (width, sizes)
         assert buttons[0].width() > buttons[0].sizeHint().width()
         chain = [buttons[0]]
         while len(chain) < 6:

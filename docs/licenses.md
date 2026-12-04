@@ -92,6 +92,24 @@ A bundle also contains the Python interpreter and the libraries the parts
 above depend on, such as HDF5, curl, zlib and zstd on Linux. Their license
 texts are not collected in the bundle yet.
 
+## Folding engines, installed only when you ask
+
+Tasks > Predict Structure... runs programs that pymolish does not ship.
+Install... in that window, `./install --engines=...` or
+`python -m pymol.tasks.install` puts each into its own environment, with
+the licenses in that environment's `*.dist-info` folders.
+
+| Engine | Code | Model files |
+| --- | --- | --- |
+| [Boltz-2](https://github.com/jwohlwend/boltz) 2.2.1 | MIT | MIT |
+| ESMFold v1 through [transformers](https://github.com/huggingface/transformers) 5.24.1 | Apache-2.0 | [facebook/esmfold_v1](https://huggingface.co/facebook/esmfold_v1): MIT |
+| [OpenFold3](https://github.com/aqlaboratory/openfold-3) 0.5.1 | Apache-2.0 | of3-ob-2025-06-30-174k: its documentation states no license; check before use |
+| [PyTorch](https://pytorch.org) 2.11 (CUDA 12.8), in each | BSD-3-Clause; the NVIDIA libraries under NVIDIA's license | - |
+
+[LocalFold](https://localfold.org) runs in your browser and is not
+installed: its code is Beerware, its model weights keep their own licenses
+(AlphaFold 2: CC BY 4.0).
+
 All other names are trademarks of their respective owners.
 
 ---

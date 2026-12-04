@@ -5,6 +5,8 @@ set "dry_run=0"
 set "yes=0"
 set "extras="
 set "extras_set=0"
+set "engines="
+set "engines_set=0"
 :args
 if "%~1"=="" goto detected
 if "%~1"=="--help" goto help
@@ -18,7 +20,20 @@ if "%~1"=="--extras" (
     shift
     goto args
 )
+if "%~1"=="--engines" (
+    set "engines=%~2"
+    set "engines_set=1"
+    shift
+    shift
+    goto args
+)
 set "arg=%~1"
+if "%arg:~0,10%"=="--engines=" (
+    set "engines=%arg:~10%"
+    set "engines_set=1"
+    shift
+    goto args
+)
 if "%arg:~0,9%"=="--extras=" (
     set "extras=%arg:~9%"
     set "extras_set=1"
@@ -28,6 +43,7 @@ if "%arg:~0,9%"=="--extras=" (
 echo Unknown option. Use install.cmd --help.
 exit /b 2
 :detected
+if defined engines for %%E in (%engines:,= %) do if not "%%E"=="boltz" if not "%%E"=="esmfold" if not "%%E"=="openfold3" (echo Engines must be boltz,esmfold,openfold3 or empty. & exit /b 2)
 if not defined extras goto architecture
 set "invalid=%extras:chem=%"
 if defined invalid set "invalid=%invalid:fix=%"
@@ -100,6 +116,18 @@ call :run "%pixi%" run -e py313 python -m pip check
 if errorlevel 1 goto failed
 call :run "%pixi%" run -e py313 python -c "import pymol2; from pymol.Qt import QtWidgets; p = pymol2.PyMOL(); p.start(); p.cmd.fragment('gly'); assert p.cmd.count_atoms() > 0; p.stop()"
 if errorlevel 1 goto failed
+if not "%engines_set%%yes%%dry_run%"=="000" goto engines
+call :confirm "Install Boltz-2 for Tasks > Predict Structure? Own environment: PyTorch for NVIDIA cards (about 4 GB) and model files (about 6 GB)."
+if not errorlevel 1 call :add_engine boltz
+call :confirm "Install ESMFold the same way (model files about 8.4 GB)?"
+if not errorlevel 1 call :add_engine esmfold
+call :confirm "Install OpenFold3 the same way (model files about 2 GB)?"
+if not errorlevel 1 call :add_engine openfold3
+:engines
+if not defined engines goto engines_done
+call :run "%pixi%" run -e py313 python -m pymol.tasks.install %engines:,= %
+if errorlevel 1 goto failed
+:engines_done
 if "%dry_run%"=="1" (echo Preview only; nothing installed.) else echo Installed and checked: headless core and Qt imports.
 echo Launch from any folder in PowerShell:
 echo ^& "%pixi%" run --manifest-path "%root%pixi.toml" -e py313 pymolish
@@ -108,6 +136,9 @@ echo "%pixi%" run --manifest-path "%root%pixi.toml" -e py313 pymolish
 popd
 exit /b 0
 
+:add_engine
+if defined engines (set "engines=%engines%,%~1") else set "engines=%~1"
+exit /b 0
 :confirm
 if "%yes%"=="1" exit /b 0
 choice /c YN /n /m "%~1 [Y/N] "
@@ -126,6 +157,7 @@ echo Installation stopped. Resolve the message above, then rerun install.cmd.
 popd
 exit /b %result%
 :help
-echo Usage: install.cmd [--dry-run] [--yes] [--extras "chem,fix,ai"]
-echo Core only: --extras "" ; --yes accepts required setup, not optional extras.
+echo Usage: install.cmd [--dry-run] [--yes] [--extras "chem,fix,ai"] [--engines "boltz,esmfold,openfold3"]
+echo Core only: --extras "" ; --yes accepts required setup, not optional extras or engines.
+echo Engines are the folding programs of Tasks, each in its own environment.
 exit /b 0

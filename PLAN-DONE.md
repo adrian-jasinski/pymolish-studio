@@ -3,26 +3,57 @@
 Steps of the [roadmap](PLAN.md) whose last milestone has shipped. Open work
 stays in `PLAN.md`; the detailed plans stay in `docs/plans/`. Step numbers and
 order numbers in the finished-work table are historical. “Open, order N”
-references below follow the current roadmap (updated 2026-11-30).
+references below follow the current roadmap (updated 2026-12-03).
 
 Step 5 is reopened by the Windows installer and signing request of
 2026-11-26. The installer of **5d** shipped in 4.97.0 (answer 137 A); its
 clean-desktop trial is open, order 4; signing (138) is deferred. Its earlier build and bundle
 milestones remain complete; 5c stays shelved.
 
-## Decisions 142–147
+## Decision 153
 
-Answered by the user on **2026-11-30**, all with **A**. Recorded at 4.98.2;
-Tasks remains planned and adds no dependency or program version.
+Answered by the user on **2026-12-04** with **A**, on the request to
+publish the browser interface as the main pymolish-studio site.
 
 | No. | Decision | State |
 | --- | --- | --- |
-| 142 | Publish the existing browser page through GitHub Pages from `pymolish-wasm`, using the released wheel and testing before deployment. | Authorized; deployment being prepared ([plan 40](docs/plans/40-web-browser.md)). |
-| 143 | Tasks lives in separate directories in this repository; model environments stay outside the app. | Accepted; implementation open, order 7 ([plan 41](docs/plans/41-tasks.md)). |
-| 144 | Panel **Structure Preparation**, menu **Prepare Structure...**. | Accepted; implementation open, order 7. |
-| 145 | Boltz-2, LocalFold, preparation core, then the remaining engines and advanced work. | Accepted; slices 41a–g open, order 7. |
-| 146 | LocalFold in the external browser with explicit input/result transfer first. | Accepted; 41b open, order 7. |
-| 147 | Preparation with current extras first; choose and validate optional PROPKA/PDB2PQR and advanced chemistry tools per later slice. | Accepted; 41c/41g open, order 7. No new dependency approved now. |
+| 153 | The browser page stays at its own address, <https://adrian-jasinski.github.io/pymolish-wasm/>, deployed from `pymolish-wasm`; the landing page of pymolish-studio gets "Try it in the browser" as its first button. Serving the page from the pymolish-studio site, or as its front page, was not selected. The user merges pull request 17. | Button in `docs/index.html` (no version); the deployment is open: it waits for pull request 17 and release v4.103.0 ([plan 40](docs/plans/40-web-browser.md)). |
+
+## Decision 150
+
+Answered by the user on **2026-12-02** with **B**, for step 42 (ligand
+preparation): the charge states for a pH come from our own short table of
+common groups with typical pKa values, on RDKit, with no new dependency.
+Built in 4.103.0 (`RULES` in `modules/pymol/tasks/ligprep.py`, 27 rows).
+Not chosen: A, Dimorphite-DL 2.1.0 as an optional dependency (the
+recommendation); C, Gypsum-DL; D, no pH states.
+
+## Decision 151, the name
+
+Answered by the user on **2026-12-03** with **A**: Tasks > Prepare
+Ligands..., page Ligands, as built in 4.103.0 (not "Ligand Preparation").
+The two other parts of question 151, the form of the result in the session
+and the defaults, are open and built as recommended.
+
+## Decision 148
+
+Answered by the user on **2026-12-02** with **A**: OpenFold3 0.5.1
+(4.100.0) covers the request for "OpenFold"; plan 41e is done. The
+AlphaFold 2 OpenFold is not built.
+
+## Decisions 142–147
+
+Answered by the user on **2026-11-30**, all with **A**. Recorded at 4.98.2;
+the first Tasks slice, 41a, shipped in 4.99.0 without a new dependency.
+
+| No. | Decision | State |
+| --- | --- | --- |
+| 142 | Publish the existing browser page through GitHub Pages from `pymolish-wasm`, using the released wheel and testing before deployment. | Authorized; not deployed on 2026-12-04: it waits for pull request 17 and the release with the 4.103.0 wheel ([plan 40](docs/plans/40-web-browser.md)). |
+| 143 | Tasks lives in separate directories in this repository; model environments stay outside the app. | 4.99.0: `modules/pymol/tasks/`, `modules/pmg_qt/tasks/`, Boltz-2 in its own environment ([plan 41](docs/plans/41-tasks.md)). 4.100.0: the environments are made by pymolish's installer, still separate from the app's, on its Python 3.13 (user request 2026-12-01). |
+| 144 | Panel **Structure Preparation**, menu **Prepare Structure...**. | 4.102.0 (41c): the menu row, and the page named Preparation in the Tasks window. |
+| 145 | Boltz-2, LocalFold, preparation core, then the remaining engines and advanced work. | 41a in 4.99.0; on the user's request of 2026-12-01 the folding slices 41b, 41d, 41e came before 41c, all in 4.100.0; 41c in 4.102.0; 41g open, order 7; 41f waits for question 149. |
+| 146 | LocalFold in the external browser with explicit input/result transfer first. | 4.100.0 (41b). |
+| 147 | Preparation with current extras first; choose and validate optional PROPKA/PDB2PQR and advanced chemistry tools per later slice. | 41c in 4.102.0 with pdbfixer and openmm only; 41g open, order 7. No new dependency approved now. |
 
 ## Source-install choices (step 39)
 
@@ -45,7 +76,7 @@ Answered by the user on **2026-11-30**, both with **B**; recorded at
 
 | No. | Decision | State |
 | --- | --- | --- |
-| 140 | WebAssembly in the browser: the core runs in Pyodide, a static page (no server), the interface rewritten in HTML and JavaScript. Streaming the desktop window (A) and "A then B" were not selected. | 40b in 4.98.1 and 4.98.2; 40c open, order 6 ([plan 40](docs/plans/40-web-browser.md)). |
+| 140 | WebAssembly in the browser: the core runs in Pyodide, a static page (no server), the interface rewritten in HTML and JavaScript. Streaming the desktop window (A) and "A then B" were not selected. | 40b in 4.98.1 and 4.98.2; 40c first part built 2026-12-03 in `pymolish-wasm`, the rest open, order 6 ([plan 40](docs/plans/40-web-browser.md)). |
 | 141 | Split: the core's browser build (`__EMSCRIPTEN__` paths, ES shaders, the wasm wheel in CI) stays in this repository; the page lives in the user's new repository [pymolish-wasm](https://github.com/adrian-jasinski/pymolish-wasm). Everything in one repository was not selected. | Built that way in 40b (4.98.1, 4.98.2). |
 
 ## Decision 139
@@ -401,6 +432,7 @@ on 2026-11-24 (table above):
 
 | Step | Detailed plan | Recommendation |
 | --- | --- | --- |
+| 42 | [Tasks: ligand preparation](docs/plans/42-ligand-preparation.md) | Requested 2026-12-02 ("a new Task in Tasks for preparing the ligands like Schrodinger Maestro LigPrep", with free tools or new code). 42a, 4.103.0, done 2026-12-03: Tasks > Prepare Ligands... and the page Ligands; `modules/pymol/tasks/ligprep.py` (`sites`, `states`, `charge`, `tautomers`, `stereoisomers`, `embed`, `prepare_ligands`, run folder). SMILES lines or SDF/MOL/MOL2/SMILES/CSV files in; cleanup, largest fragment, filters, charge states, tautomers, stereoisomers, conformers; `ligands.sdf` and one object with a state per structure. Answer 150 B: the charge states come from our own table of 27 groups with typical pKa values, written from memory and not checked against a source. Measured: 24 ligands from aspirin to erythromycin gave 46 structures in 1.6 s; imatinib 4 structures in 0.32 s and 7.4 s with five conformers of each; erythromycin 0.29 s and 8.7 s; longest pause of the event loop 0.35 s; Cancel took effect 1.0 s after the click; the SDF file with 204 records loaded in 0.03 s. Differs from the plan: stereoisomers are made before the charge states (a protonated nitrogen counted as a center otherwise); two drawings of one cation from two tautomers are merged; the report says that more structures exist than the limit, not how many; the basic-neighbor step is 4.4, not 4. Left out: a loaded object as input, the data fields of an SDF file, stereoisomers of stated centers, Dimorphite-DL, a `cmd` command, a trial by mouse and on Windows or macOS. Suite 1291 passed. Question 151: the name answered A on 2026-12-03, the form of the result and the defaults open. |
 | 21 | [Features of the commercial build](docs/plans/21-commercial-features.md) | Requested 2026-11-19. Removals in 4.19.18 to 4.19.26; 21a to 21e rebuilt in 4.19.33 to 4.19.37; 21f in 4.63.1 to 4.65.0; 21g, undo of every step, in 4.94.0 (a first piece, the preset rows, in 4.40.0); `-n`, `IncentiveOnlyException` and the last `incentive` marks removed in 4.94.1. |
 | 25 | [Studio effects: floor, lights, surface looks](docs/plans/25-studio-effects.md) | Requested 2026-11-20. 25a-1, 4.34.0: the command `stage` (a floor that takes the ray-traced shadow, a mirror image) and the lights studio, top light and soft shadow. 25b-2, 4.35.0: five color themes. 25b-3, 4.81.0: the grid surface of 1b (4.76.0) as "Solid (grid)" in Setting > Surface, with cavity culling, the cavity modes and the solvent surface. 25b-1, 4.82.0: Presets > surface look with glossy, candy glass, frosted and clay, the last three on the grid surface with a probe of 3 A. Not built, and only if asked for: a shadow in the viewport (25a-2), the "wrap" light of clay in the shaders, the Gaussian blob of the trial. |
 | 8 | [Modern C++ in the core](docs/plans/08-cpp-modernization.md) | Closed 2026-11-25 at 4.76.14 by the user's answer to question 106, "finish here"; not finished as planned. Done: the sanitizer job (8a), bounded strings (8b, 408 of 475 calls), Catch2 under the sanitizers (8h), the dead `#ifdef` branches (8i), the `malloc` half of 8c (230 of 297 allocation sites), the mechanical part of 8d (215 of 829 macro calls). Not done and no longer planned: raw `new` / `delete` (181 / 109, with 64 `DeleteP`), 611 VLA macro calls on raw pointers, the error chains of 8e (`ok_assert` 197, `goto` 24, `CHECKOK` 198), 8f, `ov/` (8g, 72 users, never measured), 60 string calls through a pointer. The macro layer of `MemoryDebug.h` and the directory `ov/` stay. Never checked for 4.76.1 to 4.76.14: MSVC, Apple Clang, GCC 11, `compare.py`, a window. |
@@ -568,11 +600,13 @@ ones, the new ones win.
 
 ## Finished milestones of open steps
 
-Steps 1, 5, 27, 31, 38, 39 and 40 stay in the roadmap.
+Steps 1, 5, 27, 31, 38, 39, 40 and 41 stay in the roadmap.
 These parts of them have shipped. The rows of steps 3, 11, 15, 17, 18, 19, 20, 21, 22, 26,
 23, 24, 25, 28, 30, 32, 34, 35, 36 and 37, which are finished, are kept here as the record of
 their milestones. The rows are not in order of time: the core in the
-browser (40b, 4.98.1 and 4.98.2), the Movie button
+browser (40b, 4.98.1 and 4.98.2), above it Tasks with Boltz-2 (41a,
+4.99.0), above that the other engines (41b, 41d, 41e, 4.100.0) and at the
+top the engines found (4.101.0) and the preparation core (41c, 4.102.0), the Movie button
 under the object list (4.98.0), the Windows
 installer (5d, 4.97.0), the source installer (39a, 4.96.1), one-row footer (4.96.0) and neon palette (4.95.0) precede
 21g and its removal (4.94.0, 4.94.1), 15r and 15q (4.93.0, 4.92.0), the glow menu (4.91.0), the
@@ -596,6 +630,11 @@ the one from "25b-2" to "17f".
 
 | Step | Milestone | Result |
 | --- | --- | --- |
+| 41 | 41c — preparation core | Done 2026-12-02 (4.102.0), a request ("continue on protein preparation"): [docs/plans/41-tasks.md](docs/plans/41-tasks.md). `modules/pymol/tasks/prepare.py` (`inspect`, `prepare`, `summary`, run folder), page Preparation in `forms/tasks.ui`, Tasks > Prepare Structure.... Protein, nucleic acid and water through PDBFixer and, on request, `minimize`; everything else copied from a snapshot of the chosen state with its bond orders; one conformer per residue by summed occupancy; no CCD download (`Fixer.download = False`); `minimize(_rebuild=0)` refuses instead of building hydrogens for pH 7. `fix_structure` now calls the shared `computing._fix`. Measured: 1OKY (2,475 atoms) prepared in 2.4 s in the real window, 1RX1 in 0.4 s and in 29.9 s with Relax (0.18 Å heavy-atom RMSD), inspect 1.0 s for 1AON (59,192 atoms); suite 1269 passed, 226 skipped. Differs from the plan: the page is named Preparation; findings are a list, not a table; no per-residue choice of conformer or replacement (all or none); a bond between protein and ligand blocks hydrogens instead of the whole split, and is kept without them; disulfides are reported from the geometry OpenMM reads; suspect geometry, termini and caps are not inspected; Cancel works between stages only; no mmCIF input path (the loaded object is the source); not tried on Windows or macOS. |
+| 41 | The engines found and listed (a request, not a plan slice) | Done 2026-12-02 (4.101.0), a request ("detect program automatically and provide some suggestion... or choose from path like right now"). `tasks.programs()` looks in the installed environment, every folder of `PATH`, `~/.conda/environments.txt` and `~/*/envs/*`, with file checks only; Program in `forms/tasks.ui` is an editable list, the first found is the default and is not saved as a choice. Measured: 17 ms per search here (WSL2, Windows folders on `PATH`). Changed: the installed copy comes before the one on `PATH`. Not found: a conda Python on Windows (python.exe in the environment's root). Tried in the real window with the three installed engines and a stand-in `boltz` on `PATH`; no conda here. |
+| 41 | 41b, 41d, 41e — LocalFold, ESMFold, OpenFold3; engines on Python 3.13 | Done 2026-12-01 (4.100.0), a request ("continue with folding, add dependencies like boltz to install, measure performance"; answers: Boltz installable on Python 3.13; LocalFold, ESMFold v1, OpenFold): [docs/plans/41-tasks.md](docs/plans/41-tasks.md). Engine list in the window; adapters `esmfold.py` (+ worker run by the engine's Python), `openfold3.py`, `localfold.py`; `install.py` (`python -m pymol.tasks.install`, also Install... and `--engines` in both installers), one venv per engine under the user's data folder, a marker written last. Measured on the RTX 5070 Laptop GPU (8 GB), WSL2: Boltz 2.2.1 on 3.13 with numpy 2.1.3, scipy 1.18.1, dm-tree 0.1.9, biopython 1.85, gemmi 0.6.7 gave the same structure as on 3.12 (all-atom 0.000 Å, equal scores); ubiquitin with the server 64 s, 0.51 Å from 1UBQ; streptavidin + biotin 88 s, biotin 0.89 Å from 1STP. OpenFold3 the same complex 74 s, protein 0.42 Å, biotin 0.43 Å; two ubiquitins without alignment 4.5 Å per chain; GPU peak 2.2 GB for ubiquitin. ESMFold ubiquitin 40 s, 0.53 Å over 73; 0.3 GB of GPU memory, 12.3 GB of RAM. LocalFold: a real Download All of localfold.org (AlphaFold 2, single sequence) made in headless Chrome on SwiftShader, 248 s, 1.93 Å over 38 residues; kept as `testing/data/localfold_ubq.zip`. Installs with a warm cache: ESMFold 9 min 17 s (8.4 GB weights), Boltz-2 and OpenFold3 together 9 min 18 s; environments about 7 GB each. Window: refresh of the Runs page with an 8,211-token PAE 2.1 s before, 0.1 ms after (first build 0.9 s; JSON PAE of 1,500 tokens 0.48 s once); the event loop paused at most 98 ms during real runs. Differs from the plan: OpenFold3 instead of the AlphaFold 2 OpenFold (question 148); engines installed by pymolish on its Python instead of user-made environments (the request); ESMFold weights stream to the GPU; three slices in one version; LocalFold not tried on a GPU browser; one CUDA "out of memory" with 6.5 GB free right after a WSL restart, the rerun worked. Suite 1258 passed. |
+| 41 | 41a — Tasks and Boltz-2 | Done 2026-11-30 (4.99.0): [docs/plans/41-tasks.md](docs/plans/41-tasks.md). Tasks menu between Setting and Scene and a Tasks button (icon and text) after Presets showing the same QMenu; the Tasks window (`forms/tasks.ui`) with Prediction and Runs. `modules/pymol/tasks/`: run folders, `run.json`, one external process, cancel by process group. `boltz.py`: 20 amino acids only, SMILES / `CCD:` / SDF-MOL ligands, input written as JSON (Boltz reads it as YAML), A3M or Boltz CSV alignments matched by their first sequence, ColabFold search only with a consent tied to sequences and server, `--no_kernels` without cuequivariance. Measured with boltz 2.2.1 on the RTX 5070 Laptop GPU (8 GB): model files 6.2 GB download, 7.6 GB on disk; ubiquitin with the server 72 s (0.51 Å CA to 1UBQ); a dimer of it from the CSV under `unshare -rn` 67 s (0.60 Å per chain); streptavidin with biotin and ethylene glycol 64 s (0.48 Å CA, biotin 0.89 Å from 1STP); the real window 62 s, GPU memory peak 7.6 of 8 GB, Boltz's RAM about 5.3 GB; Cancel 3.3 s with no process left; a run folder about 1.3 MB. Against a local fake server Boltz sent one request with only the protein sequence. Differs from the plan: FASTA records instead of an entity table (a repeated record is a copy); no ligand taken from a loaded object (its bond orders come from coordinates); Boltz CSV accepted beside A3M; the Runs list holds this session's runs plus Open Earlier Run...; the PAE picture shows the first prediction of a run. Not measured: startup (the Tasks code loads only when the menu is used), event-loop pauses. Left out: CPU runs, affinity, DNA/RNA, modified residues, Windows/macOS trials. Suite 1251 passed. |
+| 40 | 40c, first part — toolbar, Objects panel, menus | Done 2026-12-03, no version (built in `pymolish-wasm`, commit `5ba9a52`, on the 4.98.2 wheel): [docs/plans/40-web-browser.md](docs/plans/40-web-browser.md). The page is laid out like the desktop window: toolbar (Open, Get by PDB ID, Save, what a click selects, P L S All None, Undo, Redo, Zoom, Orient, Rock, Presets), Objects panel (rows with A S H L C, filter, hide, zoom, Delete), log and command line. The menus are `pymol.menu` from the wheel, as JSON through the page's `ui.py`, drawn as nested popovers and usable by keyboard alone; files that commands write go to the browser's downloads. Measured: `npm test` 32 checks in 22.5 s (headless Chrome, software WebGL). Differs from the plan: more than the Objects panel (the toolbar came with it); words, not icons; a copy of the menu table, because the desktop's is in a module that imports Qt; `png` without a size writes no file in the browser build and is not fixed (needs a new wheel; the toolchain is no longer on this machine). |
 | 40 | 40b — the core in the browser | Done 2026-11-30 (4.98.1, 4.98.2), answers 140 B and 141 B: [docs/plans/40-web-browser.md](docs/plans/40-web-browser.md). `pyodide build --exports pyinit` makes a Pyodide 314 wheel (Emscripten 5.0.3, Python 3.14); CI job `build-Pyodide` builds it, runs `testing/pyodide/smoke.mjs` in Node and adds it to the release. Under Emscripten: no GLEW, OpenMP, VMD plugins or threads; libpng and freetype from Emscripten's ports; shaders turned into GLSL ES 3.00 from their `PURE_OPENGL_ES_2` branches; 56 fixed-function GL calls do nothing; spheres as triangles; labels on the shader path. On all platforms: the surface transparency sort takes the shaders' modelview matrix instead of asking GL. The page in `pymolish-wasm` (plain HTML and JavaScript, no build step): view, mouse, picking, command line, dropped files, `?pdb=`; `npm test` in headless Chrome. Measured: wheel 7.63 MB, 16.8 MB in all with Pyodide and numpy, ready 3.5 s after opening (cache off, wheel from localhost); a frame of 1tii cartoon 9.8 ms median in software WebGL (SwiftShader, 900 × 650). Differs from the plan: no gl4es (legacy calls do nothing; enable/disable filtered, glVertexAttrib4ubv mapped, sphere quads as triangles), JavaScript not TypeScript, a command line already in 40b; the GPU frame rate is not measured (headless Chrome here gets no GPU); volumes and immediate-mode drawing are not drawn; no public page (question 142). |
 | 32 | Movie button under the object list | Done 2026-11-30 (4.98.0), a request, not a planned slice: [docs/plans/32-footer-icons-movie-button.md](docs/plans/32-footer-icons-movie-button.md). The Movie button left the action toolbar for the row under the object list, after SEQ; checkable like Cmd, lit while the Timeline is open. The row fills its width: the mouse mode button is `Expanding`, the rest keep their natural width. Measured in the real window under WSLg at the default 150 %: row minimum 227 px; at panels of 240, 300 and 420 px the mouse mode button is 33, 93 and 213 px wide; action toolbar hint 1211 px, window 1219 px, no button in the overflow menu. Against the request: the icon stays `video` (answer 51); no other icon was needed. |
 | 5 | 5d — Windows installer | Done 2026-11-27 (4.97.0): `packaging/windows.iss` and `packaging/build_windows_installer.ps1` turn `dist/pymolish` into `pymolish-<version>-Windows-X64-setup.exe` with Inno Setup 6.7.1, downloaded and SHA-256 checked. Per-user install under `%LOCALAPPDATA%\Programs`, Start entry, Installed apps uninstall, Restart Manager for files in use, a payload manifest that removes only obsolete bundled files on upgrade (never outside the app folder), executable version metadata, no UPX on Windows. CI builds, tests and uploads it with the ZIP and `SHA256SUMS`. Measured in CI run 45978675595: compile 59.0 s; install into a path with spaces and `żółć`, upgrade from a 0.0.1 build, headless launch with PDB/mmCIF/SDF/PSE/PNG round trips and the optional chemistry modules, uninstall: about 14 s, all asserts passed; the check then failed in its own cleanup (a second uninstall racing Inno's temporary uninstaller), fixed in `cd3ee158`, CI not yet rerun. Installer size not recorded. Difference from the plan: none in scope; the clean-desktop trial with SmartScreen and a real window is open, order 4. |

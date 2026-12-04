@@ -2,7 +2,62 @@
 
 [Roadmap](../../PLAN.md) · requested and researched **2026-11-30**
 
-**Plan only, at 4.98.2.** No feature, dependency, model download, external
+**2026-12-03, 4.103.0:** the free-ligand half of "ligand
+ionization/tautomers" in 41g shipped as its own step,
+[42](42-ligand-preparation.md) (Tasks > Prepare Ligands...). The states of
+a ligand inside a prepared complex stay in 41g.
+
+**41c shipped 2026-12-02 in 4.102.0; the engines are found and listed
+since 4.101.0.** 41c: Tasks > Prepare Structure... and the page
+Preparation (inspect, parts to keep, findings, repaired copy, report, run
+folder). Measured: 1OKY prepared in 2.4 s in the real window (four lysines
+rebuilt, SEP replaced, three alternate conformers, staurosporine kept with
+35 atoms), 1RX1 in 0.4 s and 29.9 s with Relax (energy 26,723 to -40,937
+kJ/mol, heavy atoms 0.18 Å), inspect 1.0 s for 1AON (59,192 atoms). Checks
+of the slice table that pass as tests: missing side chain (1OKY), altloc
+by occupancy and insertion code, ligand bond order, water and ion kept by
+default, source unchanged on failure and cancel, pH 4 histidine through
+the relaxation, no download (PDBFixer's `urlopen` not called). Left out:
+per-residue choices of conformer and replacement, suspect geometry, termini
+and caps, the original file as provenance (the loaded object is the
+source), Cancel inside a stage, Windows and macOS. 4.101.0: Program is a
+list of the engines found (installed environment, `PATH`, conda
+environments), 17 ms per search here. 41f was not built: no database was
+downloaded, as the user asked, and running the downloaded MMseqs2 was
+refused by the session's permission check (question 149). Question 148 is
+answered A: OpenFold3 is the OpenFold of this plan.
+
+**41b, 41d, 41e shipped 2026-12-01 in 4.100.0.** On the user's request
+the folding slices came before 41c: LocalFold in the browser with import
+of its Download All zip, ESMFold v1 through transformers, and OpenFold3
+0.5.1 in place of the AlphaFold 2 OpenFold (question 148: that one has no
+PyPI package and needs a CUDA build). The user asked for engines that
+install and run on Python 3.13: `python -m pymol.tasks.install` makes one
+venv per engine with pymolish's Python; Boltz 2.2.1 runs there with five
+pins moved and gave the same structure as on 3.12. Measured: Boltz,
+OpenFold3 and ESMFold against 1UBQ and 1STP (0.42 to 0.89 Å with an
+alignment; OpenFold3 without one 4.5 Å), times 40 to 88 s, GPU peaks,
+install times, and the Runs page (2.1 s per refresh before, 0.1 ms after
+for an 8,211-token PAE). LocalFold ran only in headless Chrome on the CPU.
+Left out: 41f (about 1 TB of databases, 203 GB free here), Windows and
+macOS engine trials, CPU runs.
+
+**41a shipped 2026-11-30 in 4.99.0.** Tasks menu and button, the Tasks
+window with Prediction and Runs, Boltz-2 2.2.1 run from its own
+environment. Measured on the RTX 5070 Laptop GPU (8 GB): ubiquitin with
+the ColabFold search 72 s, 0.51 Å CA RMSD to 1UBQ; its dimer from the
+saved CSV with no network (`unshare -rn`) 67 s; streptavidin with biotin
+(`CCD:BTN`) and ethylene glycol (SMILES) 64 s, biotin 0.89 Å from 1STP
+after fitting the protein; GPU memory peak 7.6 of 8 GB for the dimer;
+Cancel 3.3 s; model files 6.2 GB download. Boltz sent only the protein
+sequence to a local fake server. Left out: the entity table (FASTA
+records instead), a ligand taken from a loaded object, CPU runs, affinity,
+nucleic acids, Windows/macOS trials, startup and event-loop measurements.
+Found on the way: Boltz reads every file of its input folder, so the
+alignment copies live in `alignments/`; on GPUs of compute capability 8 or
+more it needs `--no_kernels` unless cuequivariance is installed.
+
+**The research note, written as a plan at 4.98.2.** No feature, dependency, model download, external
 service submission or new repository was created. Research used the current
 source tree and the primary sources linked below. No inference, preparation
 benchmark, GPU compatibility trial or scientific accuracy comparison was run.
@@ -25,8 +80,8 @@ The user chose **A for all five choices**:
 - **147:** preparation using the current extras first; choose and validate
   optional PROPKA/PDB2PQR and advanced chemistry tools in later slices.
 
-These decisions settle the plan. Tasks implementation has not started and
-no additional dependency is approved or installed by this update.
+These decisions settle the plan. 41a shipped in 4.99.0 (note at the top);
+no additional dependency of the app is approved or installed.
 
 ## Agreed direction
 
@@ -501,7 +556,7 @@ one passing fixture. Cross-platform support is only claimed after trials.
 
 The alternatives below preserve the planning discussion. The user answered
 **143–147 A on 2026-11-30**; none is waiting for an answer. Decisions are also
-recorded in PLAN-DONE.md. Implementation remains open, order 7 in PLAN.md.
+recorded in PLAN-DONE.md. 41a shipped in 4.99.0; 41b–g remain open, order 7 in PLAN.md.
 
 | No. | Choice | Options |
 | --- | --- | --- |
