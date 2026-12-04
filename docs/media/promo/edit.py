@@ -1,28 +1,34 @@
 """The edit of the promo clip: the PyMOL 3 take, the morph into the pymolish
 take, captions, the end card and the sound.
 
-    python docs/media/promo/edit.py <folder> [out.mp4]
+    python docs/media/promo/edit.py <folder> [out.mp4] [clip module]
 
 <folder> holds pymol3/ and pymolish/ (the takes) and, for sound, audio/ with
 vo1.mp3 ... vo5.mp3 (plan.VOICE) and music.mp3. Without audio/ the clip is silent.
+With a clip module (clip_looks, ...) it is a feature clip instead: one take in
+<folder>/<module>/, the captions and the voice of that module, no morph.
 Needs Pillow and ffmpeg.
 """
 
+import importlib
 import os
 import subprocess
 import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
-import plan
+plan = importlib.import_module(sys.argv[3] if len(sys.argv) > 3 else "plan")
+TAKE = "pymolish" if plan.__name__ == "plan" else plan.__name__
 
 W, H = 1920, 1080
 DARK = (17, 22, 32)  # the dark of docs/index.html
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
 FONT = "/usr/share/fonts/truetype/ubuntu/UbuntuSans[wdth,wght].ttf"
-M0, M1 = plan.MORPH
+M0, M1 = getattr(plan, "MORPH", (0, 0))
 FADE = 20  # frames of the fade into the end card
 TOTAL = plan.END + plan.CARD
+CAPTION_Y = getattr(plan, "CAPTION_Y", H - 190)  # top edge of the caption bar
+HEADLINE = getattr(plan, "HEADLINE", "Is this still open-source PyMOL?  Yes. And no.")
 
 
 def font(size, weight="Bold"):
@@ -84,8 +90,9 @@ def pill(text):
 def captions():
     """(first frame, last frame, picture) of every caption."""
     rows = list(plan.CAPTIONS)
-    ends = [f for f, _ in plan.LOOKS[1:]] + [plan.END - FADE]
-    rows += [(f, end - 8, text) for (f, text), end in zip(plan.LOOKS, ends)]
+    looks = getattr(plan, "LOOKS", [])
+    ends = [f for f, _ in looks[1:]] + [plan.END - FADE]
+    rows += [(f, end - 8, text) for (f, text), end in zip(looks, ends)]
     return [(a, b, pill(text)) for a, b, text in rows]
 
 
@@ -95,7 +102,7 @@ def with_caption(img, n, rows):
             alpha = min(1.0, (n - a + 1) / 8, (b - n + 1) / 8)
             faded = bar.copy()
             faded.putalpha(bar.getchannel("A").point(lambda v: int(v * alpha)))
-            img.paste(faded, ((W - bar.width) // 2, H - 190), faded)
+            img.paste(faded, ((W - bar.width) // 2, CAPTION_Y), faded)
     return img
 
 
@@ -106,7 +113,7 @@ def card():
     img.paste(logo, ((W - 840) // 2, 130), logo)
     d = ImageDraw.Draw(img)
     lines = (
-        (500, 64, "Bold", "white", "Is this still open-source PyMOL?  Yes. And no."),
+        (500, 64, "Bold", "white", HEADLINE),
         (600, 40, "Regular", (200, 208, 222), "A fork of Open-Source PyMOL with a new window, new looks and new features."),
         (730, 46, "Bold", (122, 176, 255), "github.com/adrian-jasinski/pymolish-studio"),
         (800, 34, "Regular", (200, 208, 222), "Free and open source  ·  Linux, Windows, macOS"),
@@ -119,16 +126,16 @@ def card():
 
 
 def frames(folder):
-    ga, gb = geom(folder, "pymol3"), geom(folder, "pymolish")
+    ga, gb = (geom(folder, "pymol3"), geom(folder, TAKE)) if M1 else (None, None)
     rows, end = captions(), card()
     for n in range(TOTAL):
         if n < M0:
             img = take(folder, "pymol3", n)
         elif n < M1:
-            a, b = take(folder, "pymol3", n), take(folder, "pymolish", n)
+            a, b = take(folder, "pymol3", n), take(folder, TAKE, n)
             img = morph(a, b, ga, gb, (n - M0) / (M1 - M0))
         elif n < plan.END:
-            img = take(folder, "pymolish", n)
+            img = take(folder, TAKE, n)
         else:
             img = end.copy()
         img = with_caption(img, n, rows)
@@ -158,7 +165,7 @@ def sound(folder):
         n = len(parts) + 1
         parts.append(
             "[%d:a]atempo=%s,volume=%s,afade=t=in:d=1.5,afade=t=out:st=%.2f:d=3[a%d]"
-            % (n, plan.MUSIC_TEMPO, plan.MUSIC, seconds - 3, n)
+            % (n, getattr(plan, "MUSIC_TEMPO", 1), getattr(plan, "MUSIC", 0.09), seconds - 3, n)
         )
     if not parts:
         return [], ["-an"]

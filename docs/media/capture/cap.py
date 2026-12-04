@@ -28,8 +28,23 @@ def gpos(widget, pos):
     """Global position of a point of a widget, as the composite shows it."""
     top = widget.window()
     if top in PLACE:
-        return win().mapToGlobal(PLACE[top]) + widget.mapTo(top, pos)
-    return widget.mapToGlobal(pos)
+        return origin() + PLACE[top] + widget.mapTo(top, pos)
+    return corner(top) + widget.mapTo(top, pos)
+
+
+def corner(top):
+    """Top left corner of a window on the screen. Kept off the screen
+    (promo/hidden.py) the native twin of a window stays where it was made,
+    and mapToGlobal asks the twin: right for the main window and for a menu,
+    which is placed by it, wrong for a dialog, which the widgets place."""
+    p = top.geometry().topLeft()
+    if top.windowType() in (Qt.WindowType.Popup, Qt.WindowType.ToolTip):
+        return p
+    return p + win().mapToGlobal(QtCore.QPoint(0, 0)) - win().geometry().topLeft()
+
+
+def origin():
+    return corner(win())
 
 
 def log(*a):
@@ -44,7 +59,7 @@ def win():
 def grab_parts():
     """The window and every visible popup, as pixmaps with their places."""
     w = win()
-    origin = w.mapToGlobal(QtCore.QPoint(0, 0))
+    origin = corner(w)
     parts = [(QtCore.QPoint(0, 0), w.grab())]
     for top in app.topLevelWidgets():
         if top is w or not top.isVisible() or top.width() < 5:
@@ -55,7 +70,7 @@ def grab_parts():
             or (flags & Qt.WindowType.Popup == Qt.WindowType.Popup)
             or flags & Qt.WindowType.ToolTip == Qt.WindowType.ToolTip
         ):
-            place = PLACE.get(top, top.mapToGlobal(QtCore.QPoint(0, 0)) - origin)
+            place = PLACE.get(top, corner(top) - origin)
             parts.append((place, top.grab()))
     return parts, origin, w.size()
 
