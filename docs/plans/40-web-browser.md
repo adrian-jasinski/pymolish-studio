@@ -2,6 +2,36 @@
 
 [Roadmap](../../PLAN.md) · requested 2026-11-27
 
+## Answer 2026-12-04 — 153 A: a button on the landing page
+
+The user asked to publish the interface on github.io as the main
+pymolish-studio site, and whether a repository must be set up. Nothing
+has to be set up: both repositories are public and have Pages on
+(pymolish-studio serves `docs/` of master with the landing page
+`docs/index.html`; pymolish-wasm deploys by its workflow).
+
+- **A (chosen):** the page stays at
+  <https://adrian-jasinski.github.io/pymolish-wasm/>; the landing page
+  gets "Try it in the browser" as its first button (`docs/index.html`).
+- **B:** the page under `/pymolish-studio/app/`: Pages of pymolish-studio
+  would change from the `docs` folder to a workflow that assembles
+  landing page, docs, page and wheel.
+- **C:** the page as the front page itself; about 17 MB to download
+  before anything shows (16.8 MB measured for 40b).
+
+State on 2026-12-04, read from GitHub: pull request 16 is merged, master
+is at 4.98.2, its CI failed in `test_footer_row` on Windows, so no release
+has a wheel (newest v4.97.0) and the Pages workflow of pymolish-wasm
+failed at the download (run 47332456360). `feature17` has the test fix
+and a green run on every system (47126612156); pull request 17 brings it
+to master, and the user merges it. Measured here: with the 4.103.0 wheel
+of that run `npm test` passes, 32 checks, 4 runs of 4, after the test got
+a pause before its click (2 of 3 runs failed without it: the click came
+so soon after the drag that it could count as a double click).
+`pymolish-wasm` names the 4.103.0 wheel in commit `ccd7b03` (local).
+`png` without a size still writes no file with 4.103.0. Not done: the
+merge, the release, the deployment, a look at the live page.
+
 ## Result 2026-12-03 — 40c, first part: toolbar, Objects panel, menus
 
 No version: nothing that ships from this repository changed. Built in
@@ -54,9 +84,8 @@ Tasks and Chat panels; state controls; folding of groups, moving rows,
 right-click menus; icons; the Background and Palette buttons, the menus
 of Zoom and Rock, "more kinds" of quick select. Not measured: a GPU, the
 download size with the new files, other browsers than Chrome 158.
-Publication (answer 142 A) has not happened: no release has the 4.98.2
-wheel (the newest is v4.97.0, pull request 16 is open) and neither
-repository's work is pushed.
+Publication (answer 142 A) had not happened on 2026-12-03; the note of
+2026-12-04 above has the state after that.
 
 ### Question 152 — what comes next in 40c
 

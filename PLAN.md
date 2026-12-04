@@ -36,7 +36,8 @@ CI job `build-Pyodide`), spheres, surfaces and labels draw in WebGL 2
 (4.98.2), and the first page in `pymolish-wasm` loads, draws, rotates and
 picks. What is left of step 40 is the rest of 40c, order 6. Answer 142 A
 authorizes publication of the page through GitHub Pages; it is not
-deployed (nothing is pushed and no release has the wheel). Earlier
+deployed: it waits for pull request 17 and the release it makes (answer
+153 A, 2026-12-04: the landing page links to it with a button). Earlier
 the same day the Movie button moved to the row under the object list
 (step 32, finished again).
 
@@ -102,7 +103,7 @@ in `AGENTS.md`; documentation alone takes no version.
 | 3 | **38 rest** — [Documentation and demos](docs/plans/38-documentation.md) | Verify MP4 playback from GitHub posters after pushing; add a finished Chat turn picture/clip after order 2; complete the checklist's manual, platform and new-reader checks. | Clips play or fallback links are documented; the Chat picture is in `docs/assistant.md`; outstanding checks are recorded. |
 | 4 | **5d trial** — [Windows installer](docs/plans/05-builds-binaries.md#5d--windows-installer-and-code-signing) | Installer built in 4.97.0; CI installs, upgrades, launches headless and uninstalls it on a runner. Try the downloaded installer by hand on a clean Windows desktop. Signing waits for question 138. | The downloaded installer installs, opens a real window, upgrades and uninstalls on clean Windows with protections on; checksums verify. The expected "unknown publisher" SmartScreen prompt is recorded, not hidden. |
 | 5 | **39 trials** — [Install after cloning](docs/plans/39-source-install.md) | Scripts implemented in 4.96.1. Try complete installations on clean Debian/Ubuntu, Fedora, Windows x64 and Apple silicon, including the Linux Pixi fallback. | Record actual system-package installation, compiler/Pixi bootstrap, core/extras, rerun and a real Qt window on each system. Command simulations and a local Linux build already pass. |
-| 6 | **40c** — [Browser interface](docs/plans/40-web-browser.md#slices-if-chosen) | 40b shipped in 4.98.1 and 4.98.2. First part of 40c built on 2026-12-03 in `pymolish-wasm` (toolbar, Objects panel, menus, downloads; local commit `5ba9a52`). Left: state controls, Scenes, Sequence, the menu bar and the other panels, in the order of question 152; `png` without a size in the core, with the next wheel. Publication (answer 142 A) waits for the pushes and a release that has the wheel. | Each panel works on the static page with the pinned wheel; `npm test` in `pymolish-wasm` passes. |
+| 6 | **40c** — [Browser interface](docs/plans/40-web-browser.md#slices-if-chosen) | 40b shipped in 4.98.1 and 4.98.2. First part of 40c built on 2026-12-03 in `pymolish-wasm` (toolbar, Objects panel, menus, downloads; local commit `5ba9a52`). Left: state controls, Scenes, Sequence, the menu bar and the other panels, in the order of question 152; `png` without a size in the core, with the next wheel. Publication (answers 142 A and 153 A) waits for pull request 17 and its release; the page is tested with the 4.103.0 wheel. | Each panel works on the static page with the pinned wheel; `npm test` in `pymolish-wasm` passes. |
 | 7 | **41** — [Tasks: folding and structure preparation](docs/plans/41-tasks.md) | 41a in 4.99.0; 41b, 41d, 41e in 4.100.0; the engines found and listed in 4.101.0; 41c, the preparation core, in 4.102.0. Next 41g advanced preparation, one part per release (absent residues and caps, site-specific protonation, ligand states inside a complex (free ligands shipped as step 42 in 4.103.0), metals and covalent ligands, whole-complex relaxation; each needs its own dependency choice). 41f local alignment search waits for question 149: no database was downloaded, as the user asked, and running MMseqs2 was refused here. Engine and preparation trials on Windows and macOS are open. | Each selected slice passes its input, consent, result-preservation and real-backend checks; unsupported chemistry/platforms are explicit. No scientific engine or new dependency is added by the plan. |
 | any time | **1b** — [Measured performance work](docs/plans/01-performance-gpu.md) | Profile surface triangulation and sticks/lines drawn as triangles on a quiet machine; driver comparisons also need Windows/macOS. | Each change has before/after measurements. |
 
@@ -128,7 +129,9 @@ on 2026-11-30 and 40b is built (4.98.1, 4.98.2).
 [Answers 142–147 A](PLAN-DONE.md#decisions-142147) were also given on
 2026-11-30: publish the browser page through GitHub Pages and follow all
 recommended Tasks choices. **No question among 142–147 remains open.**
-The page is not published yet (see the checks below). Tasks is order 7: 41a in 4.99.0, 41b, 41d
+The page is not published yet (see the checks below).
+[Answer 153 A](PLAN-DONE.md#decision-153) was given on 2026-12-04: the
+page stays at its own address and the landing page gets a button. Tasks is order 7: 41a in 4.99.0, 41b, 41d
 and 41e in 4.100.0, 41c in 4.102.0; next the advanced preparation (41g). New preparation dependencies
 will be selected in their own later slices. The folding engines are not
 dependencies of pymolish: they install, on request, into environments of
@@ -193,17 +196,20 @@ Details are in [5d](docs/plans/05-builds-binaries.md#choices-before-implementati
 
 The following checks remain:
 
-- `feature16` was merged through `1867d0cb` (PRs 14 and 15); CI run
-  46011573049 passed every job, Windows py313 included. 4.98.0 (the
-  Movie button), 4.98.1 to 4.98.2 (the browser build, with the new
-  CI job `build-Pyodide`), 4.99.0 (Tasks, 41a), 4.100.0 (engines, 41b,
-  41d, 41e), 4.101.0 (engines found), 4.102.0 (preparation, 41c) and
-  4.103.0 (ligand preparation, step 42) are committed locally on
-  `feature17`, not pushed (it has no upstream branch; 14 commits ahead of
-  `origin/feature16` with the plan commit of this run);
-  `pymolish-wasm` has four local commits, not pushed. No release has the
-  4.98.2 wheel (the newest is v4.97.0; pull request 16 is open), so the
-  Pages workflow cannot deploy yet.
+- **Merge [pull request 17](https://github.com/adrian-jasinski/pymolish-studio/pull/17)**
+  (`feature17` to master, 4.99.0 to 4.103.0; you chose to merge it
+  yourself, 2026-12-04). It is what the browser page waits for: master
+  is at 4.98.2 since pull request 16 was merged on 2026-12-04, but its
+  CI failed in one Windows test (`test_footer_row`), so the release job
+  did not run and the newest release is still v4.97.0. `feature17` has
+  the fix; CI run 47126612156 on `1bc8c76d` passed every job on all
+  three systems. After the merge: master's CI makes release v4.103.0
+  with the wheel; then push `pymolish-wasm` (one local commit, `ccd7b03`,
+  names the 4.103.0 wheel) and its Pages workflow deploys
+  <https://adrian-jasinski.github.io/pymolish-wasm/>. That workflow
+  failed on 2026-12-04 (run 47332456360) only because no release had the
+  wheel. The landing page's new button points there and is a dead link
+  between the merge and that deployment.
 - Reload the browser page (<http://localhost:8000/>, served from
   `~/code/pymolish-wasm`; the 4.98.2 wheel is in its `wheels/`, not
   committed) and try the new interface on your GPU: the rows and the A,

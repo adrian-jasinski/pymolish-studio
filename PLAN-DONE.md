@@ -10,6 +10,15 @@ Step 5 is reopened by the Windows installer and signing request of
 clean-desktop trial is open, order 4; signing (138) is deferred. Its earlier build and bundle
 milestones remain complete; 5c stays shelved.
 
+## Decision 153
+
+Answered by the user on **2026-12-04** with **A**, on the request to
+publish the browser interface as the main pymolish-studio site.
+
+| No. | Decision | State |
+| --- | --- | --- |
+| 153 | The browser page stays at its own address, <https://adrian-jasinski.github.io/pymolish-wasm/>, deployed from `pymolish-wasm`; the landing page of pymolish-studio gets "Try it in the browser" as its first button. Serving the page from the pymolish-studio site, or as its front page, was not selected. The user merges pull request 17. | Button in `docs/index.html` (no version); the deployment is open: it waits for pull request 17 and release v4.103.0 ([plan 40](docs/plans/40-web-browser.md)). |
+
 ## Decision 150
 
 Answered by the user on **2026-12-02** with **B**, for step 42 (ligand
@@ -39,7 +48,7 @@ the first Tasks slice, 41a, shipped in 4.99.0 without a new dependency.
 
 | No. | Decision | State |
 | --- | --- | --- |
-| 142 | Publish the existing browser page through GitHub Pages from `pymolish-wasm`, using the released wheel and testing before deployment. | Authorized; not deployed on 2026-12-03: nothing is pushed and no release has the 4.98.2 wheel ([plan 40](docs/plans/40-web-browser.md)). |
+| 142 | Publish the existing browser page through GitHub Pages from `pymolish-wasm`, using the released wheel and testing before deployment. | Authorized; not deployed on 2026-12-04: it waits for pull request 17 and the release with the 4.103.0 wheel ([plan 40](docs/plans/40-web-browser.md)). |
 | 143 | Tasks lives in separate directories in this repository; model environments stay outside the app. | 4.99.0: `modules/pymol/tasks/`, `modules/pmg_qt/tasks/`, Boltz-2 in its own environment ([plan 41](docs/plans/41-tasks.md)). 4.100.0: the environments are made by pymolish's installer, still separate from the app's, on its Python 3.13 (user request 2026-12-01). |
 | 144 | Panel **Structure Preparation**, menu **Prepare Structure...**. | 4.102.0 (41c): the menu row, and the page named Preparation in the Tasks window. |
 | 145 | Boltz-2, LocalFold, preparation core, then the remaining engines and advanced work. | 41a in 4.99.0; on the user's request of 2026-12-01 the folding slices 41b, 41d, 41e came before 41c, all in 4.100.0; 41c in 4.102.0; 41g open, order 7; 41f waits for question 149. |
