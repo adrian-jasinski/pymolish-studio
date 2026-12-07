@@ -269,7 +269,7 @@ def test_run_folder(tmp_path):
 
 def test_window(tmp_path, monkeypatch):
     """The Ligands page: lines counted, a file added, and a run that loads
-    the structures as the states of one object."""
+    the ligands as a group: an object each, a state per structure."""
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     from pymol.Qt import QtCore, QtWidgets
     from pymol.Qt.utils import loadUi
@@ -340,14 +340,18 @@ def test_window(tmp_path, monkeypatch):
     assert form.pages.currentWidget() is form.page_runs
     run = window.runs[-1]
     assert run["record"]["status"] == "done", run["record"].get("error")
-    assert cmd.get_object_list() == ["set"] and cmd.count_states("set") == 4
-    assert (
-        cmd.get_title("set", 1) == "histamine_1" and cmd.get_title("set", 4) == "acetic"
-    )
-    assert cmd.count_atoms("set and state 4 and hydro") == 3
+    assert cmd.get_type("set") == "object:group"
+    assert cmd.get_object_list("set") == ["histamine", "acetic"]
+    assert cmd.count_states("histamine") == 3 and cmd.count_states("acetic") == 1
+    assert cmd.get_title("histamine", 1) == "histamine_1"
+    assert cmd.get_title("acetic", 1) == "acetic"
+    assert cmd.count_atoms("acetic and hydro") == 3
+    # the ligands lie on top of each other: only the first is shown
+    assert cmd.get_names("objects", enabled_only=1) == ["set", "histamine"]
     info = form.runInfo.text()
     assert "2 of 2 ligands prepared: 4 structures" in info and "Loaded as set" in info
     assert "typical pKa values" in info
     assert form.load.isEnabled() and form.prepareLigands.isEnabled()
-    form.load.click()  # once more: a second object, the first is kept
-    assert cmd.get_object_list() == ["set", "set01"]
+    form.load.click()  # once more: a second group, the first is kept
+    assert cmd.get_object_list("set01") == ["histamine01", "acetic01"]
+    assert cmd.get_object_list("set") == ["histamine", "acetic"]

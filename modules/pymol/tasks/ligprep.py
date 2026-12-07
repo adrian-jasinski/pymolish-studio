@@ -10,6 +10,7 @@ here, so a worker thread can run it.
 import functools
 import itertools
 import math
+import re
 import time
 from pathlib import Path
 
@@ -455,6 +456,18 @@ def prepare_ligands(
         "notes": notes,
         "seconds": round(time.monotonic() - started, 1),
     }
+
+
+def by_ligand(text):
+    """The records of the SDF text that prepare() wrote, per ligand in the
+    order of the file: [(ligand, its records)]."""
+    found = {}
+    for record in text.split("$$$$\n"):
+        if record.strip():
+            tag = re.search(r"^> *<ligand>.*\n(.*)$", record, re.M)
+            name = tag.group(1) if tag else record.split("\n", 1)[0]
+            found.setdefault(name.strip(), []).append(record + "$$$$\n")
+    return [(name, "".join(records)) for name, records in found.items()]
 
 
 def summary(report, options, most=None):

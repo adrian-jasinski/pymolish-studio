@@ -304,10 +304,15 @@ downloaded.
 4. **At most** so many structures per ligand, so many **conformers of
    each**, and a weight above which a ligand is left out.
 5. **Prepare**. The run appears on the Runs page with its report. The
-   result is one new object (`ligands`, or the **Name** you gave) with one
-   state per structure; the title of a state is the ligand's name, with a
-   number when it has several structures. Step through them with the arrow
-   keys, or `split_states ligands` for one object each.
+   result is a new group (`ligands`, or the **Name** you gave) with one
+   object per ligand, named after it. The charge states, tautomers,
+   stereoisomers and conformers of a ligand are the states of its object;
+   the title of a state is the ligand's name, with a number when it has
+   several structures. The first ligand is shown and the others are
+   switched off, because all of them lie at the same place: click a row
+   to show it, or walk the group with `group_next` and `group_previous`.
+   Step through the states of a ligand with the arrow keys, or
+   `split_states` for one object each.
 
 The run folder (under the output folder of the Prediction page) holds
 `input.smi`, `ligands.sdf`, `report.txt`, `run.json` and `log.txt`. Each

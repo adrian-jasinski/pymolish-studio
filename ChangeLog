@@ -2,6 +2,20 @@
 CHANGE LOG
 =========================================================================
 
+2026-12-07 pymolish-studio
+
+	* 4.104.0
+
+	* Tasks: prepared ligands come as a group (plan 42b)
+	  - Prepare Ligands... no longer loads every structure into
+	    one object. The result is a new group (`ligands`, or the
+	    Name given) with one object per ligand, named after it;
+	    the charge states, tautomers, stereoisomers and conformers
+	    of a ligand are the states of its object. The first ligand
+	    is shown and the others are switched off, because all of
+	    them lie at the same place. Load on the Runs page does the
+	    same for an earlier run. ligands.sdf is unchanged.
+
 2026-12-03 pymolish-studio
 
 	* 4.103.0
