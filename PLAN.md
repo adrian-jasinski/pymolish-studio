@@ -1,10 +1,13 @@
 # pymolish-studio — current roadmap
 
-Updated 2026-12-03 at **4.103.0**. The browser page has its first
-interface (40c, first part, in `pymolish-wasm`, no version here): a
-toolbar, the Objects panel with the A, S, H, L, C menus of `pymol.menu`,
-and saving to the browser's downloads. **Question 152** asks what comes
-next there.
+Updated 2026-12-07 at **4.103.0**. The browser page is live since
+2026-12-04 at <https://adrian-jasinski.github.io/pymolish-wasm/> with the
+4.103.0 wheel. It has its first interface (40c, first part, in
+`pymolish-wasm`, no version here): a toolbar, the Objects panel with the
+A, S, H, L, C menus of `pymol.menu`, and saving to the browser's
+downloads. **Question 152** asks what comes next there. Release v4.103.0
+still has no macOS bundle (checked 2026-12-07). Answered questions have
+their own file since 2026-12-07: [PLAN-ANSWERS.md](PLAN-ANSWERS.md).
 
 Tasks > Prepare Ligands... is new
 (step 42, 4.103.0, a request of 2026-12-02 for a task like LigPrep): SMILES
@@ -35,8 +38,8 @@ HTML and JavaScript page in the new repository `pymolish-wasm`. Slice
 CI job `build-Pyodide`), spheres, surfaces and labels draw in WebGL 2
 (4.98.2), and the first page in `pymolish-wasm` loads, draws, rotates and
 picks. What is left of step 40 is the rest of 40c, order 6. Answer 142 A
-authorizes publication of the page through GitHub Pages; it is not
-deployed since 2026-12-04 at
+authorized publication of the page through GitHub Pages; it is live
+since 2026-12-04 at
 <https://adrian-jasinski.github.io/pymolish-wasm/> (answer 153 A: the
 landing page links to it with a button). Earlier
 the same day the Movie button moved to the row under the object list
@@ -86,7 +89,8 @@ which waits for question 149.
 | Read more | Contents |
 | --- | --- |
 | [Shipped state](PLAN-STATE.md) | Released versions and current capabilities. |
-| [Decisions and finished work](PLAN-DONE.md) | Accepted choices, completed steps and their results. |
+| [Answered questions](PLAN-ANSWERS.md) | Every answer of the user and every choice made while building, with its state. |
+| [Finished work](PLAN-DONE.md) | Completed steps, shipped milestones and their results. |
 | [Background and deferred ideas](docs/plans/roadmap-background.md) | Review history, original draft corrections, settled-decision notes and work excluded from the current plan. |
 | [User checks](docs/plans/roadmap-checks.md) | Detailed platform/account trials, manual checks and earlier observations. |
 
@@ -104,7 +108,7 @@ in `AGENTS.md`; documentation alone takes no version.
 | 3 | **38 rest** — [Documentation and demos](docs/plans/38-documentation.md) | Verify MP4 playback from GitHub posters after pushing; add a finished Chat turn picture/clip after order 2; complete the checklist's manual, platform and new-reader checks. | Clips play or fallback links are documented; the Chat picture is in `docs/assistant.md`; outstanding checks are recorded. |
 | 4 | **5d trial** — [Windows installer](docs/plans/05-builds-binaries.md#5d--windows-installer-and-code-signing) | Installer built in 4.97.0; CI installs, upgrades, launches headless and uninstalls it on a runner. Try the downloaded installer by hand on a clean Windows desktop. Signing waits for question 138. | The downloaded installer installs, opens a real window, upgrades and uninstalls on clean Windows with protections on; checksums verify. The expected "unknown publisher" SmartScreen prompt is recorded, not hidden. |
 | 5 | **39 trials** — [Install after cloning](docs/plans/39-source-install.md) | Scripts implemented in 4.96.1. Try complete installations on clean Debian/Ubuntu, Fedora, Windows x64 and Apple silicon, including the Linux Pixi fallback. | Record actual system-package installation, compiler/Pixi bootstrap, core/extras, rerun and a real Qt window on each system. Command simulations and a local Linux build already pass. |
-| 6 | **40c** — [Browser interface](docs/plans/40-web-browser.md#slices-if-chosen) | 40b shipped in 4.98.1 and 4.98.2. First part of 40c built on 2026-12-03 in `pymolish-wasm` (toolbar, Objects panel, menus, downloads; local commit `5ba9a52`). Left: state controls, Scenes, Sequence, the menu bar and the other panels, in the order of question 152; `png` without a size in the core, with the next wheel. Published 2026-12-04 with the 4.103.0 wheel (answers 142 A and 153 A). | Each panel works on the static page with the pinned wheel; `npm test` in `pymolish-wasm` passes. |
+| 6 | **40c** — [Browser interface](docs/plans/40-web-browser.md#slices-if-chosen) | 40b shipped in 4.98.1 and 4.98.2. First part of 40c built on 2026-12-03 in `pymolish-wasm` (toolbar, Objects panel, menus, downloads; commit `5ba9a52`, pushed). Left: state controls, Scenes, Sequence, the menu bar and the other panels, in the order of question 152; `png` without a size in the core, with the next wheel. Published 2026-12-04 with the 4.103.0 wheel (answers 142 A and 153 A). | Each panel works on the static page with the pinned wheel; `npm test` in `pymolish-wasm` passes. |
 | 7 | **41** — [Tasks: folding and structure preparation](docs/plans/41-tasks.md) | 41a in 4.99.0; 41b, 41d, 41e in 4.100.0; the engines found and listed in 4.101.0; 41c, the preparation core, in 4.102.0. Next 41g advanced preparation, one part per release (absent residues and caps, site-specific protonation, ligand states inside a complex (free ligands shipped as step 42 in 4.103.0), metals and covalent ligands, whole-complex relaxation; each needs its own dependency choice). 41f local alignment search waits for question 149: no database was downloaded, as the user asked, and running MMseqs2 was refused here. Engine and preparation trials on Windows and macOS are open. | Each selected slice passes its input, consent, result-preservation and real-backend checks; unsupported chemistry/platforms are explicit. No scientific engine or new dependency is added by the plan. |
 | any time | **1b** — [Measured performance work](docs/plans/01-performance-gpu.md) | Profile surface triangulation and sticks/lines drawn as triangles on a quiet machine; driver comparisons also need Windows/macOS. | Each change has before/after measurements. |
 
@@ -121,25 +125,13 @@ or a managed-device policy will never block a build.
 
 ## Waiting for the user
 
-Step 39 choices were answered on 2026-11-27: Linux system packages with
-Pixi on Windows/macOS and as a Python fallback; core with an extras prompt.
-Both recommended options are implemented in 4.96.1; no choice is pending.
-
-[Answers 140 B and 141 B](PLAN-DONE.md#decisions-140-and-141) were given
-on 2026-11-30 and 40b is built (4.98.1, 4.98.2).
-[Answers 142–147 A](PLAN-DONE.md#decisions-142147) were also given on
-2026-11-30: publish the browser page through GitHub Pages and follow all
-recommended Tasks choices. **No question among 142–147 remains open.**
-The page is published (2026-12-04, see the checks below).
-[Answer 153 A](PLAN-DONE.md#decision-153) was given on 2026-12-04: the
-page stays at its own address and the landing page gets a button. Tasks is order 7: 41a in 4.99.0, 41b, 41d
-and 41e in 4.100.0, 41c in 4.102.0; next the advanced preparation (41g). New preparation dependencies
-will be selected in their own later slices. The folding engines are not
-dependencies of pymolish: they install, on request, into environments of
-their own.
-
-[Answer 148 A](PLAN-DONE.md#decision-148) was given on 2026-12-02:
-OpenFold3 covers "OpenFold"; 41e is done.
+Answered questions are in [PLAN-ANSWERS.md](PLAN-ANSWERS.md), newest
+first; the last were [153 A](PLAN-ANSWERS.md#decision-153) (2026-12-04)
+and the name in [151](PLAN-ANSWERS.md#decision-151-the-name)
+(2026-12-03). Open are question 149, two parts of question 151 and
+question 152. Question 138 (signing provider) is **deferred**, not open:
+it comes back when the user asks for signing
+([5d](docs/plans/05-builds-binaries.md#choices-before-implementation)).
 
 **Question 149 (open), local alignment search (41f).** The user asked on
 2026-12-02 to continue folding without downloading the databases. Only the
@@ -159,10 +151,6 @@ and nothing of 41f was built.
   without the download you ruled out.
 - **C:** leave 41f out; alignments stay files or the ColabFold server.
 
-[Answer 150 B](PLAN-DONE.md#decision-150) was given on 2026-12-02 for step
-42 (ligand preparation) and is built in 4.103.0: the charge states for a pH
-come from our own table of common groups on RDKit, with no new dependency.
-
 **Question 151, small choices of step 42.** The name is answered
 (2026-12-03, **A**): Tasks > Prepare Ligands..., page Ligands, as built in
 4.103.0. Two parts are **open**, built as recommended until you say
@@ -180,20 +168,14 @@ part is built; the [plan](docs/plans/40-web-browser.md#question-152--what-comes-
 has the detail.
 
 - **A (recommended):** state controls under the object list and the
-  Scenes panel, then Sequence; one panel per commit, on the 4.98.2 wheel.
+  Scenes panel, then Sequence; one panel per commit, on the 4.103.0 wheel.
 - **B:** the menu bar of the desktop first (written again by hand: it is
   Qt code, not data).
-- **C:** publish before more panels: push, release a wheel, turn Pages on.
+- **C** (publish before more panels) is no longer a choice: the page was
+  published on 2026-12-04 (answers 142 A and 153 A).
 
 Built as recommended until you say otherwise: the toolbar has words, not
 icons; a new wheel comes with the next core change the page needs.
-
-[Answer 139 A](PLAN-DONE.md#decision-139) is recorded and built.
-[Answer 137 A](PLAN-DONE.md#decision-137) is recorded
-with signing skipped for now; question 138 (signing provider) is
-**deferred**, not open: it comes back when the user asks for signing.
-[Answers 128 and 129](PLAN-DONE.md#decisions-128-and-129) remain recorded.
-Details are in [5d](docs/plans/05-builds-binaries.md#choices-before-implementation).
 
 The following checks remain:
 
@@ -201,13 +183,18 @@ The following checks remain:
   <https://adrian-jasinski.github.io/pymolish-wasm/>, with the 4.103.0
   wheel; the landing page and your personal page link to it. Pull request
   17 is merged (master at 4.103.0). **Release v4.103.0 has no macOS
-  bundle yet:** GitHub gave no macOS runner to `build-MacOS (py313)` in
-  four tries (a fifth was queued when this was written), so you chose to publish the release by hand from what
-  master's CI run 47336539143 had built (Linux, Windows ZIP and
-  installer, three wheels, checksums). To add the macOS bundle run
+  bundle** (checked 2026-12-07: seven files, none for macOS). GitHub gave
+  no macOS runner to `build-MacOS (py313)`, so you chose to publish the
+  release by hand from what master's CI run 47336539143 had built (Linux,
+  Windows ZIP and installer, three wheels, checksums). That run ended on
+  2026-12-04 after six attempts as failed: the job was cancelled and the
+  release job skipped. To add the macOS bundle run
   `gh run rerun 47336539143 --failed` until that job gets a runner: the
   release job then uploads it and writes the checksums again. Until then
   "Download" on the landing page leads to a release without macOS.
+- Branch `feature18` is not pushed (checked 2026-12-07): it holds only
+  plan commits on top of master's merge of pull request 17. Push it and
+  open a pull request, or merge it, to get the plan files onto master.
 - Open the live browser page and try the interface on your GPU: the rows and the A,
   S, H, L, C menus, Presets, Open, Get with a PDB ID, Save, a menu with
   the keyboard alone, a narrow window, another browser than Chrome. Note
@@ -221,9 +208,6 @@ The following checks remain:
   optional extras, refusal/retry path and the printed launch command.
   Windows cmd preview was checked here, not a compiler installation;
   macOS/Fedora routes were simulated, not run on those systems.
-- `.venv` holds 4.102.0 (read on 2026-12-03); your pymolish ran from it
-  during this run, so 4.103.0 was built and tested in a scratch
-  environment: rebuild `.venv` to get it.
 - Try Tasks > Prepare Ligands... on ligands of yours
   ([docs](docs/editing-analysis.md#prepare-ligands)): paste SMILES, add an
   SDF file, read the groups and states in the report and in `ligands.sdf`,

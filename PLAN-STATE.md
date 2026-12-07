@@ -2,7 +2,7 @@
 
 [Back to the roadmap](PLAN.md).
 
-**Shipped state, checked 2026-12-03: 4.103.0.** Tasks > Prepare
+**Shipped state, checked 2026-12-07: 4.103.0.** Tasks > Prepare
 Ligands... (step 42): a Ligands page that takes SMILES lines or the
 molecules of SDF, MOL, MOL2, SMILES and CSV files and makes 3D structures
 with hydrogens, loaded as one object with a state per structure and written
@@ -51,7 +51,8 @@ Desktop builds are unchanged; suite: 1238 passed, 226 skipped. Since
 version here; its own test: 32 checks pass). Since 2026-12-04 it is
 live at <https://adrian-jasinski.github.io/pymolish-wasm/> with the
 4.103.0 wheel. Release v4.103.0 was published by hand without a macOS
-bundle (no macOS runner on GitHub that day).
+bundle (no macOS runner on GitHub that day) and still has none on
+2026-12-07.
 
 At 4.98.0, the Movie button is in the
 row under the object list, after SEQ, no longer in the action toolbar; it
@@ -86,7 +87,7 @@ by CI on Windows and macOS. Questions 121 to 125 are answered and built;
 128 and 129 were answered **A** on 2026-11-26. The glow menu entry of
 answer 128 A shipped in 4.91.0; the glow in saved pictures (15q, 15r,
 answer 139 A) followed in 4.92.0 and 4.93.0, which finished step 15. Solid
-stays the default, with no code change. See [the decisions](PLAN-DONE.md#decisions-128-and-129)
+stays the default, with no code change. See [the decisions](PLAN-ANSWERS.md#decisions-128-and-129)
 and [current work](PLAN.md). The
 documentation (step 38a to 38d, answers 126 A and 127 A) was written and
 captured on 2026-11-26 at 4.90.0: it changed no program code and has no

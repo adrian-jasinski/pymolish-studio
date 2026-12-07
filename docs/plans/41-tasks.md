@@ -556,7 +556,7 @@ one passing fixture. Cross-platform support is only claimed after trials.
 
 The alternatives below preserve the planning discussion. The user answered
 **143–147 A on 2026-11-30**; none is waiting for an answer. Decisions are also
-recorded in PLAN-DONE.md. 41a shipped in 4.99.0; 41b–g remain open, order 7 in PLAN.md.
+recorded in PLAN-ANSWERS.md. 41a shipped in 4.99.0; 41b–g remain open, order 7 in PLAN.md.
 
 | No. | Choice | Options |
 | --- | --- | --- |

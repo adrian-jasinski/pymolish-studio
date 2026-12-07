@@ -113,11 +113,13 @@ Publication (answer 142 A) had not happened on 2026-12-03; the note of
 
 - **A (recommended):** what a viewer needs first: state controls under
   the object list (step, play) and the Scenes panel, then Sequence. One
-  panel per commit in `pymolish-wasm`, still on the 4.98.2 wheel.
+  panel per commit in `pymolish-wasm`, on the 4.103.0 wheel since
+  2026-12-04.
 - **B:** the menu bar of the desktop first. It is Qt code, not data: each
   menu is written again by hand.
 - **C:** publish before more panels: push both repositories, release a
-  wheel, turn the Pages workflow on.
+  wheel, turn the Pages workflow on. No longer a choice: done on
+  2026-12-04 (the note at the top).
 
 Two smaller choices, built as recommended until you say otherwise:
 
