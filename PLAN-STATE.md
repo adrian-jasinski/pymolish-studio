@@ -2,11 +2,17 @@
 
 [Back to the roadmap](PLAN.md).
 
-**Shipped state, checked 2026-12-07: 4.103.0.** Tasks > Prepare
+**Shipped state, checked 2026-12-07: 4.104.0.** Prepared ligands are
+loaded as a new group with one object per ligand; the charge states,
+tautomers, stereoisomers and conformers of a ligand are the states of its
+object, the first ligand is shown and the others are switched off (42b).
+Suite: 1295 passed, 222 skipped.
+
+At 4.103.0, Tasks > Prepare
 Ligands... (step 42): a Ligands page that takes SMILES lines or the
 molecules of SDF, MOL, MOL2, SMILES and CSV files and makes 3D structures
-with hydrogens, loaded as one object with a state per structure and written
-as `ligands.sdf` with a report. Per ligand: cleanup, largest fragment,
+with hydrogens, loaded as one object with a state per structure (a group
+of objects since 4.104.0) and written as `ligands.sdf` with a report. Per ligand: cleanup, largest fragment,
 filters, charge states for a pH from a table of 27 common groups with
 typical pKa values (not a prediction for the molecule), the drawn tautomer
 and the ones RDKit ranks best, stereoisomers of what was left open, ETKDG
@@ -169,6 +175,8 @@ since 4.97.0, the unsigned per-user installer (answer 137 A); signing
 | 4.98.0 | Movie button moved from the action toolbar to the row under the object list, after SEQ; the row fills its width, the mouse mode button taking the spare width (a request, step 32). |
 | 4.98.1 | Build: the core as a Pyodide wheel (Emscripten, WebGL 2, GLSL ES 3.00 shaders); CI job `build-Pyodide` with a Node smoke test; the wheel joins the release (40b). |
 | 4.98.2 | No feature on desktops: in WebGL 2 spheres, surfaces and labels draw; the surface transparency sort takes the shaders' matrix instead of asking GL (40b). |
+| 4.104.0 | Tasks > Prepare Ligands... (42b): the result is a group with one object per ligand, its structures as states; the first ligand shown, the others switched off. |
+| 4.103.0 | Tasks > Prepare Ligands... (42a): the Ligands page; cleanup, charge states for a pH from a table of 27 groups, tautomers, stereoisomers, conformers; `ligands.sdf` and a report. |
 | 4.102.0 | Tasks > Prepare Structure... (41c): Preparation page, inspection with findings, parts to keep, repair by PDBFixer, optional relaxation, ligands and ions untouched, report and run folder. |
 | 4.101.0 | Predict Structure...: Program is a list of the engines found on this computer (installed, `PATH`, conda environments); a path can still be typed or chosen. The installed copy is now the default before `PATH`. |
 | 4.100.0 | Tasks engines (41b, 41d, 41e): ESMFold v1, OpenFold3, LocalFold in the browser with Import Result...; Install... and `--engines` set engines up on Python 3.13; the PAE picture built once. |

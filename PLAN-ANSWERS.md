@@ -11,6 +11,20 @@ the text of each answer is unchanged. "Open, order N" follows the roadmap of
 2026-12-07. "Finished steps" and "Finished milestones of open steps" are
 sections of `PLAN-DONE.md`.
 
+## Decisions 149, 151 and 152
+
+Answered by the user on **2026-12-07**. With them no question is open.
+
+| No. | Decision | State |
+| --- | --- | --- |
+| 149 | The user's own answer, none of A, B, C as written: "If the user want to search via web use web search via colab_fold service. If user want to use local search - ask him about the database localization or propose the command for downloading the database (inform about large amount of disk space needed for that). Save the path that user provides". So: the search on the ColabFold server stays as it is; a local search is added, which asks for the folder of the databases or shows the command that downloads them with the disk space they need, and remembers the folder. C (leave 41f out) was not selected. | The server search exists since 4.99.0 (41a). The local search (41f) is open, order 7, the next slice of step 41 ([plan 41](docs/plans/41-tasks.md)); it needs MMseqs2 runnable in the session. |
+| 151, the result | Asked again on 2026-12-07, because "select recommended or built option" and the wish for separate objects did not agree: a new group per run with **one object per ligand**; its charge states, tautomers, stereoisomers and conformers are the states of that object. One object for everything (A, as built in 4.103.0), one object per structure (B) and a choice on the page were not selected. | 4.104.0 (42b). |
+| 151, the defaults | **A**, as built: pH 7.0 ± 2.0, at most 32 structures per ligand, tautomers and stereoisomers on, one conformer. | 4.103.0, unchanged. |
+| 152 | **A**: in the browser, state controls under the object list and the Scenes panel, then Sequence; one panel per commit. The two smaller choices as recommended: the toolbar keeps words, and a new wheel comes with the next core change that the page needs. B (the menu bar first) was not selected; C (publish first) had happened on 2026-12-04. | Open, order 6 ([plan 40](docs/plans/40-web-browser.md)). |
+
+Reported by the user the same day, after trying 4.103.0: the live browser
+page works, Prepare Ligands... works, Prepare Structure... works.
+
 ## Decision 153
 
 Answered by the user on **2026-12-04** with **A**, on the request to
@@ -34,7 +48,8 @@ recommendation); C, Gypsum-DL; D, no pH states.
 Answered by the user on **2026-12-03** with **A**: Tasks > Prepare
 Ligands..., page Ligands, as built in 4.103.0 (not "Ligand Preparation").
 The two other parts of question 151, the form of the result in the session
-and the defaults, are open and built as recommended.
+and the defaults, are open and built as recommended. (Both were answered
+on 2026-12-07: see "Decisions 149, 151 and 152" above.)
 
 ## Decision 148
 

@@ -111,6 +111,10 @@ Publication (answer 142 A) had not happened on 2026-12-03; the note of
 
 ### Question 152 — what comes next in 40c
 
+**Answered A on 2026-12-07**, with both smaller choices as recommended
+(words on the toolbar; a new wheel with the next core change the page
+needs). The user also reported that the live page works.
+
 - **A (recommended):** what a viewer needs first: state controls under
   the object list (step, play) and the Scenes panel, then Sequence. One
   panel per commit in `pymolish-wasm`, on the 4.103.0 wheel since
