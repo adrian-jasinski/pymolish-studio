@@ -64,6 +64,100 @@ existing installation):
 pixi run -e py313 python testing/tests/system/windows_installer.py dist/pymolish-<version>-Windows-X64-setup.exe build/windows-installer/InnoSetup-6.7.1/ISCC.exe
 ```
 
+## Debian and Ubuntu
+
+There are two packages, both called `pymolish`. Each adds the command
+`pymolish` and a menu entry; `sudo apt remove pymolish` removes either.
+The first release with them is **4.106.0**.
+
+### The .deb of the Releases page
+
+For x64 systems the PPA does not cover. Download
+`pymolish-<version>-amd64.deb` and install it:
+
+```sh
+sudo apt install ./pymolish-<version>-amd64.deb
+```
+
+It is the Linux bundle in `/opt/pymolish`: Python, Qt and the `chem` and
+`fix` libraries are included, and it leaves the `pymol` package of the
+distribution alone. Install a newer file to update. It is built on Ubuntu
+22.04 and needs a C library at least that new (Ubuntu 22.04, Debian 12).
+Checked: installation, start and removal in an Ubuntu 26.04 container; the
+other systems are untried.
+
+### The PPA, for Ubuntu 26.04 and 26.10
+
+```sh
+sudo add-apt-repository ppa:adekshlaq/pymolish
+sudo apt install pymolish
+```
+
+Updates then arrive with the system's. This package is compiled by
+Launchpad and uses the Python, numpy and Qt of Ubuntu, so it needs Python
+3.13 or newer: Ubuntu 24.04 and older use the `.deb` above. It provides the
+Python modules `pymol`, `chempy` and `pmg_qt`, as the `pymol` package of
+Ubuntu does, so `apt` removes that one.
+
+What differs from the bundle, because the libraries are Ubuntu's:
+
+- Qt is PySide6 6.10 on Ubuntu 26.04 and 6.11 on 26.10; pymolish is
+  developed with 6.12. The test suite passes on both.
+- `python3-rdkit`, `python3-pdbfixer` and `libopenmm-plugins` come as
+  recommended packages, for `load_smiles`, `fix_structure` and `minimize`.
+  PDBFixer is 1.9 there, not 1.12: it does not fetch the ligand
+  definitions that 1.12 uses to give ligands their hydrogens.
+
+### Publish to the PPA
+
+The PPA is <https://launchpad.net/~adekshlaq/+archive/ubuntu/pymolish>.
+An upload is a source package signed with an OpenPGP key that Launchpad
+knows; the password of the account is not used.
+
+Once, on the computer that uploads:
+
+1. `sudo apt install dput gnupg podman`
+2. Make a key and send it to the key server of Ubuntu. Use the name and
+   e-mail address of `git config user.name` and `user.email`: the package
+   is signed for them.
+
+   ```sh
+   gpg --full-generate-key
+   gpg --fingerprint
+   gpg --keyserver keyserver.ubuntu.com --send-keys <fingerprint without spaces>
+   ```
+
+3. Register the fingerprint at
+   <https://launchpad.net/~adekshlaq/+editpgpkeys>. Launchpad sends an
+   encrypted e-mail: save its text, `gpg --decrypt` it, open the link.
+4. Sign the Ubuntu Code of Conduct, which a PPA requires: download it at
+   <https://launchpad.net/codeofconduct>, run
+   `gpg --clearsign UbuntuCodeofConduct-2.0.txt` and paste the `.asc` file
+   into the form there.
+5. Create the PPA at <https://launchpad.net/~adekshlaq/+activate-ppa> with
+   the URL name `pymolish`.
+
+For a release, from a clean checkout of the commit to publish, once per
+series (`resolute` is 26.04, `stonking` 26.10):
+
+```sh
+packaging/test_deb.sh resolute
+packaging/ppa.sh resolute
+dput ppa:adekshlaq/pymolish build/ppa/pymolish_<version>~ppa26.04.1_source.changes
+```
+
+`test_deb.sh` builds the package in a clean container of the series,
+installs it and runs the suite. `ppa.sh` writes the signed source package of
+`HEAD`; `debian/changelog` is generated from `layer0/Version.h`. If `gpg`
+finds no key for the name of `git config`, set `DEB_SIGN_KEYID` to the
+fingerprint. Launchpad compiles the upload and sends the result by e-mail.
+It takes a version only once: `PPA_REV=2 packaging/ppa.sh resolute` makes the next
+one. The series are listed in `packaging/ppa.sh`; add one after
+`test_deb.sh` passed on it.
+
+The `.deb` of the Releases page is made by `packaging/build_deb.sh` from
+`dist/pymolish` in the Linux CI job.
+
 ## Build from source
 
 The build compiles the C++ core with CMake and installs the Python package

@@ -1,0 +1,11 @@
+#!/usr/bin/make -f
+# glTF export, as in the release bundles
+export PYBUILD_BUILD_ARGS = --config-setting=json=True
+export DIST_EXTRA_CONFIG = $(CURDIR)/debian/distutils.cfg
+
+%:
+	dh $@ --buildsystem=pybuild
+
+# ponytail: no tests in the package build; the suite runs in CI and in
+# packaging/test_deb.sh. Run it here when a builder without a display passes it.
+override_dh_auto_test:

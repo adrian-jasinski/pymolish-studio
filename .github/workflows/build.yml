@@ -78,6 +78,14 @@ jobs:
       if: matrix.python-version == '3.13'
       run: tar -C dist -czf dist/pymolish-${{ runner.os }}-${{ runner.arch }}.tar.gz pymolish
 
+    - name: Pack .deb
+      if: matrix.python-version == '3.13'
+      run: |
+        packaging/build_deb.sh
+        sudo apt-get install -y ./dist/pymolish-*.deb
+        version=$(sed -n 's/^#define _PyMOL_VERSION "\(.*\)"/\1/p' layer0/Version.h)
+        cd /tmp && /usr/bin/pymolish -cq -d 'print(cmd.get_version()[0])' | grep -x "$version"
+
     - name: Upload preview artifacts
       if: matrix.python-version == '3.13'
       uses: actions/upload-artifact@v4
@@ -86,6 +94,7 @@ jobs:
         path: |
           dist/*.whl
           dist/pymolish-*.tar.gz
+          dist/pymolish-*.deb
           dist/pymolish-*.zip
         if-no-files-found: error
 
@@ -360,5 +369,5 @@ jobs:
           "PyMOL is a trademark of Schrodinger, LLC.")
         gh release view "$tag" >/dev/null 2>&1 \
           || gh release create "$tag" --prerelease --title "pymolish-studio $tag" --notes "$notes"
-        (cd dist && sha256sum pymolish-*.tar.gz pymolish-*.zip pymolish-*-Windows-X64-setup.exe *.whl > SHA256SUMS)
-        gh release upload "$tag" --clobber dist/pymolish-*.tar.gz dist/pymolish-*.zip dist/pymolish-*-Windows-X64-setup.exe dist/*.whl dist/SHA256SUMS
+        (cd dist && sha256sum pymolish-*.tar.gz pymolish-*.deb pymolish-*.zip pymolish-*-Windows-X64-setup.exe *.whl > SHA256SUMS)
+        gh release upload "$tag" --clobber dist/pymolish-*.tar.gz dist/pymolish-*.deb dist/pymolish-*.zip dist/pymolish-*-Windows-X64-setup.exe dist/*.whl dist/SHA256SUMS

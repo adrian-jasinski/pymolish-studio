@@ -88,7 +88,9 @@ def test_addmenuitem(request):
         plugins.addmenuitem('-')
         plugins.addmenuitem('Flat', lambda: hits.append(3))
     assert [a.text() for a in menu.actions()] == ['Test', '', 'Flat']
-    sub = menu.actions()[0].menu()  # one submenu, not one per row
+    # held in a name: PySide6 6.10 ends the submenu's wrapper with the action's
+    first = menu.actions()[0]
+    sub = first.menu()  # one submenu, not one per row
     assert [a.text() for a in sub.actions()] == ['One', 'Two']
     sub.actions()[1].trigger()
     menu.actions()[2].trigger()

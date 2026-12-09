@@ -4,6 +4,22 @@ CHANGE LOG
 
 2026-12-09 pymolish-studio
 
+	* 4.106.0
+
+	* Packages for Debian and Ubuntu
+	  - The Linux bundle also comes as a .deb on the Releases page
+	    (`pymolish-<version>-amd64.deb`): /opt/pymolish, the
+	    command `pymolish` and a menu entry. Made by
+	    `packaging/build_deb.sh` in the Linux CI job.
+	  - `debian/` is a source package for a Launchpad PPA, for
+	    Ubuntu 26.04 and newer: it uses the Python, numpy and
+	    PySide6 of the distribution and conflicts with its
+	    `python3-pymol`. `packaging/ppa.sh` writes the signed
+	    source package, `packaging/test_deb.sh` builds it in a
+	    clean container and runs the suite.
+
+2026-12-09 pymolish-studio
+
 	* 4.105.0
 
 	* Presets and Show: wired cylinders, contour cartoon without
