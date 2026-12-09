@@ -1,72 +1,109 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/img/logo-dark.png" />
-    <img src="data/pymol/icons/logo.png" width="440" alt="pymolish-studio" />
+    <img src="data/pymol/icons/logo.png" width="360" alt="pymolish-studio" />
   </picture>
 </p>
 
-pymolish-studio. Based on PyMOL(TM) technology.
+<h2 align="center">Explore molecules. Create figures.</h2>
 
-Open a molecular structure, inspect its parts, and make figures or short
-movies. pymolish-studio is a desktop program for looking at molecules in
-3D. It is
-[Open-Source PyMOL](https://github.com/schrodinger/pymol-open-source) with a
-new window, less old code and faster heavy operations.
+<p align="center">
+  A free desktop workspace for proteins, nucleic acids and small molecules.<br>
+  An independent fork of <a href="https://github.com/schrodinger/pymol-open-source">Open-Source PyMOL(TM)</a><br>
+  with a redesigned interface, visual workflows and familiar commands.
+</p>
 
-> pymolish-studio is an independent fork. It is not a Schrodinger product and
-> is not affiliated with or endorsed by Schrodinger, LLC. The official PyMOL
-> is at [pymol.org](https://pymol.org).
+<p align="center">
+  <a href="https://github.com/adrian-jasinski/pymolish-studio/releases/latest"><b>Download</b></a> ·
+  <a href="docs/getting-started.md">Get started</a> ·
+  <a href="docs/README.md">Documentation</a> ·
+  <a href="https://adrian-jasinski.github.io/pymolish-studio/#gallery">Gallery &amp; demos</a>
+</p>
 
-![The pymolish-studio window with the structure 1oky: a protein as cartoon and its ligand as balls and sticks](docs/img/window.png)
+<table>
+  <tr>
+    <td width="33%" align="center">
+      <a href="docs/appearance.md#change-the-light-and-the-outline"><img src="docs/img/gallery/hemoglobin-sketch.webp" alt="Hemoglobin rendered as an outlined cartoon on white"></a><br>
+      <b>Clear illustrations</b><br>Cartoons &amp; outlines
+    </td>
+    <td width="33%" align="center">
+      <a href="docs/appearance.md#recipe-a-surface-in-a-material"><img src="docs/img/gallery/kinase-frosted-blue.webp" alt="A blue frosted kinase surface with a ligand in its pocket"></a><br>
+      <b>Surfaces &amp; pockets</b><br>Glass, frosted &amp; clay
+    </td>
+    <td width="33%" align="center">
+      <a href="docs/appearance.md#change-the-light-and-the-outline"><img src="docs/img/gallery/nucleosome-neon-glow.webp" alt="DNA wrapped around a nucleosome, rendered in neon colors with glow"></a><br>
+      <b>Color &amp; light</b><br>Palettes, themes &amp; glow
+    </td>
+  </tr>
+</table>
 
-[Download](https://github.com/adrian-jasinski/pymolish-studio/releases) ·
-[Start here](docs/getting-started.md) ·
-[Documentation](docs/README.md)
+<p align="center"><sub>Rendered in pymolish-studio. <a href="docs/appearance.md">Explore the presets →</a></sub></p>
 
-## What you can do with it
+## Inside the studio
 
-- **Make a figure.** Pick a ready-made look (cartoon, atoms, a glossy or
-  frosted surface), a light and a background, and save a ray-traced
-  picture. [Appearance](docs/appearance.md)
-- **Look at a binding site.** Jump from ligand to ligand, see the residues
-  around each and its contacts, and draw the same contacts flat.
-  [Ligands](docs/ligands.md)
-- **Compare sequences and structures.** Align sequences, see the matching
-  residues in 3D, fit structures on a reference.
-  [Sequences](docs/sequences.md)
-- **Sort through many molecules.** Load a folder, read scores from a
-  spreadsheet, step through the rows, rate them.
-  [Property table](docs/properties.md)
-- **Make a movie.** Store scenes, put them on a timeline, export a video.
-  [Scenes and movies](docs/scenes-movies.md)
-- **Script it.** The command language and the Python API of PyMOL, with
-  the differences listed in
-  [Compatibility](docs/reference.md#compatibility-with-pymol).
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/ligands.md"><img src="docs/img/ligand-2d-pocket.png" alt="The Ligand 2D panel beside the same binding pocket in 3D"></a><br>
+      <a href="docs/ligands.md"><b>Ligands &amp; contacts</b></a><br>
+      Explore a pocket in 3D and its interactions in 2D.
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/sequences.md"><img src="docs/img/sequence-fit.png" alt="Aligned sequences linked to three superimposed protein structures"></a><br>
+      <a href="docs/sequences.md"><b>Sequences &amp; structures</b></a><br>
+      Align sequences, select residues and fit structures.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/scenes-movies.md"><img src="docs/img/timeline.png" alt="Saved scene thumbnails and a movie timeline with a tour and rotation"></a><br>
+      <a href="docs/scenes-movies.md"><b>Scenes &amp; movies</b></a><br>
+      Save views, arrange shots and export an animation.
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/properties.md"><img src="docs/img/property-table.png" alt="Molecules in a property table with imported scores and star ratings"></a><br>
+      <a href="docs/properties.md"><b>Scores &amp; collections</b></a><br>
+      Import a spreadsheet, sort molecules and rate your picks.
+    </td>
+  </tr>
+</table>
+
+| Prepare | Predict | Automate |
+| --- | --- | --- |
+| [Repair a structure](docs/editing-analysis.md#prepare-a-structure) or [build 3D ligands](docs/editing-analysis.md#prepare-ligands) from SMILES/SDF. | [Run a prediction](docs/structures.md#predict-a-structure) and inspect its models and confidence scores. | Use [commands &amp; Python](docs/commands.md), or connect an [AI assistant](docs/assistant.md). |
+
+Sequence alignment needs MAFFT; video export needs ffmpeg. Prediction and
+AI need additional setup; each guide lists the requirements.
+
+<details>
+<summary><b>Coming from PyMOL?</b></summary>
+
+The PyMOL command language, `from pymol import cmd`, and PDB, mmCIF,
+SDF/MOL and PSE files remain part of the workflow. The window and tools
+have changed; Tk plugins and some legacy features are removed.
+
+[What changed](docs/features.md) ·
+[Compatibility & session sharing](docs/reference.md#compatibility-with-pymol) ·
+[Measured speedups](docs/benchmark.md)
+
+</details>
 
 ## Try it
 
-1. Download the archive for your system from the
-   [Releases page](https://github.com/adrian-jasinski/pymolish-studio/releases).
-   There is one for Linux, Windows and macOS (Apple silicon). You do not need
-   Python.
-2. On Windows x64, download `pymolish-<version>-Windows-X64-setup.exe`,
-   run the installation wizard, then open **pymolish-studio** from Start.
-   For the portable ZIP or other systems, unpack the bundle and start
-   `pymolish` (`pymolish.exe` on Windows).
+**[Download a desktop build](https://github.com/adrian-jasinski/pymolish-studio/releases/latest)** — no Python installation needed.
 
-The Windows installer needs no administrator, Python or compiler. Run a
-newer installer to update; remove it through **Settings > Apps > Installed
-apps**. [Installation details](docs/install.md#windows-installer).
-3. Choose File > Get PDB..., type `1oky`, press Download, and drag with the
-   mouse.
+| Windows x64 | Linux x64 | macOS Apple silicon |
+| --- | --- | --- |
+| [Installer or portable ZIP](docs/install.md#windows-installer) | Portable bundle; [Debian / Ubuntu .deb](docs/install.md#debian-and-ubuntu) | Download and unpack the bundle |
 
-[Getting started](docs/getting-started.md) takes it from there.
+Open **pymolish-studio** → **File > Get PDB…** → enter **1oky** → **Download**.
+Then try **Presets**, or follow [your first structure → saved figure](docs/getting-started.md).
 
-These are preview builds and they are not signed, so Windows and macOS may
-warn before the first start. `SHA256SUMS` on the Releases page lists the
-checksums.
+Preview builds are unsigned; Windows and macOS may warn on first start.
+Checksums are in `SHA256SUMS` on the release page.
 
-To build your own copy after cloning:
+<details>
+<summary>Build from source</summary>
 
 ```sh
 git clone https://github.com/adrian-jasinski/pymolish-studio.git
@@ -74,47 +111,32 @@ cd pymolish-studio
 ./install
 ```
 
-On Windows, use `.\install.cmd` for the last line. The script detects your
-system, offers to install missing dependencies, builds in a local Python
-environment, and prints the launch command. Add `--dry-run` to preview.
-[Source installation and supported systems](docs/install.md).
+On Windows, use `.\install.cmd` for the last line. The installer prints
+the launch command. [Requirements and options](docs/install.md).
 
-## Documentation
+</details>
 
-The [documentation home](docs/README.md) links every page.
+## Help & project
 
-| I want to | Read |
-| --- | --- |
-| Open a structure and make a picture | [Getting started](docs/getting-started.md) |
-| Do one thing: looks, ligands, sequences, tables, movies, saving | [Task guides](docs/README.md#choose-a-task) |
-| Look up a command, a key or a setting | [Commands](docs/commands.md), [Reference](docs/reference.md) |
-| Solve a problem | [Troubleshooting](docs/troubleshooting.md) |
-| Know what changed compared with PyMOL | [What is different](docs/features.md) |
-| Build it from source | [Install from source](docs/install.md) |
-| Write a plugin | [Writing a plugin](docs/plugins.md) |
-| Help with the code | [Contributing](CONTRIBUTING.md) |
-| See what is planned | [Roadmap](PLAN.md), [finished steps](PLAN-DONE.md), [ChangeLog](ChangeLog) |
-| Know what I may do with it | [Licenses](docs/licenses.md) |
+[Guides](docs/README.md) · [Reference](docs/reference.md) ·
+[Troubleshooting](docs/troubleshooting.md) ·
+[Report a bug](https://github.com/adrian-jasinski/pymolish-studio/issues) ·
+[Contribute](CONTRIBUTING.md) · [Roadmap](PLAN.md) · [ChangeLog](ChangeLog)
 
-## Support the project
-
-pymolish-studio is free and built in my spare time. If you find it useful, consider buying me a coffee ☕ — even a small contribution makes a difference!
-Your support helps me spend more time on new features, bug fixes, and releases.
-[Support on GitHub Sponsors](https://github.com/sponsors/adrian-jasinski) 💖
+Built in my spare time. [Support the project ☕](https://github.com/sponsors/adrian-jasinski)
 
 ## License
 
+pymolish-studio. Based on PyMOL(TM) technology.
 pymolish-studio. Contains PyMOL(TM) source code.
 
-Free to use, change and share, also at work. Two licenses apply, and a copy
-of the software needs both files:
+Open-Source PyMOL code: [LICENSE](LICENSE), Copyright (C) Schrodinger, LLC.
+Added code: [MIT](LICENSE-MIT). Distributions include both licenses.
+[License details & third-party components](docs/licenses.md).
 
-- Code from Open-Source PyMOL, Copyright (C) Schrodinger, LLC:
-  [LICENSE](LICENSE).
-- Code added by pymolish-studio: MIT, [LICENSE-MIT](LICENSE-MIT).
-
-[Licenses](docs/licenses.md) explains this in plain words and lists the
-third-party parts.
+> pymolish-studio is an independent fork. It is not a Schrodinger product and
+> is not affiliated with or endorsed by Schrodinger, LLC. The official PyMOL
+> is at [pymol.org](https://pymol.org).
 
 ---
 

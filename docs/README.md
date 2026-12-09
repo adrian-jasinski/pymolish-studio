@@ -1,71 +1,81 @@
 # pymolish-studio documentation
 
-Open a molecular structure, inspect its parts, and make figures or short
-movies. These pages were checked with version 4.90.0.
+**From your first structure to a finished figure.** Pick a workflow below.
 
-![The pymolish-studio window with the structure 1oky](img/window.png)
+[Download](https://github.com/adrian-jasinski/pymolish-studio/releases/latest) ·
+[First steps](getting-started.md) · [Commands](commands.md) ·
+[Gallery & demos](https://adrian-jasinski.github.io/pymolish-studio/)
 
 ## Start here
 
-- [Getting started](getting-started.md): open a structure, turn it, choose
-  a look, save a picture and a session. Ten minutes.
-- No program yet? [Download a build](https://github.com/adrian-jasinski/pymolish-studio/releases),
-  or [install from source](install.md).
-- You know PyMOL already:
-  [Coming from PyMOL](getting-started.md#coming-from-pymol).
+**[Open a structure → choose a look → save a figure](getting-started.md)**
+
+[Installation](install.md) ·
+[Coming from PyMOL(TM)](getting-started.md#coming-from-pymol) ·
+[Troubleshooting](troubleshooting.md)
 
 ## Choose a task
 
-| I want to | Read |
-| --- | --- |
-| Open files, folders, PDB entries, UniProt and predicted structures; group, select and split them | [Open and organize structures](structures.md) |
-| Choose a preset, a surface, colors, transparency, light, theme or background | [Change how a structure looks](appearance.md) |
-| Find a ligand, see its pocket and its contacts, draw it in 2D | [Inspect a ligand and its pocket](ligands.md) |
-| Predict a protein, a complex or a protein with its ligand (Boltz-2, ESMFold, OpenFold3, LocalFold) | [Predict a structure](structures.md#predict-a-structure) |
-| Repair a structure for further work: choose what to keep, build missing atoms, add hydrogens, relax, get a report | [Prepare a structure](editing-analysis.md#prepare-a-structure) |
-| Turn SMILES or SDF files into 3D ligands: charge states for a pH, tautomers, stereoisomers, conformers | [Prepare ligands](editing-analysis.md#prepare-ligands) |
-| Read a sequence, align sequences, fit structures on each other | [Work with sequences and alignments](sequences.md) |
-| Compare many objects by numbers, rate them, import a spreadsheet | [Compare objects in the property table](properties.md) |
-| Store views, build a movie and export it | [Scenes and movies](scenes-movies.md) |
-| Build a molecule, clean up a structure, measure, find contacts, show a map | [Build, clean up, measure and compare](editing-analysis.md) |
-| Save a session, a structure, a picture; know which file to use | [Save sessions, structures, pictures and exports](saving.md) |
-| Ask an AI assistant to work in the session, or connect an agent | [Chat with an AI assistant](assistant.md) |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="appearance.md"><img src="img/gallery/nucleosome-neon-glow.webp" alt="A nucleosome rendered with a neon palette and glow"></a><br>
+      <a href="appearance.md"><b>Appearance &amp; figures</b></a><br>
+      Presets, surfaces, colors and light.<br>
+      <a href="saving.md">Save a picture or session →</a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="ligands.md"><img src="img/ligand-2d-pocket.png" alt="A ligand interaction diagram beside its binding pocket in 3D"></a><br>
+      <a href="ligands.md"><b>Ligands &amp; binding sites</b></a><br>
+      Navigate pockets and link contacts in 2D and 3D.<br>
+      <a href="media/ligand.mp4">Watch the walkthrough →</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="sequences.md"><img src="img/sequence-fit.png" alt="A sequence alignment below three fitted protein structures"></a><br>
+      <a href="sequences.md"><b>Sequences &amp; alignments</b></a><br>
+      Align chains, select residues and fit structures.<br>
+      <a href="install.md#optional-sequence-alignment">Sequence alignment needs MAFFT →</a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="scenes-movies.md"><img src="img/timeline.png" alt="The Scenes panel and Timeline with saved views and a rotation"></a><br>
+      <a href="scenes-movies.md"><b>Scenes &amp; movies</b></a><br>
+      Views, tours, transitions and video export.<br>
+      <a href="scenes-movies.md#save-a-movie">Video export needs ffmpeg →</a>
+    </td>
+  </tr>
+</table>
 
-## Recently added
-
-| | |
+| More workflows | Start here |
 | --- | --- |
-| [![A protein as a glossy surface](img/appearance-look.png)](appearance.md) | **Looks.** Surface materials, transparency for whole objects, lights with outlines. [Appearance](appearance.md) |
-| [![A ligand drawn flat beside its pocket](img/ligand-2d-pocket.png)](ligands.md) | **Ligands.** The next ligand with its contacts, and the same contacts drawn in 2D. [Ligands](ligands.md) |
-| [![The sequence alignment window](img/sequence-alignment.png)](sequences.md) | **Sequences.** An alignment window linked to the 3D view, with fitting. [Sequences](sequences.md) |
+| Files, PDB entries, UniProt, groups and selections | [Open & organize](structures.md) |
+| Spreadsheet scores, sorting and star ratings | [Property table](properties.md) |
+| Missing atoms, hydrogens and relaxation | [Prepare a structure](editing-analysis.md#prepare-a-structure) |
+| SMILES/SDF → 3D ligands, tautomers and conformers | [Prepare ligands](editing-analysis.md#prepare-ligands) |
+| Prediction engines, results and confidence scores | [Predict a structure](structures.md#predict-a-structure) — extra setup |
+| Molecular editing, measurements and density maps | [Editing & analysis](editing-analysis.md) |
+| Chat with the session or connect an agent | [AI assistant](assistant.md) — your provider account and setup |
 
 ## Look up
 
-- [Commands](commands.md): the commands this program adds, by task, and
-  every command by name.
-- [Reference](reference.md): selections, mouse, keyboard, settings,
-  start-up options, optional packages, compatibility with PyMOL.
-- In the program: `help <command>` prints the help of a command, and the
-  Tab key completes commands and names.
+[Commands](commands.md) · [Selections, shortcuts & settings](reference.md) ·
+[PyMOL compatibility](reference.md#compatibility-with-pymol)
 
-Your browser's Find searches one page. To search all pages, search the
-repository restricted to `docs/`.
+In the app: `help <command>` for help; **Tab** to complete a command or name.
 
 ## Solve a problem
 
-- [Troubleshooting](troubleshooting.md): what you see, the likely cause,
-  what to do.
+[Troubleshooting](troubleshooting.md) ·
+[Report a bug](https://github.com/adrian-jasinski/pymolish-studio/issues)
 
 ## About the project
 
-- [What is different from PyMOL](features.md), [ChangeLog](../ChangeLog)
-- [Install from source](install.md), [Writing a plugin](plugins.md),
-  [Contributing](../CONTRIBUTING.md)
-- [Speed measurements](benchmark.md)
-- [Licenses](licenses.md)
-- [Roadmap](../PLAN.md)
-- How the pictures and clips on these pages were made:
-  [media/README.md](media/README.md)
+[What changed from PyMOL](features.md) · [Benchmarks](benchmark.md) ·
+[ChangeLog](../ChangeLog) · [Roadmap](../PLAN.md) ·
+[Plugins](plugins.md) · [Contributing](../CONTRIBUTING.md) · [Licenses](licenses.md)
+
+[How the screenshots, renders and clips were made](media/README.md).
 
 ---
 
