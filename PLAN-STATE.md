@@ -2,7 +2,14 @@
 
 [Back to the roadmap](PLAN.md).
 
-**Shipped state, checked 2026-12-07: 4.104.0.** Prepared ligands are
+**Shipped state, checked 2026-12-09: 4.105.0.** S > cartoon names its
+styles apart (default, cylinders, wired cartoon, wired cylinders, spring)
+and each sets wire and cylinders; Presets > cartoon has "wired cartoon",
+"wired cylinders", "contour cartoon" without surface and "contour cartoon
+with surface"; the themes graphite and forest are new. Suite: 1297
+passed, 222 skipped.
+
+At 4.104.0, prepared ligands are
 loaded as a new group with one object per ligand; the charge states,
 tautomers, stereoisomers and conformers of a ligand are the states of its
 object, the first ligand is shown and the others are switched off (42b).
@@ -175,6 +182,7 @@ since 4.97.0, the unsigned per-user installer (answer 137 A); signing
 | 4.98.0 | Movie button moved from the action toolbar to the row under the object list, after SEQ; the row fills its width, the mouse mode button taking the spare width (a request, step 32). |
 | 4.98.1 | Build: the core as a Pyodide wheel (Emscripten, WebGL 2, GLSL ES 3.00 shaders); CI job `build-Pyodide` with a Node smoke test; the wheel joins the release (40b). |
 | 4.98.2 | No feature on desktops: in WebGL 2 spheres, surfaces and labels draw; the surface transparency sort takes the shaders' matrix instead of asking GL (40b). |
+| 4.105.0 | S > cartoon: default, cylinders, wired cartoon, wired cylinders, spring, each setting wire and cylinders; Presets > cartoon: "wired cartoon", "wired cylinders", "contour cartoon" without surface and "contour cartoon with surface"; themes graphite and forest. |
 | 4.104.0 | Tasks > Prepare Ligands... (42b): the result is a group with one object per ligand, its structures as states; the first ligand shown, the others switched off. |
 | 4.103.0 | Tasks > Prepare Ligands... (42a): the Ligands page; cleanup, charge states for a pH from a table of 27 groups, tautomers, stereoisomers, conformers; `ligands.sdf` and a report. |
 | 4.102.0 | Tasks > Prepare Structure... (41c): Preparation page, inspection with findings, parts to keep, repair by PDBFixer, optional relaxation, ligands and ions untouched, report and run folder. |

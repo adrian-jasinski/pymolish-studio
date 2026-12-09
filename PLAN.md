@@ -1,6 +1,10 @@
 # pymolish-studio — current roadmap
 
-Updated 2026-12-07 at **4.104.0**. Prepared ligands now come as a group
+Updated 2026-12-09 at **4.105.0**. A request of that day, not a plan
+slice: S > cartoon and Presets > cartoon name "wired cartoon" and "wired
+cylinders" apart, S > cartoon has "cylinders", "contour cartoon" comes
+without and with surface, and the themes graphite and forest are new
+(step 15 stays finished). Prepared ligands come as a group
 with one object per ligand (42b, 4.104.0, the user's wish after trying
 4.103.0). The user answered the last open questions that day: **149**
 (alignments from the ColabFold server, or a local search in a database
@@ -163,10 +167,13 @@ The following checks remain:
   `gh run rerun 47336539143 --failed` until that job gets a runner: the
   release job then uploads it and writes the checksums again. Until then
   "Download" on the landing page leads to a release without macOS.
-- Branch `feature18` is not pushed (checked 2026-12-07): it holds the
-  plan commits and 4.104.0 on top of master's merge of pull request 17.
-  Push it and open a pull request, or merge it: master's CI and a release
-  with 4.104.0 come only after that.
+- Branch `feature18` is not pushed (checked 2026-12-09): it holds the
+  plan commits, 4.104.0 and 4.105.0 on top of master's merge of pull
+  request 17. Push it and open a pull request, or merge it: master's CI
+  and a release with them come only after that.
+- Look at the themes graphite and forest and at "wired cylinders" in the
+  window: 4.105.0 was checked headless only (ray-traced pictures, which
+  show no background gradient).
 - Try UI scale, right-button dragging and FXAA on Windows and macOS by
   hand. (The live browser page works, by your report of 2026-12-07; the
   frame rate and other browsers than yours are not recorded.)
