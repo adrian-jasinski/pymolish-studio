@@ -56,6 +56,16 @@ def win():
     return pymol.gui.get_qtwindow()
 
 
+def dress():
+    """The colors of the pictures in README.md, set as their toolbar rows
+    do: Palette > Pastel and Background > Night."""
+    bar = win().action_toolbar
+    for row in range(bar.palettes.count()):
+        if bar.palettes.item(row).data(Qt.ItemDataRole.UserRole) == "pastel":
+            bar.palettes.setCurrentRow(row)
+    action(bar.background.menu(), "Night").trigger()
+
+
 def grab_parts():
     """The window and every visible popup, as pixmaps with their places."""
     w = win()

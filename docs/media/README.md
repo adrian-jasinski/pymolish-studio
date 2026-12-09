@@ -1,6 +1,6 @@
 # How the pictures and clips were made
 
-[Docs home](../README.md) · Checked with version 4.90.0.
+[Docs home](../README.md) · Pictures and clips of version 4.105.0, taken 2026-12-09.
 
 Every picture of the window on these pages is the running program. This
 page records how each one was made, so that a changed feature gets a new
@@ -10,14 +10,15 @@ picture of its own and the rest stays.
 
 | | |
 | --- | --- |
-| Program | pymolish-studio 4.90.0, source revision `c7967883`, PySide6 and Qt 6.12.0 |
-| Date | 2026-11-26 |
+| Program | pymolish-studio 4.105.0 (4.106.0 added packages only, nothing in the window), PySide6 and Qt 6.12.0 |
+| Date | 2026-12-09; the pictures before were of 4.90.0, 2026-11-26 |
 | System | Ubuntu 24.04 under WSL 2 on Windows (WSLg), graphics through Mesa d3d12 |
 | Theme and size | dark theme, UI scale 150 % (the values the program starts with) |
 | Window | 1280 x 800 at 150 %, which is 1920 x 1200 pixels; 1470 x 800 for the movie clip, because the Timeline needs the width |
 | Profile | none of the user's: started with `-k` (no pymolrc, no plugins) and `XDG_CONFIG_HOME` on an empty folder |
-| Structures | `1oky`, `1ake`, `4ake` and `1zin`, fetched from the RCSB Protein Data Bank as mmCIF; the fragments `ala`, `gly` and `trp` of the program |
-| Other programs | MAFFT 7.505 for the alignment, ffmpeg 6.1.1 for the clips, Pillow for the sheets of rendered pictures and the posters |
+| Colors | Palette > Pastel and Background > Night in the pictures of the guides for ligands, sequences, scenes and tasks (`cap.dress()` picks the two toolbar rows), so that they look alike; `window.png` and the appearance clip keep the colors a structure opens with |
+| Structures | `1oky`, `4hhb`, `1ake`, `4ake` and `1zin`, fetched from the RCSB Protein Data Bank as mmCIF; the fragments `ala`, `gly` and `trp` of the program; aspirin, ibuprofen and caffeine typed as SMILES |
+| Other programs | MAFFT 7.505 for the alignment, RDKit 2026.09.2 for the three ligands, ffmpeg 6.1.1 for the clips, Pillow for the sheets of rendered pictures and the posters |
 
 Nothing was tried on Windows or macOS: a picture shows the window on the
 system above and does not say how it behaves elsewhere.
@@ -30,13 +31,19 @@ buttons, menus and cells), and saves what the widgets draw.
 
 ```
 export PYMOLISH_CAPTURE=/an/empty/folder      # gets work/ and out/
-XDG_CONFIG_HOME=$PYMOLISH_CAPTURE/cfg pymolish -qk $PWD/docs/media/capture/a_appearance.py
+XDG_CONFIG_HOME=$PYMOLISH_CAPTURE/cfg python docs/media/promo/hidden.py -qk $PWD/docs/media/capture/a_appearance.py
 pymolish -ckq $PWD/docs/media/capture/render.py
 docs/media/capture/encode.sh $PYMOLISH_CAPTURE/out/clip-appearance appearance.mp4
+python docs/media/capture/poster.py $PYMOLISH_CAPTURE/out/clip-appearance demo-appearance.jpg
 ```
 
-Run them from the top folder of the repository. A scenario takes the
-keyboard and the screen for up to a minute.
+Run them from the top folder of the repository, with the Python that has
+pymolish. `promo/hidden.py` keeps every window off the screen, so a
+scenario does not take the keyboard or the desktop; all pictures of
+2026-12-09 were taken that way. `pymolish -qk <scenario>` instead shows the
+window and takes the screen for up to a minute. A scenario takes 40 to 90
+seconds. Each writes a log (`out/a.log` ...): a step that failed is in it
+as `STEP FAILED`, and all seven logs had none.
 
 What is not a plain screenshot, and why:
 
@@ -63,24 +70,31 @@ What is not a plain screenshot, and why:
 
 | File | Used in | Script | Steps | Size |
 | --- | --- | --- | --- | --- |
-| `img/window.png` | README, docs home, Getting started | `a_appearance.py` | The window after File > Get PDB... > 1oky > Download | 1920 x 1200, 358 KB |
-| `img/appearance-presets.png` | Appearance | `a_appearance.py` | Presets, pointer on surface; cut to the right part of the window | 1080 x 870, 132 KB |
-| `img/appearance-look.png` | docs home | `a_appearance.py` | The viewport after Presets > surface > glossy, in the view of render.py | 922 x 753, 259 KB |
-| `img/saving-draw.png` | Saving | `a_appearance.py` | The panel of the Draw button alone | 447 x 309, 32 KB |
-| `img/ligand-next.png` | Ligands | `b_ligand.py` | The viewport after Display > Zoom > Next Ligand with Contacts | 1012 x 813, 250 KB |
-| `img/ligand-2d-pocket.png` | Ligands, docs home | `b_ligand.py` | Then the 2D button, a click on GLU 166 in the picture, Show in 3D | 1920 x 1200, 530 KB |
-| `img/sequence-tab.png` | Sequences | `c_sequence.py` | The Sequence tab; a drag over a range of residues of 1ake | 1920 x 1200, 455 KB |
-| `img/sequence-alignment.png` | Sequences, docs home | `c_sequence.py` | The alignment window alone, after Add chains… (chain A), Align sequences, Percent identity, Fit structures | 1860 x 593, 149 KB |
-| `img/sequence-fit.png` | Sequences | `c_sequence.py` | The window with the alignment window laid under the viewport, after the fit | 1920 x 1200, 366 KB |
-| `img/property-table.png` | Property table | `d_table.py` | The Table window alone: load_table scores.csv, a click on the header score, a click on the third star of trp | 1140 x 450, 29 KB |
-| `img/objects-panel.png` | Structures | `d_table.py` | group small, ala gly; disable gly; a selection; a click on A of the group. Cut to the panel | 545 x 840, 63 KB |
-| `img/scenes-panel.png` | Scenes and movies | `e_movie.py` | Scenes > Add; ligand_next; Add. Cut to the left part | 1650 x 840, 316 KB |
-| `img/timeline.png` | Scenes and movies | `e_movie.py` | After the clip: Tour > Every scene, Add > Turn 360°, the turn dragged to 4 s | 2205 x 1200, 567 KB |
+| `img/window.png` | Getting started | `a_appearance.py` | The window after File > Get PDB... > 1oky > Download | 1920 x 1200, 359 KB |
+| `img/appearance-presets.png` | Appearance | `a_appearance.py` | Presets, pointer on surface; cut to the right part of the window | 1080 x 870, 121 KB |
+| `img/appearance-look.png` | not used on a page now | `a_appearance.py` | The viewport after Presets > surface > glossy, in the view of render.py | 922 x 753, 266 KB |
+| `img/saving-draw.png` | Saving | `a_appearance.py` | The panel of the Draw button alone | 447 x 309, 37 KB |
+| `img/ligand-next.png` | Ligands | `b_ligand.py` | The viewport after Display > Zoom > Next Ligand with Contacts | 1012 x 813, 328 KB |
+| `img/ligand-2d-pocket.png` | README, Ligands, docs home | `b_ligand.py` | Then the 2D button, a click on GLU 166 in the picture, Show in 3D | 1920 x 1200, 599 KB |
+| `img/sequence-tab.png` | Sequences | `c_sequence.py` | The Sequence tab; a drag over a range of residues of 1ake | 1920 x 1200, 501 KB |
+| `img/sequence-alignment.png` | Sequences | `c_sequence.py` | The alignment window alone, after Add chains… (chain A), Align sequences, Percent identity, Fit structures | 1860 x 593, 152 KB |
+| `img/sequence-fit.png` | README, Sequences, docs home | `c_sequence.py` | The window with the alignment window laid under the viewport, after the fit | 1920 x 1200, 392 KB |
+| `img/property-table.png` | README, Property table | `d_table.py` | The Table window alone: load_table scores.csv, a click on the header score, a click on the third star of trp | 1140 x 450, 30 KB |
+| `img/objects-panel.png` | Structures | `d_table.py` | group small, ala gly; disable gly; a selection; a click on A of the group. Cut to the panel | 545 x 840, 56 KB |
+| `img/scenes-panel.png` | Scenes and movies | `e_movie.py` | Scenes > Add; ligand_next; Add. Cut to the left part | 1650 x 840, 402 KB |
+| `img/timeline.png` | README, Scenes and movies, docs home | `e_movie.py` | After the clip: Tour > Every scene, Add > Turn 360°, the turn dragged to 4 s | 2205 x 1200, 666 KB |
 | `img/chat-setup.png` | Assistant | `f_chat.py` | The Chat tab, no key in the environment, no sign-in. Cut to the tab | 1920 x 282, 36 KB |
+| `img/window-look.png` | README, Getting started | `g_tasks.py` | 4hhb; Presets > cartoon > contour cartoon; Palette > Pastel; Background > Night; the call of C > by chain > by chain (elem C); orient | 1920 x 1200, 213 KB |
+| `img/tasks-prepare-structure.png` | README, Editing and analysis, docs home | `g_tasks.py` | 1oky; Tasks > Prepare Structure...; the Tasks window alone | 1056 x 1020, 196 KB |
+| `img/tasks-prepare-ligands.png` | Editing and analysis | `g_tasks.py` | Tasks > Prepare Ligands...; three lines typed into Ligands; the Tasks window alone | 1056 x 1020, 106 KB |
+| `img/tasks-ligands-result.png` | README, Editing and analysis, docs home | `g_tasks.py` | Then Prepare, and the window 15 s later with the Tasks window closed; the light is still the one of contour cartoon | 1920 x 1200, 137 KB |
 
-Two pictures are a little over the 500 KB aimed for (`ligand-2d-pocket.png`
-and `timeline.png`): scaling them down made the files larger and the text
-worse, so they stay at full size.
+Three pictures are over the 500 KB aimed for (`ligand-2d-pocket.png`,
+`sequence-tab.png` and `timeline.png`): scaling them down made the files
+larger and the text worse, so they stay at full size.
+
+The page Prediction of the Tasks window is in no picture: it shows the
+folders of the engines in the user's home.
 
 ## Rendered pictures
 
@@ -105,18 +119,21 @@ palettes of 4.90.0 and are the same (`palette-neon.png` came with 4.95.0).
 ## Clips
 
 MP4 (H.264, no sound), opened from a poster picture in the guide; under
-each poster is a link to the file. The poster is one frame of the clip
-with a play mark drawn on it.
+each poster is a link to the file. The poster is the frame at 60 % of the
+clip with a play mark drawn on it (`capture/poster.py`). The appearance
+and movie clips are a little wider than the window, because a menu reaches
+past it.
 
 | File | Used in | Script | What it shows | Length, size |
 | --- | --- | --- | --- | --- |
-| `appearance.mp4`, poster `img/demo-appearance.jpg` | Appearance | `a_appearance.py` | Presets > surface > glossy; transparency > surface > 50%; light > studio; Undo twice | 25 s, 1280 x 800, 401 KB; poster 103 KB |
-| `ligand.mp4`, poster `img/demo-ligand.jpg` | Ligands | `b_ligand.py` | Display > Zoom > Next Ligand with Contacts; the 2D button; a click on GLU 166; Show in 3D | 19 s, 1280 x 800, 410 KB; poster 179 KB |
-| `sequence.mp4`, poster `img/demo-sequence.jpg` | Sequences | `c_sequence.py` | The Sequence alignment button; Add chains… with `chain A`; Align sequences; Percent identity; a drag over cells; Fit structures; Undo | 31 s, 1280 x 800, 545 KB; poster 175 KB |
-| `movie.mp4`, poster `img/demo-movie.jpg` | Scenes and movies | `e_movie.py` | A click on each of two scenes; the Movie button; Tour > Every scene; Add > Turn 360°; the right end of the turn dragged from 8 to 4 s; Play; the Export menu | 31 s, 1600 x 860, 996 KB; poster 122 KB |
+| `appearance.mp4`, poster `img/demo-appearance.jpg` | Appearance | `a_appearance.py` | Presets > surface > glossy; transparency > surface > 50%; light > studio; Undo twice | 21 s, 1280 x 788, 368 KB; poster 109 KB |
+| `ligand.mp4`, poster `img/demo-ligand.jpg` | Ligands | `b_ligand.py` | Display > Zoom > Next Ligand with Contacts; the 2D button; a click on GLU 166; Show in 3D | 19 s, 1280 x 800, 382 KB; poster 158 KB |
+| `sequence.mp4`, poster `img/demo-sequence.jpg` | Sequences | `c_sequence.py` | The Sequence alignment button; Add chains… with `chain A`; Align sequences; Percent identity; a drag over cells; Fit structures; Undo | 31 s, 1280 x 800, 510 KB; poster 169 KB |
+| `movie.mp4`, poster `img/demo-movie.jpg` | Scenes and movies | `e_movie.py` | A click on each of two scenes; the Movie button under the object list; Tour > Every scene; Add > Turn 360°; the right end of the turn dragged from 8 to 4 s; Play; the Export menu | 30 s, 1600 x 882, 832 KB; poster 118 KB |
 
-Checked: each file decodes from start to end with ffmpeg, and four frames
-of each were looked at. Not checked: how the page of the repository on
+Checked: each file decodes from start to end with ffmpeg, and the poster
+of each (one frame) was looked at. The other frames were not looked at one
+by one. Not checked: how the page of the repository on
 GitHub plays an MP4 from such a link; that needs the branch to be pushed.
 If it only offers the file, the link under the poster is the way to it.
 
@@ -133,6 +150,7 @@ Jekyll). It shows the pictures and clips above, and these:
 | File | What | Made with |
 | --- | --- | --- |
 | `img/gallery/*.webp` | 22 ray-traced pictures, 1200 x 900, 2.1 MB together; 20 in the gallery, the nucleosome pair also in the glow slider | `capture/gallery.py`, pymolish 4.96.1, 2026-11-27 |
+| `img/gallery/*-night.webp` | The three pictures at the top of README.md, 1200 x 900, 277 KB together: hemoglobin (4hhb) as contour cartoon, insulin (4ins) as balls in glass, the nucleosome (1kx5) in neon with glow. One background for all three, the row Night of the Background button; chains colored from the palette pastel or neon | `capture/gallery.py` (`NIGHT`), pymolish 4.105.0, 2026-12-09, 13 s |
 | `img/presets/*.webp` | 42 ray-traced pictures, 800 x 600, 2.1 MB together: one per row of the Presets menu, hemoglobin (4hhb) in the pastel palette on the page's dark, the binding rows on the kinase 1oky; light, theme and floor on the pretty cartoon | `capture/gallery.py` (`PRESETS`), pymolish 4.96.1, 2026-11-27, 4 minutes |
 | `img/logo-mark.png` | The ribbon of `img/logo-dark.png` alone, 192 x 192: the icon of the page | Pillow, cut from the logo |
 

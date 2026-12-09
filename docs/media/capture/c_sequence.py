@@ -37,6 +37,7 @@ def _scenario():
         w.resize(1280, 800)
         w.activateWindow()
         w.raise_()
+        cap.dress()
 
     def seq_tab():
         bar = win().command_tabs.tabBar()
@@ -69,6 +70,8 @@ def _scenario():
     def open_window():
         rec.caption = "The Sequence alignment button opens the alignment window"
         cap.click(cap.find_button(tb(), tip="Sequence alignment"), rec=rec)
+        panel().resize(1240, 395)  # inside the window from its first frame
+        cap.PLACE[panel()] = QtCore.QPoint(20, 400)
 
     def place():
         p = panel()
@@ -99,6 +102,9 @@ def _scenario():
         ]
         log("input dialogs", len(d))
         d[0].setTextValue("chain A")
+        # over the panel as drawn: kept off the screen, the panel's own
+        # place, which the dialog follows, is somewhere else
+        cap.PLACE[d[0]] = QtCore.QPoint(380, 470)
         st["dlg"] = d[0]
 
     def add_ok():
