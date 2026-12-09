@@ -10,7 +10,9 @@
 
 **[Open a structure → choose a look → save a figure](getting-started.md)**
 
-[Installation](install.md) ·
+New here? [Install it](install.md) (one download, no Python), then follow
+the link above: about ten minutes, no typing needed.
+
 [Coming from PyMOL(TM)](getting-started.md#coming-from-pymol) ·
 [Troubleshooting](troubleshooting.md)
 
@@ -19,7 +21,7 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="appearance.md"><img src="img/gallery/nucleosome-neon-glow.webp" alt="A nucleosome rendered with a neon palette and glow"></a><br>
+      <a href="appearance.md"><img src="img/gallery/hemoglobin-contour-night.webp" alt="Hemoglobin as a cartoon with outlines in pastel colors"></a><br>
       <a href="appearance.md"><b>Appearance &amp; figures</b></a><br>
       Presets, surfaces, colors and light.<br>
       <a href="saving.md">Save a picture or session →</a>
@@ -45,14 +47,26 @@
       <a href="scenes-movies.md#save-a-movie">Video export needs ffmpeg →</a>
     </td>
   </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="editing-analysis.md#prepare-a-structure"><img src="img/tasks-prepare-structure.png" alt="The Prepare Structure page of the Tasks window"></a><br>
+      <a href="editing-analysis.md#prepare-a-structure"><b>Repair a structure</b></a><br>
+      Find what is missing, add atoms and hydrogens to a copy.<br>
+      <a href="editing-analysis.md#optimize-fix-or-relax-which-one-do-i-need">Which tool do I need →</a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="editing-analysis.md#prepare-ligands"><img src="img/tasks-ligands-result.png" alt="Aspirin in 3D, made from a typed line, in a group with two more ligands"></a><br>
+      <a href="editing-analysis.md#prepare-ligands"><b>Ligands from SMILES or SDF</b></a><br>
+      A list of molecules becomes 3D structures with hydrogens.<br>
+      <a href="structures.md#predict-a-structure">Predict a structure from its sequence →</a>
+    </td>
+  </tr>
 </table>
 
 | More workflows | Start here |
 | --- | --- |
 | Files, PDB entries, UniProt, groups and selections | [Open & organize](structures.md) |
 | Spreadsheet scores, sorting and star ratings | [Property table](properties.md) |
-| Missing atoms, hydrogens and relaxation | [Prepare a structure](editing-analysis.md#prepare-a-structure) |
-| SMILES/SDF → 3D ligands, tautomers and conformers | [Prepare ligands](editing-analysis.md#prepare-ligands) |
 | Prediction engines, results and confidence scores | [Predict a structure](structures.md#predict-a-structure) — extra setup |
 | Molecular editing, measurements and density maps | [Editing & analysis](editing-analysis.md) |
 | Chat with the session or connect an agent | [AI assistant](assistant.md) — your provider account and setup |
@@ -73,7 +87,8 @@ In the app: `help <command>` for help; **Tab** to complete a command or name.
 
 [What changed from PyMOL](features.md) · [Benchmarks](benchmark.md) ·
 [ChangeLog](../ChangeLog) · [Roadmap](../PLAN.md) ·
-[Plugins](plugins.md) · [Contributing](../CONTRIBUTING.md) · [Licenses](licenses.md)
+[Plugins](plugins.md) · [Build from source](build.md) ·
+[Contributing](../CONTRIBUTING.md) · [Licenses](licenses.md)
 
 [How the screenshots, renders and clips were made](media/README.md).
 

@@ -1,6 +1,6 @@
 # Solve a problem
 
-[Docs home](README.md) · Checked with version 4.90.0.
+[Docs home](README.md) · Checked with version 4.90.0; updated for 4.106.0.
 
 Find what you see, then the likely cause and what to do. Messages are given
 as the program prints them in the log (the **Command** tab).
@@ -18,7 +18,8 @@ as the program prints them in the log (the **Command** tab).
 
 | You see | Likely cause | Do |
 | --- | --- | --- |
-| Windows reports an unknown publisher or SmartScreen blocks Setup | The Windows installer and app are unsigned previews. | Compare the file with `SHA256SUMS` from the same release. If blocked, record the message and report it; keep security protection enabled. [Windows installation](install.md#windows-installer). |
+| Windows shows a blue box "Windows protected your PC" (unknown publisher) | The installer and the program are not signed yet. | Click **More info**, then **Run anyway**. That lets this one file run; Microsoft Defender and SmartScreen stay on. No such button on a work computer: ask your IT support. [Windows installation](install.md#windows). |
+| macOS says "Apple could not verify..." or that pymolish is damaged | The download is not signed by an Apple developer account yet. | Run the `xattr` line of the [macOS steps](install.md#macos) on the folder, or **System Settings > Privacy & Security > Open Anyway**. |
 | macOS warns before the first start | The downloadable builds are previews and are not signed. | Compare the archive with `SHA256SUMS` on the Releases page, then allow the start in the dialog of your system. |
 | Windows Setup says application files are in use | pymolish or a bundled library is still running. | Save your work, close pymolish and retry. Do not force-close an unsaved session. |
 | The window stays black, on WSL | The graphics driver of Windows did not start. | Start with `GALLIUM_DRIVER=llvmpipe pymolish`: it draws on the CPU. [Install](install.md#on-wsl) has the details. |
@@ -43,7 +44,7 @@ as the program prints them in the log (the **Command** tab).
 | --- | --- | --- |
 | A row of **Presets** changes nothing | A preset acts on the objects that are switched on. | Switch the object on (click its row), then pick the preset again. |
 | A transparency row is gone after the next preset | Every preset starts from opaque. | Pick the preset first, the transparency after it. |
-| Undo does not take something back | Undo covers the rows of the Presets menu and what was done since, five steps. It does not cover every change. | Save a session before a step you may regret. [Appearance](appearance.md) says what Undo restores. |
+| Undo does not take something back | Undo keeps the last twenty steps: menu rows, typed lines, moved atoms. The Palette and Background buttons and the S, H and C menus are not steps of their own, and very large structures run without steps (the log says so). | Save a session before a step you may regret. [Appearance](appearance.md#undo-a-preset-and-start-over) says what Undo restores. |
 | `Error: Invalid selection name "..."` | A word in the selection is not a name or a selection word. | Check the spelling; `count_atoms <selection>` tries a selection. See [Selections](reference.md#selections). |
 | A selection behaves oddly with an object called `b`, `q` or `name` | The name is also a selection word. | Rename the object (F2 on its row). |
 | The next ligand is not found | The structure has no small molecule with carbon, or the object is switched off. | `count_atoms organic` says how many ligand atoms there are. |
@@ -55,12 +56,12 @@ need one stop with a message.
 
 | Message | Missing | Do |
 | --- | --- | --- |
-| `this command needs rdkit: pip install 'pymolish[chem]'` | rdkit: SMILES, optimize a ligand, stereochemistry, ligand in 2D | Run that `pip` line in the environment pymolish is installed in, or use a downloadable build, which has it. |
-| a message that ends in `pip install 'pymolish[fix]'` | pdbfixer and openmm: fix structure, optimize protein geometry | The same. |
+| `this command needs rdkit: pip install 'pymolish[chem]'` | rdkit: SMILES, Prepare Ligands, optimize a ligand, stereochemistry, ligand in 2D | Run that `pip` line in the environment pymolish is installed in, or use a downloadable build, which has it. |
+| a message that ends in `pip install 'pymolish[fix]'` | pdbfixer and openmm: Prepare Structure, fix structure, optimize protein geometry | The same. |
 | `Install the optional AI packages: pip install 'pymolish[ai]'` | The libraries for Chat with an API key or a sign-in. The downloadable builds do not contain them. | Install them, or choose the provider "Claude Code". See [Assistant](assistant.md). |
 | `Install MAFFT and put it on PATH, or choose its executable in the sequence window.` | MAFFT, a separate program | [Install MAFFT](install.md#optional-sequence-alignment), or the **MAFFT…** button of the alignment window. |
 | `neither "ffmpeg" nor "convert" available for ...` | A program that writes video files | Install ffmpeg. Without it, export the movie as PNG images. See [Scenes and movies](scenes-movies.md). |
-| File > Export Image As > GLB... or GLTF... fails | The build was made without glTF support. | Use a downloadable build, or build with `json=True`: [Install](install.md). |
+| File > Export Image As > GLB... or GLTF... fails | The build was made without glTF support. | Use a downloadable build, or build with `json=True`: [Build from source](build.md). |
 | A BinaryCIF file does not load | The build was made without msgpack. | The same page; load the mmCIF file instead. |
 
 ## The window

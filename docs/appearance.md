@@ -1,6 +1,6 @@
 # Change how a structure looks
 
-[Docs home](README.md) · Checked with version 4.90.0.
+[Docs home](README.md) · Checked with version 4.90.0; updated for 4.106.0.
 
 From a loaded structure to the picture you want: cartoon, balls and sticks,
 a surface in a material, see-through parts, colors, light, background and a
@@ -451,8 +451,8 @@ set viewport_outline, 0
 preset.look("default")
 ```
 
-The viewport draws no outline in stereo, with Setting > Rendering > OpenGL
-2.0 Shaders off, or in a picture drawn at another size than the window.
+The viewport draws no outline in stereo or with Setting > Rendering >
+OpenGL 2.0 Shaders off.
 Labels get no outline. With soft, a surface is built again when the light
 changes, which takes a moment on a large structure.
 
@@ -579,7 +579,7 @@ to File or Copy Image to Clipboard.
 
 | | Draw (fast) | Ray (slow) |
 | --- | --- | --- |
-| Outline of a light | no | yes |
+| Outline of a light, glow | yes | yes |
 | Shadows, also on the floor | no | yes |
 | Check box "transparent background" | not used | used |
 
@@ -587,9 +587,9 @@ to File or Copy Image to Clipboard.
 png look.png, width=1600, height=1200, dpi=300, ray=1
 ```
 
-So a light with an outline shows its line in the viewport and in a
-ray-traced picture, but not in a picture made with Draw (fast). Sizes,
-formats and batch export: [Saving](saving.md).
+So a light with an outline shows its line in the viewport and in both
+kinds of picture; only Ray adds shadows. Sizes, formats and batch export:
+[Saving](saving.md).
 
 ## Choose the surface type
 
@@ -636,7 +636,7 @@ set antialias_shader, 1
 
 Edges in the viewport lose their steps; labels and thin lines get a little
 softer. It is off at first and is not saved in a session. It does not work
-in stereo or for a picture drawn at another size than the window.
+in stereo.
 Ray-traced pictures have their own smoothing and do not need it.
 
 ## Limits and common problems
@@ -662,7 +662,6 @@ Ray-traced pictures have their own smoothing and do not need it.
   Renaming the chains to H and L helps.
 - **protein-protein interaction shows no orange.** The contact area needs
   two chains; 1oky has one.
-- **No outline in an exported picture.** Use Ray, or `png` with `ray=1`.
 - **Zoom shows a tiny molecule after adding a floor.** `zoom` counts the
   floor; use the Zoom button or `zoom visible`.
 - **A session with Solid (grid) or ball and stick opened elsewhere.** Other

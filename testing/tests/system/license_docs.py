@@ -79,7 +79,9 @@ def test_docs_home_reaches_every_page():
     for name in DOCS:
         page = os.path.basename(name)
         if name.startswith("docs/") and name.count("/") == 1 and page != "README.md":
-            assert "(%s" % page in home or page in plans, name
+            # a Markdown link, or the href of the table of pictures
+            linked = "(%s" % page in home or 'href="%s' % page in home
+            assert linked or page in plans, name
             if "Docs home](README.md)" not in read(name):
                 # older project pages: no way back is required of them
                 assert page in (

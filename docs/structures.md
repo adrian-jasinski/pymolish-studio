@@ -1,6 +1,6 @@
 # Open and organize structures
 
-[Docs home](README.md) · Checked with version 4.90.0.
+[Docs home](README.md) · Checked with version 4.90.0; updated for 4.106.0.
 
 Bring molecules into the window from files, folders, the Protein Data Bank,
 UniProt or a prediction server, then name, group, select and split them.
@@ -212,11 +212,17 @@ Python 3.13 as pymolish, and pymolish finds it there. Three ways:
 - By hand: `python -m pymol.tasks.install boltz esmfold openfold3`, with the
   Python of pymolish.
 
+An interrupted install starts over the next time; a finished one is kept.
+
+<details>
+<summary>Boltz-2 and Python 3.13</summary>
+
 Boltz-2 2.2.1 itself declares Python up to 3.12; the installer moves five of
 its pinned packages (numpy, scipy, dm-tree, biopython, gemmi) to versions
 with Python 3.13 builds. With the same input and seed it predicted the same
-structure as in Python 3.12: equal scores, 0.000 Å between the two. An
-interrupted install starts over the next time; a finished one is kept.
+structure as in Python 3.12: equal scores, 0.000 Å between the two.
+
+</details>
 
 **Program** lists every copy of the engine found on this computer: the one
 installed here first, then those on `PATH` and in conda, mamba or
@@ -283,9 +289,10 @@ Each run has its own folder under the output folder (default
 its version, the inputs, the alignment source, your agreement to send (if
 any), the seed, the command and the outcome.
 
-### Measured here
+### How long a prediction takes
 
-RTX 5070 Laptop GPU (8 GB), WSL2, each run from start to the loaded model:
+Measured on one laptop (RTX 5070 Laptop GPU with 8 GB, WSL2), each run
+from start to the loaded model:
 
 | Input | Engine | Time | Compared with the crystal structure |
 | --- | --- | --- | --- |
@@ -389,7 +396,7 @@ under it. If the panel is closed, open it with Display > Panels > Objects.
 | Menu key | opens the right-click menu |
 | Ctrl+C | copies the marked rows as text: name, type, shown, atoms, states |
 
-- **Delete acts at once** and Undo does not bring the object back. Only a
+- **Delete acts at once**; Undo (Ctrl-Z) brings the object back. Only a
   group asks first: it goes with everything inside it.
 - F2 refuses a name that is in use ("the name ... is taken").
 - **Filter by name** above the list keeps the rows whose name contains the
@@ -503,7 +510,7 @@ create site, byres (1oky within 5 of ligand)
 | A second file became a state, not an object | It was loaded under a name in use. Give another name: `load file.pdb, name2`. |
 | An object vanished after `set_name` | The command `set_name` to a name in use replaces that object. F2 in the panel refuses instead. |
 | Ctrl-N does nothing | Several groups have visible members: `group_next poses`. |
-| Undo did not bring back a deleted or split object | Undo does not cover delete, split, rename or loading. Save a session before large changes. |
+| Undo did not bring back a deleted or split object | Undo keeps the last twenty steps, and none for very large structures (the log says so once). Save a session before large changes. |
 
 ## Next
 
