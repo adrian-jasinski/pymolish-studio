@@ -11,6 +11,28 @@ the text of each answer is unchanged. "Open, order N" follows the roadmap of
 2026-12-07. "Finished steps" and "Finished milestones of open steps" are
 sections of `PLAN-DONE.md`.
 
+## Decisions 154 and 155
+
+Answered by the user on **2026-12-09**, on the request for a deb package
+for Debian and Ubuntu users and a package to publish on a Launchpad PPA.
+Asked because a PPA compiles from source without network and so uses the
+Python and PySide6 of Ubuntu: Ubuntu 24.04 has Python 3.12, pymolish needs
+3.13.
+
+| No. | Decision | State |
+| --- | --- | --- |
+| 154 | **Both** packages: a `debian/` source package for the PPA, for Ubuntu 26.04 and newer, and a self-contained .deb made in CI from the PyInstaller bundle, on the Releases page, for the systems the PPA does not cover. The PPA package alone, or the bundle .deb alone, were not selected. | 4.106.0 (5e, [plan 5](docs/plans/05-builds-binaries.md)). The upload to a PPA is the user's: it needs their Launchpad account and key. |
+| 155 | The PPA package **conflicts with `python3-pymol`** of the distribution: it installs `pymol`, `chempy` and `pmg_qt` into the system's Python, so scripts and plugins import them, and `apt` removes the distribution's pymol. A private directory under `/usr/lib/pymolish`, with both installable side by side, was not selected. | 4.106.0. |
+
+Chosen while building, without a question: both packages are called
+`pymolish`; the bundle's version ends in `~bundle`, which sorts below the
+PPA's `~ppa<release>`, so `apt` prefers the PPA package; the source
+package is native (`3.0 (native)`), with `debian/changelog` generated from
+`layer0/Version.h`, so no file changes with each version; no tests run in
+the package build; `python3-rdkit` and `python3-pdbfixer` are recommended,
+not required. To change one: `debian/control`, `packaging/ppa.sh`,
+`packaging/build_deb.sh`.
+
 ## Decisions 149, 151 and 152
 
 Answered by the user on **2026-12-07**. With them no question is open.

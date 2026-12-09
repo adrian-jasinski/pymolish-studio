@@ -2,7 +2,16 @@
 
 [Back to the roadmap](PLAN.md).
 
-**Shipped state, checked 2026-12-09: 4.105.0.** S > cartoon names its
+**Shipped state, checked 2026-12-09: 4.106.0.** Packages for Debian and
+Ubuntu (5e): the Linux bundle as a .deb for the Releases page, and a
+`debian/` source package for the PPA `adekshlaq/pymolish`, for Ubuntu
+26.04 and 26.10, which uses the Python and PySide6 of the distribution.
+Not uploaded yet. Suite of the installed PPA package in a container of
+each series: 1308 passed, 210 skipped, 1 failed (the docs home test,
+from the README commit of that day). The suite was not run again on this
+machine: no program code changed.
+
+At 4.105.0, S > cartoon names its
 styles apart (default, cylinders, wired cartoon, wired cylinders, spring)
 and each sets wire and cylinders; Presets > cartoon has "wired cartoon",
 "wired cylinders", "contour cartoon" without surface and "contour cartoon
@@ -182,6 +191,7 @@ since 4.97.0, the unsigned per-user installer (answer 137 A); signing
 | 4.98.0 | Movie button moved from the action toolbar to the row under the object list, after SEQ; the row fills its width, the mouse mode button taking the spare width (a request, step 32). |
 | 4.98.1 | Build: the core as a Pyodide wheel (Emscripten, WebGL 2, GLSL ES 3.00 shaders); CI job `build-Pyodide` with a Node smoke test; the wheel joins the release (40b). |
 | 4.98.2 | No feature on desktops: in WebGL 2 spheres, surfaces and labels draw; the surface transparency sort takes the shaders' matrix instead of asking GL (40b). |
+| 4.106.0 | Packages for Debian and Ubuntu (5e): `packaging/build_deb.sh` and a CI step make `pymolish-<version>-amd64.deb` from the Linux bundle (/opt/pymolish, menu entry); `debian/`, `packaging/ppa.sh` and `packaging/test_deb.sh` make and check the source package for a Launchpad PPA (Ubuntu 26.04, 26.10). No change to the program. |
 | 4.105.0 | S > cartoon: default, cylinders, wired cartoon, wired cylinders, spring, each setting wire and cylinders; Presets > cartoon: "wired cartoon", "wired cylinders", "contour cartoon" without surface and "contour cartoon with surface"; themes graphite and forest. |
 | 4.104.0 | Tasks > Prepare Ligands... (42b): the result is a group with one object per ligand, its structures as states; the first ligand shown, the others switched off. |
 | 4.103.0 | Tasks > Prepare Ligands... (42a): the Ligands page; cleanup, charge states for a pH from a table of 27 groups, tautomers, stereoisomers, conformers; `ligands.sdf` and a report. |

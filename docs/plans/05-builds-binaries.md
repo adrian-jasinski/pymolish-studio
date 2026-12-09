@@ -1,6 +1,19 @@
 # 5 — Fast builds and downloadable test binaries
 
-[Roadmap](../../PLAN.md) · 5a/5b complete; 5c shelved; 5d installer shipped (4.97.0), desktop trial open
+[Roadmap](../../PLAN.md) · 5a/5b complete; 5c shelved; 5d installer shipped (4.97.0), desktop trial open; 5e Debian and Ubuntu packages shipped (4.106.0), upload open
+
+> **2026-12-09, 4.106.0:** [5e](#5e--packages-for-debian-and-ubuntu) is
+> built: a .deb of the Linux bundle and a `debian/` source package for a
+> Launchpad PPA. Measured in clean containers with the packages of the
+> distribution: on Ubuntu 26.04 (Python 3.14, PySide6
+> 6.10.2) and 26.10 (PySide6 6.11.2) the package builds and installs and
+> the suite ends with 1308 passed, 210 skipped, 1 failed. The failure,
+> `test_docs_home_reaches_every_page`, comes from the README commit
+> `274359a9` of the same day, not from the package. The bundle .deb
+> installs, starts and is removed in an Ubuntu 26.04 container. The
+> source package is 34.8 MB and takes 16 s to write here. Left out: an upload (no Launchpad account or key here),
+> a real window, the .deb of a CI bundle (tried with an old local bundle),
+> Debian itself, arm64, file associations, tests in the package build.
 
 > **2026-11-27, 4.97.0:** steps 1 to 6 below are built. Measured in CI run
 > 45978675595 (Windows py313): Inno Setup compile 59.0 s; install into a
@@ -468,6 +481,71 @@ account purchase or certificate enrollment is part of this planning update.
 No macOS signing/notarization, Windows ARM build or MSI in this slice. At
 shipment apply the repository version rules and reconcile this plan and the
 three roadmap files with the measured results and any remaining limitation.
+
+## 5e — Packages for Debian and Ubuntu
+
+Requested 2026-12-09: "a deb package to be installed for Debian and Ubuntu
+users" and a package "to be published on Ubuntu Launchpad PPA". Answers
+154 and 155 ([PLAN-ANSWERS.md](../../PLAN-ANSWERS.md#decisions-154-and-155)).
+
+Two packages, because one cannot do both jobs. Launchpad compiles from
+source without network, so a PPA package runs on the Python and PySide6 of
+Ubuntu. Checked on 2026-12-09 in the Ubuntu archive:
+
+| Series | Python | PySide6 | numpy | PPA package |
+| --- | --- | --- | --- | --- |
+| noble, 24.04 | 3.12 | none | 1.26 | no: pymolish needs Python 3.13 |
+| questing, 25.10 | 3.13 | 6.9.2 | 2.2 | not tried |
+| resolute, 26.04 | 3.14 | 6.10.2 | 2.3 | yes |
+| stonking, 26.10 | 3.14 | 6.11.2 | 2.4 | yes |
+
+`pyproject.toml` still asks for PySide6 6.12, the version pymolish is
+developed with; no series has it. The package depends on 6.10 because
+the suite passes there, see the note at the top. The account's state on
+Launchpad that day (`adekshlaq`): no OpenPGP key, Code of Conduct not
+signed, no PPA; so nothing was uploaded.
+
+- **The .deb of the Releases page.** `packaging/build_deb.sh` wraps
+  `dist/pymolish` of the Linux CI job: `/opt/pymolish`, a link
+  `/usr/bin/pymolish`, a menu entry and the icon. Version
+  `<version>~bundle`, file `pymolish-<version>-amd64.deb` (GitHub rewrites
+  a `~` in a file name). The CI job installs it and compares the version
+  it reports. Built on Ubuntu 22.04, so that is the oldest system.
+- **The PPA package.** `debian/` with debhelper and pybuild; native format,
+  `debian/changelog` written by `packaging/ppa.sh` from `layer0/Version.h`
+  of `HEAD`, version `<version>~ppa<release>.1`. It depends on the split
+  PySide6 packages, recommends `python3-rdkit`, `python3-pdbfixer` and
+  `libopenmm-plugins`, and conflicts with `python3-pymol`.
+  `packaging/test_deb.sh` builds it in a container of the series, installs
+  it and runs the suite as a normal user.
+
+Found on the way:
+
+- The wheel holds the launcher twice: the entry point of `pyproject.toml`
+  and a script `setup.py` writes. `pip` overwrites one with the other;
+  pybuild stops. The package build switches the second off
+  (`debian/distutils.cfg`). Deleting it from `setup.py` is a removal of
+  its own (on Windows it is `pymolish.bat`, a different name).
+- Ubuntu's OpenMM is 8.1.2 and its PDBFixer 1.9, below the 8.2 and 1.12
+  of the `fix` extra. The CPU platform, which `minimize` asks for, is in
+  `libopenmm-plugins`, which nothing pulls in: hence the recommendation.
+- PySide6 6.10 ends the Python object of a submenu with that of its
+  action. The program holds the action; one test did not and was changed.
+- PDBFixer 1.9 has no `_downloadCCDDefinition`: it fetches no ligand
+  definitions. The test of that is skipped there.
+
+### 5f — a conda package (question 156, open)
+
+Asked by the user on 2026-12-09 ("consider publishing on conda", channel
+`adrian-jasinski` at anaconda.org). Checked that day at anaconda.org:
+conda-forge has PySide6 6.12.1, PDBFixer 1.12, OpenMM 8.6.1 and
+rattler-build 0.81.0; the channel exists and has no package;
+`pymol-open-source` 3.1.0 of conda-forge holds the same modules. The
+options are in "Waiting for the user" of the roadmap. Nothing is built.
+
+Open (roadmap order 8): the key, the Code of Conduct, the PPA and the
+upload, which are the user's; a real window from each package. Not planned: Debian's own archive, a signed
+apt repository of our own for the bundle, file associations.
 
 ## Additional ideas and acceptance
 

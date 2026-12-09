@@ -1,7 +1,12 @@
 # pymolish-studio — current roadmap
 
-Updated 2026-12-09 at **4.105.0**. A request of that day, not a plan
-slice: S > cartoon and Presets > cartoon name "wired cartoon" and "wired
+Updated 2026-12-09 at **4.106.0**. A request of that day: packages for
+Debian and Ubuntu (5e, answers 154 and 155). The Linux bundle also comes
+as a .deb on the Releases page, and `debian/` is a source package for a
+Launchpad PPA, for Ubuntu 26.04 and 26.10. Nothing is uploaded: the
+account `adekshlaq` has no key, no signed Code of Conduct and no PPA yet
+(order 8). Question **156** is open: a conda package. Before it, 4.105.0, also a
+request of that day and not a plan slice: S > cartoon and Presets > cartoon name "wired cartoon" and "wired
 cylinders" apart, S > cartoon has "cylinders", "contour cartoon" comes
 without and with surface, and the themes graphite and forest are new
 (step 15 stays finished). Prepared ligands come as a group
@@ -9,8 +14,8 @@ with one object per ligand (42b, 4.104.0, the user's wish after trying
 4.103.0). The user answered the last open questions that day: **149**
 (alignments from the ColabFold server, or a local search in a database
 whose folder is asked for and remembered), **151** (defaults as built) and
-**152 A** (in the browser: state controls and Scenes, then Sequence). No
-question is open. The user reported that the browser page, Prepare
+**152 A** (in the browser: state controls and Scenes, then Sequence); since
+2026-12-09 question 156 is open. The user reported that the browser page, Prepare
 Ligands... and Prepare Structure... work. Which commands of the pymolish
 plugin are not here is listed in
 [12-commands-not-ported.md](docs/plans/12-commands-not-ported.md).
@@ -124,6 +129,7 @@ in `AGENTS.md`; documentation alone takes no version.
 | 5 | **39 trials** — [Install after cloning](docs/plans/39-source-install.md) | Scripts implemented in 4.96.1. Try complete installations on clean Debian/Ubuntu, Fedora, Windows x64 and Apple silicon, including the Linux Pixi fallback. | Record actual system-package installation, compiler/Pixi bootstrap, core/extras, rerun and a real Qt window on each system. Command simulations and a local Linux build already pass. |
 | 6 | **40c** — [Browser interface](docs/plans/40-web-browser.md#slices-if-chosen) | 40b shipped in 4.98.1 and 4.98.2. First part of 40c built on 2026-12-03 in `pymolish-wasm` (toolbar, Objects panel, menus, downloads; commit `5ba9a52`, pushed). Left, in the order of answer 152 A (2026-12-07): state controls under the object list, the Scenes panel, Sequence, then the menu bar and the other panels, one panel per commit; the toolbar keeps words; `png` without a size in the core, with the next wheel. Published 2026-12-04 with the 4.103.0 wheel (answers 142 A and 153 A). | Each panel works on the static page with the pinned wheel; `npm test` in `pymolish-wasm` passes. |
 | 7 | **41** — [Tasks: folding and structure preparation](docs/plans/41-tasks.md) | 41a in 4.99.0; 41b, 41d, 41e in 4.100.0; the engines found and listed in 4.101.0; 41c, the preparation core, in 4.102.0. Next 41f, the local alignment search (answer 149, 2026-12-07): the alignment list of Predict Structure... gets a local search beside the ColabFold server; it asks for the database folder, or shows the command that downloads the databases with the disk space they need, and remembers the folder. Building it needs MMseqs2 runnable in the session, which was refused on 2026-12-02. Then 41g advanced preparation, one part per release (absent residues and caps, site-specific protonation, ligand states inside a complex (free ligands shipped as step 42 in 4.103.0), metals and covalent ligands, whole-complex relaxation; each needs its own dependency choice). Engine and preparation trials on Windows and macOS are open. | Each selected slice passes its input, consent, result-preservation and real-backend checks; unsupported chemistry/platforms are explicit. No scientific engine or new dependency is added by the plan. |
+| 8 | **5e upload and trials** — [Debian and Ubuntu packages](docs/plans/05-builds-binaries.md#5e--packages-for-debian-and-ubuntu) | Both packages built in 4.106.0 and tried in containers only. The user registers a key, signs the Code of Conduct, creates `ppa:adekshlaq/pymolish` and uploads the source packages ([how](docs/install.md#publish-to-the-ppa)); the docs already name that PPA. The .deb of the Releases page appears with the first master CI run that has the "Pack .deb" step. | Launchpad builds the package for 26.04 and 26.10; `apt install pymolish` from the PPA and the .deb of the release each open a real window on a desktop. |
 | any time | **1b** — [Measured performance work](docs/plans/01-performance-gpu.md) | Profile surface triangulation and sticks/lines drawn as triangles on a quiet machine; driver comparisons also need Windows/macOS. | Each change has before/after measurements. |
 
 The remaining documentation, the Windows installer trial and the
@@ -139,10 +145,31 @@ or a managed-device policy will never block a build.
 
 ## Waiting for the user
 
-**No question is open** (2026-12-07). Answered questions are in
+**Question 156 is open** (2026-12-09), on the user's "consider publishing
+on conda" with the account `adrian-jasinski` at anaconda.org:
+
+- **156 — a conda package?** Checked that day: conda-forge has PySide6
+  6.12.1, PDBFixer 1.12 and OpenMM 8.6.1, the versions pymolish is
+  developed with, for Linux, Windows and macOS, and `pixi.toml` already
+  takes the native libraries from there. The channel `adrian-jasinski`
+  exists and is empty. conda-forge's `pymol-open-source` holds the same
+  Python modules, so the two cannot share an environment.
+  - **A (recommended):** a recipe in this repository, built with
+    rattler-build in the three CI jobs and uploaded to the channel
+    `adrian-jasinski` when master changes. Needs an API token of
+    anaconda.org as a repository secret, which only the user can make.
+    Install: `conda install -c adrian-jasinski -c conda-forge pymolish`.
+    One feature slice (5f).
+  - **B:** a conda-forge feedstock. Installs from conda-forge alone and
+    conda-forge builds it, but the recipe is reviewed first and every
+    release is a pull request there.
+  - **C:** no conda package; the wheels, bundles and Debian packages stay
+    the ways to install.
+
+Answered questions are in
 [PLAN-ANSWERS.md](PLAN-ANSWERS.md), newest first; the last were
-[149, 151 and 152](PLAN-ANSWERS.md#decisions-149-151-and-152) on
-2026-12-07. Question 138 (signing provider) is **deferred**, not open:
+[154 and 155](PLAN-ANSWERS.md#decisions-154-and-155) on
+2026-12-09. Question 138 (signing provider) is **deferred**, not open:
 it comes back when the user asks for signing
 ([5d](docs/plans/05-builds-binaries.md#choices-before-implementation)).
 
@@ -167,9 +194,21 @@ The following checks remain:
   `gh run rerun 47336539143 --failed` until that job gets a runner: the
   release job then uploads it and writes the checksums again. Until then
   "Download" on the landing page leads to a release without macOS.
+- Publish the PPA (order 8). Your Launchpad account `adekshlaq` has no
+  OpenPGP key, no signed Code of Conduct and no PPA (read from Launchpad
+  on 2026-12-09), and this machine has no key (`gpg --list-secret-keys`
+  is empty) and no `dput`. Do the five steps of
+  [Publish to the PPA](docs/install.md#publish-to-the-ppa) once, in your
+  browser and terminal; then the three commands there for `resolute` and
+  for `stonking`, or ask for them to be run. The password of the account
+  is not needed for an upload and was not read or used.
+- After the push below, download the .deb from the CI run or the release
+  and install it on a desktop of yours (`sudo apt install ./pymolish-<version>-amd64.deb`):
+  it was tried here only in an Ubuntu 26.04 container without a screen,
+  with a bundle of an old local build.
 - Branch `feature18` is not pushed (checked 2026-12-09): it holds the
-  plan commits, 4.104.0 and 4.105.0 on top of master's merge of pull
-  request 17. Push it and open a pull request, or merge it: master's CI
+  plan commits, 4.104.0, 4.105.0 and 4.106.0 on top of master's merge of
+  pull request 17. Push it and open a pull request, or merge it: master's CI
   and a release with them come only after that.
 - Look at the themes graphite and forest and at "wired cylinders" in the
   window: 4.105.0 was checked headless only (ray-traced pictures, which
