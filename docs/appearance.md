@@ -63,7 +63,8 @@ acid chains.
 
 S > cartoon and S > ball and stick have a second level: a click on the row
 shows the representation, and the menu that opens beside it has the cartoon
-styles (default, wire, spring) or the ball size and bond thickness.
+styles (default, cylinders, wired cartoon, wired cylinders, spring) or the
+ball size and bond thickness.
 
 ## Pick a preset
 
@@ -107,7 +108,7 @@ preset.from_menu("pub_solv", "1oky")
 
 ## Recipe: cartoon
 
-Presets > cartoon has eight rows. All of them draw ligands as ball and
+Presets > cartoon has ten rows. All of them draw ligands as ball and
 stick.
 
 | Row | Draws | Typed name |
@@ -116,12 +117,17 @@ stick.
 | publication | The same with smooth loops and fancy helices | `pub_solv` |
 | technical | Cartoon, all atoms as lines, polar contacts as dashes | `technical` |
 | b factor putty | A tube that is thicker where the B factor is higher | `b_factor_putty` |
-| wire | The cartoon as a wire mesh | `wire` |
-| spring | One thick round tube; a helix becomes a spring | `spring` |
 | cylinders | publication with helices as cylinders | `cylinders` |
-| contour cartoon | Cartoon inside a faint surface, with outlines | `illustration` |
+| wired cartoon | The cartoon as a wire mesh | `wire` |
+| wired cylinders | The wire mesh with helices as cylinders | `wired_cylinders` |
+| spring | One thick round tube; a helix becomes a spring | `spring` |
+| contour cartoon | Cartoon in flat colors with outlines | `contour_cartoon` |
+| contour cartoon with surface | The same inside a faint surface | `illustration` |
 
-By hand: S > cartoon, or S > cartoon > wire / spring for the two styles.
+By hand: S > cartoon, or S > cartoon > cylinders / wired cartoon / wired
+cylinders / spring for the styles. Each style says all of it: wired cartoon
+after cylinders has no cylinders, and default has neither wire nor
+cylinders.
 
 ```
 as cartoon, polymer
@@ -129,8 +135,8 @@ show ball_and_stick, organic
 ```
 
 technical measures polar contacts into an object named `1oky_pol_conts`;
-the next preset deletes it. contour cartoon also switches the light to
-flat, and the next preset switches it back.
+the next preset deletes it. Both contour cartoon rows also switch the light
+to flat, and the next preset switches it back.
 
 ## Recipe: ball and stick
 
@@ -459,11 +465,12 @@ figure, comic and sketch; and labels, which get no outline.*
 ## Apply a theme
 
 1. Open **Presets** > theme (colors and background).
-2. Pick clay, blue, sage, mint or night.
+2. Pick clay, blue, sage, mint, night, graphite or forest.
 
 The protein of the objects that are switched on gets one soft color, the
 carbons of the ligands one that stands out, and the scene a two-color
-background that goes with them. night is dark, the other four are light. A
+background that goes with them. night (blue), graphite (grey) and forest
+(green) are dark, the other four are light. A
 theme sets colors and background and nothing else, so it combines with any
 preset and any light. It overwrites the colors you gave the chains.
 

@@ -620,8 +620,10 @@ def cartoon_transparency(value, selection='*', _self=cmd):
 def cartoon_style(style, selection='*', _self=cmd):
     '''
     The cartoon rows of the show menu: shows the cartoon of the selection
-    as "default", as "wire" (a wire mesh) or as "spring" (one thick round
-    tube along the backbone, so that a helix is a spring).
+    as "default", with the helices as "cylinders", as a wire mesh of
+    either ("wired cartoon", "wired cylinders") or as "spring" (one thick
+    round tube along the backbone, so that a helix is a spring). Every
+    style says all of it: none keeps the wire or the cylinders of the last.
     '''
     names = ' '.join(_self.get_object_list(selection) or ())
     if not names:
@@ -629,7 +631,8 @@ def cartoon_style(style, selection='*', _self=cmd):
     _self.cartoon('tube' if style == 'spring' else 'auto', selection)
     # global, the cartoon builder reads no other level: line strips
     # instead of triangle strips
-    _self.set('cartoon_debug', 3 if style == 'wire' else 0)
+    _self.set('cartoon_debug', 3 if 'wire' in style else 0)
+    _self.set('cartoon_cylindrical_helices', int('cylinders' in style), names)
     if style == 'spring':
         _self.set('cartoon_tube_radius', 0.8, names)
     else:
@@ -720,7 +723,7 @@ def glow(on, _self=cmd):
     _self.set('glow', int(on))
 
 
-def wire(selection='*', _self=cmd):
+def wire(selection='*', style='wired cartoon', _self=cmd):
     '''
     Cartoon as a wire mesh, and ligand sticks.
     '''
@@ -728,10 +731,17 @@ def wire(selection='*', _self=cmd):
 
     _self.color('atomic', '?%s & %s' % (s, by_element))
 
-    cartoon_style('wire', 'polymer & ?' + s, _self=_self)
+    cartoon_style(style, 'polymer & ?' + s, _self=_self)
     _show_hetero(s, _self)
 
     _self.delete(s)
+
+
+def wired_cylinders(selection='*', _self=cmd):
+    '''
+    "wire" with the helices as cylinders.
+    '''
+    wire(selection, 'wired cylinders', _self=_self)
 
 
 def spring(selection='*', _self=cmd):
@@ -747,7 +757,7 @@ def spring(selection='*', _self=cmd):
     _self.delete(s)
 
 
-def illustration(selection='*', _self=cmd):
+def illustration(selection='*', surface=1, _self=cmd):
     '''
     Cartoon inside a faint surface, and the look "flat": ray traced, a
     colored line drawing like the pictures of proteinbase.
@@ -756,15 +766,23 @@ def illustration(selection='*', _self=cmd):
 
     _self.show('cartoon', 'polymer & ?' + s)
     _show_hetero(s, _self)
-    _self.show('surface', 'polymer & ?' + s)
-    _surface_like_carbons('?' + s, _self)
-    _self.set('transparency', 0.85, s)
-    _self.set('ambient_occlusion_mode', 0, selection)
+    if surface:
+        _self.show('surface', 'polymer & ?' + s)
+        _surface_like_carbons('?' + s, _self)
+        _self.set('transparency', 0.85, s)
+        _self.set('ambient_occlusion_mode', 0, selection)
     look('flat', _self=_self) # the picture is its outline
     global _lit_by_preset
     _lit_by_preset = True
 
     _self.delete(s)
+
+
+def contour_cartoon(selection='*', _self=cmd):
+    '''
+    "illustration" without the surface: the cartoon in outlines.
+    '''
+    illustration(selection, 0, _self=_self)
 
 
 def surface(selection='*', material='clay', _self=cmd):
@@ -905,6 +923,8 @@ THEMES = {  # name: (protein, ligand carbons, background top, bottom)
     'sage': ('0xA9C4B0', '0x4F7C8A', '0xF6F6F1', '0xE4E8E0'),
     'mint': ('0xA8D5BA', '0x2F6F5E', '0xF4FBF7', '0xE3F2EA'),
     'night': ('0x7FA6E8', '0xF0A050', '0x1B2338', '0x0D1220'),
+    'graphite': ('0xC9CDD2', '0xF2B84B', '0x4A4D52', '0x1C1D20'),
+    'forest': ('0xB7E0A5', '0xF2C14E', '0x1F4A33', '0x0B2014'),
 }
 
 

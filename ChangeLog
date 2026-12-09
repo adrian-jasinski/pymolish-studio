@@ -2,6 +2,28 @@
 CHANGE LOG
 =========================================================================
 
+2026-12-09 pymolish-studio
+
+	* 4.105.0
+
+	* Presets and Show: wired cylinders, contour cartoon without
+	  surface, two dark themes
+	  - S > cartoon has five styles: default, cylinders, wired
+	    cartoon (was "wire"), wired cylinders and spring. Each
+	    one sets both the wire and the cylinders, so "wired
+	    cartoon" after the preset cylinders no longer keeps the
+	    cylinders, and "default" has neither.
+	    `preset.cartoon_style` takes these names; "wire" still
+	    works.
+	  - Presets > cartoon: "wire" is called "wired cartoon"; new
+	    row "wired cylinders" (`preset.wired_cylinders`).
+	  - Presets > cartoon > contour cartoon now draws no surface
+	    (`preset.contour_cartoon`); the row "contour cartoon
+	    with surface" is what it was (`preset.illustration`).
+	  - Presets > theme: graphite (grey protein on a dark grey
+	    gradient) and forest (light green protein on a dark
+	    green gradient).
+
 2026-12-07 pymolish-studio
 
 	* 4.104.0
