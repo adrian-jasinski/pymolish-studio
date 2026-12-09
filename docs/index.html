@@ -101,10 +101,6 @@ nav .links a:hover { color: var(--text); text-decoration: none; }
 .strip img { height: 100%; width: auto; max-width: 600px; object-fit: contain; }
 .strip > button.wide { height: auto; align-self: center; }
 .strip > .wide img { height: auto; width: 720px; max-width: 100%; }
-.play::after {
-  content: "▶"; position: absolute; inset: 0; display: grid; place-items: center;
-  font-size: 44px; color: #fff; text-shadow: 0 2px 16px #000; background: rgb(0 0 0 / 0.25);
-}
 .swatches { display: grid; gap: 8px; padding: 18px; background: #05070a; border-radius: 10px; border: 1px solid var(--line); }
 .pal { display: grid; grid-template-columns: 92px repeat(10, 1fr); gap: 4px; align-items: center; font-size: 13px; color: var(--muted); }
 .pal b { font-weight: 500; }
@@ -148,7 +144,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 14px; 
 /* lightbox */
 dialog { padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 94vh; color: var(--text); }
 dialog::backdrop { background: rgb(0 0 0 / 0.88); }
-dialog img, dialog video { max-width: 96vw; max-height: 86vh; border-radius: 8px; }
+dialog img { max-width: 96vw; max-height: 86vh; border-radius: 8px; }
 dialog figure { margin: 0; }
 dialog figcaption { text-align: center; padding: 10px; color: #cfd6e3; }
 dialog .close { position: fixed; top: 14px; right: 20px; font-size: 32px; line-height: 1; color: #fff; }
@@ -203,7 +199,7 @@ dialog .close { position: fixed; top: 14px; right: 20px; font-size: 32px; line-h
 <section id="features">
   <div class="wrap">
     <h2>What's new</h2>
-    <p class="muted">Click any picture to enlarge it, or ▶ to watch the clip.</p>
+    <p class="muted">Click any picture to enlarge it.</p>
 
     <article class="feature">
       <div>
@@ -215,7 +211,6 @@ dialog .close { position: fixed; top: 14px; right: 20px; font-size: 32px; line-h
       </div>
       <div class="strip">
         <button data-full="img/ligand-2d-pocket.png"><img loading="lazy" src="img/ligand-2d-pocket.png" width="1920" height="1200" alt="Ligand 2D panel beside the pocket in 3D"></button>
-        <button class="play" data-video="media/ligand.mp4" data-cap="Next ligand, its 2D drawing, a click on a residue"><img loading="lazy" src="img/demo-ligand.jpg" width="1280" height="800" alt="Clip: ligand navigation and 2D"></button>
         <button data-full="img/ligand-next.png"><img loading="lazy" src="img/ligand-next.png" width="1012" height="813" alt="The pocket after Next Ligand with Contacts"></button>
         <button data-full="img/ligand-2d.png"><img loading="lazy" src="img/ligand-2d.png" width="572" height="618" alt="A ligand and its contacts drawn in 2D"></button>
       </div>
@@ -231,7 +226,6 @@ dialog .close { position: fixed; top: 14px; right: 20px; font-size: 32px; line-h
       </div>
       <div class="strip">
         <button data-full="img/sequence-alignment.png"><img loading="lazy" src="img/sequence-alignment.png" width="1860" height="593" alt="The alignment window colored by percent identity"></button>
-        <button class="play" data-video="media/sequence.mp4" data-cap="Add chains, align, color by identity, fit structures"><img loading="lazy" src="img/demo-sequence.jpg" width="1280" height="800" alt="Clip: sequence alignment"></button>
         <button data-full="img/sequence-fit.png"><img loading="lazy" src="img/sequence-fit.png" width="1920" height="1200" alt="Three structures fitted, the alignment under the viewport"></button>
         <button data-full="img/sequence-tab.png"><img loading="lazy" src="img/sequence-tab.png" width="1920" height="1200" alt="The Sequence tab with a selected range"></button>
       </div>
@@ -247,7 +241,6 @@ dialog .close { position: fixed; top: 14px; right: 20px; font-size: 32px; line-h
       </div>
       <div class="strip">
         <button data-full="img/appearance-presets.png"><img loading="lazy" src="img/appearance-presets.png" width="1080" height="870" alt="The Presets menu with the surface looks"></button>
-        <button class="play" data-video="media/appearance.mp4" data-cap="Glossy surface, transparency, studio light, undo"><img loading="lazy" src="img/demo-appearance.jpg" width="1280" height="800" alt="Clip: presets"></button>
         <button data-full="img/surface-looks.jpg"><img loading="lazy" src="img/surface-looks.jpg" width="1600" height="680" alt="Surface looks on white and on black"></button>
         <button data-full="img/viewport-outline.jpg"><img loading="lazy" src="img/viewport-outline.jpg" width="1680" height="636" alt="Lights with outlines: figure, comic, sketch"></button>
         <button data-full="img/glow-experiment.jpg"><img loading="lazy" src="img/glow-experiment.jpg" width="1440" height="1014" alt="Glow on spheres, springs and glass"></button>
@@ -317,7 +310,6 @@ dialog .close { position: fixed; top: 14px; right: 20px; font-size: 32px; line-h
       </div>
       <div class="strip">
         <button data-full="img/timeline.png"><img loading="lazy" src="img/timeline.png" width="2205" height="1200" alt="The Timeline with three shots"></button>
-        <button class="play" data-video="media/movie.mp4" data-cap="Scenes, a tour, a 360° turn, play, export"><img loading="lazy" src="img/demo-movie.jpg" width="1280" height="689" alt="Clip: building a movie"></button>
         <button data-full="img/scenes-panel.png"><img loading="lazy" src="img/scenes-panel.png" width="1650" height="840" alt="The Scenes panel with two scenes"></button>
       </div>
     </article>
@@ -479,13 +471,11 @@ const box = document.getElementById("lightbox");
 const body = box.querySelector(".body"), cap = box.querySelector("figcaption");
 
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-full], [data-video]");
+  const t = e.target.closest("[data-full]");
   if (!t) return;
-  const video = !!t.dataset.video;
-  const el = document.createElement(video ? "video" : "img");
-  el.src = t.dataset.video || t.dataset.full;
-  if (video) Object.assign(el, { controls: true, autoplay: true, playsInline: true });
-  else el.alt = t.querySelector("img").alt;
+  const el = document.createElement("img");
+  el.src = t.dataset.full;
+  el.alt = t.querySelector("img").alt;
   body.replaceChildren(el);
   cap.textContent = t.dataset.cap || t.querySelector("img").alt;
   box.showModal();
@@ -493,7 +483,7 @@ document.addEventListener("click", (e) => {
 box.addEventListener("click", (e) => {
   if (e.target === box || e.target.closest(".close")) box.close();
 });
-box.addEventListener("close", () => body.replaceChildren()); // stops a clip
+box.addEventListener("close", () => body.replaceChildren());
 
 // each row of filter buttons filters the grid right after it
 for (const chips of document.querySelectorAll(".chips"))

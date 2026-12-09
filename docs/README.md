@@ -30,7 +30,7 @@ the link above: about ten minutes, no typing needed.
       <a href="ligands.md"><img src="img/ligand-2d-pocket.png" alt="A ligand interaction diagram beside its binding pocket in 3D"></a><br>
       <a href="ligands.md"><b>Ligands &amp; binding sites</b></a><br>
       Navigate pockets and link contacts in 2D and 3D.<br>
-      <a href="media/ligand.mp4">Watch the walkthrough →</a>
+      <a href="ligands.md#see-the-ligand-and-its-contacts-in-2d">The ligand as a 2D diagram →</a>
     </td>
   </tr>
   <tr>

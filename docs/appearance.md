@@ -298,11 +298,6 @@ settings (and the one for sticks) for the whole scene.
 
 *Rendered with Ray. Top: opaque (0%), 25%. Bottom: 50%, 75%.*
 
-[![The window after Presets > surface > glossy, with a play mark](img/demo-appearance.jpg)](media/appearance.mp4)
-
-*Clip, 25 seconds, no sound: Presets > surface > glossy, then transparency > surface > 50%, light > studio, and Undo twice. The steps are written out on this page.
-[Open or download the clip](media/appearance.mp4).*
-
 ## Color atoms and chains
 
 1. Click **C** on the row of the object (or right-click the row > Color).

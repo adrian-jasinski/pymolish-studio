@@ -18,7 +18,7 @@ picture of its own and the rest stays.
 | Profile | none of the user's: started with `-k` (no pymolrc, no plugins) and `XDG_CONFIG_HOME` on an empty folder |
 | Colors | Palette > Pastel and Background > Night in the pictures of the guides for ligands, sequences, scenes and tasks (`cap.dress()` picks the two toolbar rows), so that they look alike; `window.png` and the appearance clip keep the colors a structure opens with |
 | Structures | `1oky`, `4hhb`, `1ake`, `4ake` and `1zin`, fetched from the RCSB Protein Data Bank as mmCIF; the fragments `ala`, `gly` and `trp` of the program; aspirin, ibuprofen and caffeine typed as SMILES |
-| Other programs | MAFFT 7.505 for the alignment, RDKit 2026.09.2 for the three ligands, ffmpeg 6.1.1 for the clips, Pillow for the sheets of rendered pictures and the posters |
+| Other programs | MAFFT 7.505 for the alignment, RDKit 2026.09.2 for the three ligands, ffmpeg 6.1.1 for the clips, Pillow for the sheets of rendered pictures |
 
 Nothing was tried on Windows or macOS: a picture shows the window on the
 system above and does not say how it behaves elsewhere.
@@ -33,8 +33,7 @@ buttons, menus and cells), and saves what the widgets draw.
 export PYMOLISH_CAPTURE=/an/empty/folder      # gets work/ and out/
 XDG_CONFIG_HOME=$PYMOLISH_CAPTURE/cfg python docs/media/promo/hidden.py -qk $PWD/docs/media/capture/a_appearance.py
 pymolish -ckq $PWD/docs/media/capture/render.py
-docs/media/capture/encode.sh $PYMOLISH_CAPTURE/out/clip-appearance appearance.mp4
-python docs/media/capture/poster.py $PYMOLISH_CAPTURE/out/clip-appearance demo-appearance.jpg
+CRF=18 docs/media/capture/encode.sh $PYMOLISH_CAPTURE/out/clip-appearance /a/folder/outside/appearance.mp4 1920
 ```
 
 Run them from the top folder of the repository, with the Python that has
@@ -50,8 +49,11 @@ What is not a plain screenshot, and why:
 - **Menus and separate windows are laid on the window picture.** WSLg does
   not let a program grab the screen (the picture is black), so the window
   and each open menu, dialog or floating panel are grabbed as widgets and
-  put together at the place Qt shows them. A menu that reaches past the
-  window stands on a plain dark ground.
+  put together at the place Qt shows them. A menu that would reach past
+  the right or the lower edge of the window is drawn inside it, as the
+  edge of a screen does (since the clips of 2026-12-09); the menu of the C
+  button and its submenu in the first clip are placed by the script for
+  the same reason.
 - **The alignment window is placed by the script** under the viewport in
   `sequence-fit.png` and in the sequence clip. It is a window of its own,
   and where it stands on a screen is the user's choice.
@@ -60,8 +62,8 @@ What is not a plain screenshot, and why:
   the hover of that step went; the bar at the bottom names the step. They
   cover the lowest 30 points of the window.
 - **Clips show real time at a low frame rate.** One grab of the window
-  takes 0.12 to 0.27 s, so the clips have 3.7 to 6.7 pictures per second
-  (stored at 12 per second by repeating pictures). Nothing was cut or sped
+  takes more than a tenth of a second, so the clips have 6.6 to 8.0
+  pictures per second (stored at 12 per second by repeating pictures). Nothing was cut or sped
   up. They are not a measure of how fast the program is.
 - **Rendered pictures are marked as such** in their captions: they are
   ray-traced output of `render.py`, not pictures of the window.
@@ -84,10 +86,10 @@ What is not a plain screenshot, and why:
 | `img/scenes-panel.png` | Scenes and movies | `e_movie.py` | Scenes > Add; ligand_next; Add. Cut to the left part | 1650 x 840, 402 KB |
 | `img/timeline.png` | README, Scenes and movies, docs home | `e_movie.py` | After the clip: Tour > Every scene, Add > Turn 360°, the turn dragged to 4 s | 2205 x 1200, 666 KB |
 | `img/chat-setup.png` | Assistant | `f_chat.py` | The Chat tab, no key in the environment, no sign-in. Cut to the tab | 1920 x 282, 36 KB |
-| `img/window-look.png` | README, Getting started | `g_tasks.py` | 4hhb; Presets > cartoon > contour cartoon; Palette > Pastel; Background > Night; the call of C > by chain > by chain (elem C); orient | 1920 x 1200, 213 KB |
+| `img/window-look.png` | README, Getting started | `g_tasks.py` | After the first clip: File > Get PDB... > 4hhb; Presets > cartoon > contour cartoon; Palette > Pastel; C > by chain > by chain(elem C) in the row of 4hhb; Background > Night; orient | 1920 x 1200, 228 KB |
 | `img/tasks-prepare-structure.png` | README, Editing and analysis, docs home | `g_tasks.py` | 1oky; Tasks > Prepare Structure...; the Tasks window alone | 1056 x 1020, 196 KB |
 | `img/tasks-prepare-ligands.png` | Editing and analysis | `g_tasks.py` | Tasks > Prepare Ligands...; three lines typed into Ligands; the Tasks window alone | 1056 x 1020, 106 KB |
-| `img/tasks-ligands-result.png` | README, Editing and analysis, docs home | `g_tasks.py` | Then Prepare, and the window 15 s later with the Tasks window closed; the light is still the one of contour cartoon | 1920 x 1200, 137 KB |
+| `img/tasks-ligands-result.png` | README, Editing and analysis, docs home | `g_tasks.py` | After the last clip: Prepare, the Tasks window closed, caffeine and ibuprofen switched off by a click on their rows; the light is still the one of contour cartoon | 1920 x 1200, 162 KB |
 
 Three pictures are over the 500 KB aimed for (`ligand-2d-pocket.png`,
 `sequence-tab.png` and `timeline.png`): scaling them down made the files
@@ -118,24 +120,36 @@ palettes of 4.90.0 and are the same (`palette-neon.png` came with 4.95.0).
 
 ## Clips
 
-MP4 (H.264, no sound), opened from a poster picture in the guide; under
-each poster is a link to the file. The poster is the frame at 60 % of the
-clip with a play mark drawn on it (`capture/poster.py`). The appearance
-and movie clips are a little wider than the window, because a menu reaches
-past it.
+The clips are not in the repository. Until 2026-12-09 four MP4 files lay
+in `docs/media/`, each opened from a poster picture in its guide; on
+GitHub they did not show, so the files, the posters and the links were
+taken out. The six clips below were made on 2026-12-09 into a folder
+outside the repository, to be put on YouTube. The guides get the links
+when the clips are there (order 3 of [PLAN.md](../../PLAN.md)); until then
+each guide has the picture and the written steps.
 
-| File | Used in | Script | What it shows | Length, size |
+MP4 (H.264, no sound, 12 pictures per second), encoded with `CRF=18`.
+The steps are named in the caption bar of each clip.
+
+| File | For the guide | Script | What it shows | Length, size |
 | --- | --- | --- | --- | --- |
-| `appearance.mp4`, poster `img/demo-appearance.jpg` | Appearance | `a_appearance.py` | Presets > surface > glossy; transparency > surface > 50%; light > studio; Undo twice | 21 s, 1280 x 788, 368 KB; poster 109 KB |
-| `ligand.mp4`, poster `img/demo-ligand.jpg` | Ligands | `b_ligand.py` | Display > Zoom > Next Ligand with Contacts; the 2D button; a click on GLU 166; Show in 3D | 19 s, 1280 x 800, 382 KB; poster 158 KB |
-| `sequence.mp4`, poster `img/demo-sequence.jpg` | Sequences | `c_sequence.py` | The Sequence alignment button; Add chains… with `chain A`; Align sequences; Percent identity; a drag over cells; Fit structures; Undo | 31 s, 1280 x 800, 510 KB; poster 169 KB |
-| `movie.mp4`, poster `img/demo-movie.jpg` | Scenes and movies | `e_movie.py` | A click on each of two scenes; the Movie button under the object list; Tour > Every scene; Add > Turn 360°; the right end of the turn dragged from 8 to 4 s; Play; the Export menu | 30 s, 1600 x 882, 832 KB; poster 118 KB |
+| `pymolish-1-first-look.mp4` | README, Getting started | `g_tasks.py` | File > Get PDB... > 4hhb > Download; Presets > cartoon > contour cartoon; Palette > Pastel; C > by chain > by chain(elem C); Background > Night; the molecule turned once around | 28 s, 1920 x 1200, 2748 KB |
+| `pymolish-2-appearance.mp4` | Appearance | `a_appearance.py` | Presets > surface > glossy; transparency > surface > 50%; light > studio; Undo twice | 21 s, 1920 x 1200, 900 KB |
+| `pymolish-3-ligand.mp4` | Ligands | `b_ligand.py` | Display > Zoom > Next Ligand with Contacts; the 2D button; a click on GLU 166; Show in 3D | 19 s, 1920 x 1200, 1034 KB |
+| `pymolish-4-sequence.mp4` | Sequences | `c_sequence.py` | The Sequence alignment button; Add chains… with `chain A`; Align sequences; Percent identity; a drag over cells; Fit structures; Undo | 31 s, 1920 x 1200, 1323 KB |
+| `pymolish-5-movie.mp4` | Scenes and movies | `e_movie.py` | A click on each of two scenes; the Movie button under the object list; Tour > Every scene; Add > Turn 360°; the right end of the turn dragged from 8 to 4 s; Play; the Export menu | 31 s, 2206 x 1200, 2591 KB |
+| `pymolish-6-ligands-from-smiles.mp4` | Editing and analysis | `g_tasks.py` | Tasks > Prepare Ligands...; aspirin, ibuprofen and caffeine typed as SMILES with a name; Prepare; the page Runs; the Tasks window closed; clicks on the rows of the three molecules switch them off and on | 28 s, 1920 x 1200, 781 KB |
 
-Checked: each file decodes from start to end with ffmpeg, and the poster
-of each (one frame) was looked at. The other frames were not looked at one
-by one. Not checked: how the page of the repository on
-GitHub plays an MP4 from such a link; that needs the branch to be pushed.
-If it only offers the file, the link under the poster is the way to it.
+Checked: each file decodes from start to end with ffmpeg. Of each of the
+two new clips (1 and 6) twelve frames spread over the clip were looked
+at; of clips 2 and 5 the frames with the menus that were moved into the
+window; of clips 3 and 4 one frame. The other frames were not looked at
+one by one, and no clip was watched in a player. In clip 5 the Add and
+Export menus, moved up into the window, cover the button they were
+opened from.
+
+`capture/poster.py` makes a picture with a play mark from the frames of a
+clip: the picture that opens the clip on YouTube from a guide.
 
 There is no clip of the Chat tab. It waits for a recorded conversation
 with a real provider; the picture `img/chat-setup.png` shows the set-up
@@ -145,7 +159,7 @@ row only.
 
 `docs/index.html` is the project page, served by GitHub Pages from the
 folder `docs/` of `master` (`.nojekyll`: the files as they are, no
-Jekyll). It shows the pictures and clips above, and these:
+Jekyll). It shows the pictures above, and these:
 
 | File | What | Made with |
 | --- | --- | --- |

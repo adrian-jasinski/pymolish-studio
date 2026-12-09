@@ -196,11 +196,6 @@ says how many shots, how long and how many frames the movie has.
 *Here the movie has three shots: scene 001, scene 002 and a turn that was
 dragged from 8 to 4 seconds.*
 
-[![The Timeline with three shots, with a play mark](img/demo-movie.jpg)](media/movie.mp4)
-
-*Clip, 31 seconds, no sound: a click on each scene, the Movie button, Tour > Every scene, Add > Turn 360°, a drag of the right end of the turn, Play, and the Export menu. The steps are written out on this page.
-[Open or download the clip](media/movie.mp4).*
-
 ## The kinds of shots
 
 | **Add** menu | What the shot does | Seconds at first |
