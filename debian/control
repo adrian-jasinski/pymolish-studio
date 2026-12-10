@@ -1,0 +1,44 @@
+Source: pymolish
+Section: science
+Priority: optional
+Maintainer: Adrian Jasinski <jasinski.adrian@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               dh-sequence-python3,
+               dh-sequence-numpy3,
+               pybuild-plugin-pyproject,
+               python3-dev,
+               python3-numpy (>= 1:2.0),
+               python3-setuptools (>= 77.0.3),
+               cmake,
+               libfreetype-dev,
+               libglew-dev,
+               libglm-dev,
+               libmsgpack-cxx-dev,
+               libnetcdf-dev,
+               libpng-dev,
+               nlohmann-json3-dev
+Standards-Version: 4.7.2
+Homepage: https://github.com/adrian-jasinski/pymolish-studio
+Rules-Requires-Root: no
+
+Package: pymolish
+Architecture: any
+Depends: ${misc:Depends},
+         ${python3:Depends},
+         ${shlibs:Depends},
+         python3-pyside6.qtcore (>= 6.10),
+         python3-pyside6.qtgui,
+         python3-pyside6.qtopenglwidgets,
+         python3-pyside6.qtuitools,
+         python3-pyside6.qtwidgets
+Recommends: python3-rdkit, python3-pdbfixer, libopenmm-plugins
+Conflicts: python3-pymol
+Description: molecular viewer, an independent fork of Open-Source PyMOL
+ pymolish-studio shows proteins, small molecules, density, surfaces and
+ trajectories, with molecular editing, ray tracing and movies.
+ .
+ Contains PyMOL(TM) source code. It is an independent fork of Open-Source
+ PyMOL, not a Schrodinger product. PyMOL is a trademark of Schrodinger, LLC.
+ .
+ It provides the Python modules pymol, chempy and pmg_qt, so it cannot be
+ installed together with the pymol package of the distribution.

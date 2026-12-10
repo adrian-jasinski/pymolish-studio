@@ -37,6 +37,7 @@ POCKET = (
     -20.0,
 )
 BLACK, WHITE, DARK = "0x000000", "0xffffff", "0x111620"
+NIGHT = ("0x000000", "0x1B2A49")  # top, bottom: the row Night of the Background button
 
 # id: (pdb, preset row, palette, background, light, glow, theme, floor)
 # preset row: a from_menu name, or ("surface", material)
@@ -64,6 +65,10 @@ RECIPES = {
     "groel-mirror-chimerax":             ("1aon", ("surface", "glossy"), "chimerax", WHITE, None, 0, None, "mirror"),
     "hemoglobin-figure-colorblind-glow": ("4hhb", "pub_solv", "colorblind", WHITE, "figure", 1, None, None),
     "hemoglobin-sketch":                 ("4hhb", "pretty_solv", "deep", WHITE, "sketch", 0, None, None),
+    # the three pictures at the top of README.md: one background, Background > Night
+    "hemoglobin-contour-night":          ("4hhb", "contour_cartoon", "pastel", NIGHT, None, 0, None, None),
+    "insulin-balls-in-glass-night":      ("4ins", "balls_in_glass", "pastel", NIGHT, None, 0, None, None),
+    "nucleosome-neon-glow-night":        ("1kx5", "pretty_solv", "neon", NIGHT, None, 1, None, None),
 }
 
 # One picture per row of the Presets menu: hemoglobin in the pastel palette
@@ -150,6 +155,11 @@ def render(name, out, size, pdb, row, palette, bg, light, glow, theme, floor):
     # it leaves the other atoms' patches in the old color
     if theme:
         preset.theme(theme, pdb, _self=cmd)
+    elif isinstance(bg, tuple):
+        cmd.set("bg_rgb", bg[0])
+        cmd.set("bg_rgb_top", bg[0])
+        cmd.set("bg_rgb_bottom", bg[1])
+        cmd.set("bg_gradient", 1)
     else:
         cmd.set("bg_rgb", bg)
     if isinstance(row, tuple):
@@ -171,8 +181,8 @@ def render(name, out, size, pdb, row, palette, bg, light, glow, theme, floor):
     else:  # the nucleosome by its DNA: the histone tails reach far out
         fit(
             pdb + (" and polymer.nucleic" if pdb == "1kx5" else ""),
-            1.5 if floor else 1.06,
-        )  # room for the floor the tilt shows
+            1.5 if floor else 1.25 if pdb == "4ins" else 1.06,
+        )  # room for the floor the tilt shows, or for the glass around insulin
     if floor:
         cmd.stage(floor)
     png = out + name + ".png"

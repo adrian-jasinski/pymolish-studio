@@ -234,6 +234,10 @@ def test_nonstandard_and_heterogens():
 
 
 @needs_pdbfixer
+@pytest.mark.skipif(
+    pdbfixer and not hasattr(pdbfixer.PDBFixer, "_downloadCCDDefinition"),
+    reason="this PDBFixer fetches no ligand definitions (1.9 of Ubuntu 26.04)",
+)
 def test_ligand_without_ideal_coordinates():
     # the definition of PID at files.rcsb.org looks like this
     cif = (

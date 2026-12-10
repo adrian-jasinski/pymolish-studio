@@ -14,7 +14,7 @@ much as adding it.
 
 ## Make the change
 
-1. Build an editable install: [Install from source](docs/install.md#working-on-the-code).
+1. Build an editable install: [Install from source](docs/build.md#working-on-the-code).
 2. Keep the change small: one topic per pull request.
 3. Leave a test behind for anything that is not trivial, in `testing/tests/`
    (Python) or `layerCTest/` (C++).

@@ -20,7 +20,7 @@ the worker thread. ASan and UBSan clean, headless and in the real window.
 **Question 129 answered 2026-11-26: A, recommended.** "Solid" stays the
 default after the worker; "Solid (grid)" remains optional. No code or
 version change follows from this decision; the timings above are the
-measurements from 4.89.0. See [the decision](../../PLAN-DONE.md#decisions-128-and-129).
+measurements from 4.89.0. See [the decision](../../PLAN-ANSWERS.md#decisions-128-and-129).
 
 [Roadmap](../../PLAN.md) · 1a done, 1b in progress; timings are in the Status sections and the ChangeLog; comparison with upstream PyMOL 3 in [docs/benchmark.md](../benchmark.md)
 

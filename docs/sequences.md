@@ -262,11 +262,6 @@ number.
 
 ![4ake and 1zin fitted onto 1ake in the viewport, the alignment window under it](img/sequence-fit.png)
 
-[![The alignment window under the fitted structures, with a play mark](img/demo-sequence.jpg)](media/sequence.mp4)
-
-*Clip, 31 seconds, no sound: the Sequence alignment button, Add chains… with chain A, Align sequences, Percent identity, a drag over cells, Fit structures, Undo. The steps are written out on this page.
-[Open or download the clip](media/sequence.mp4).*
-
 What to know before you fit:
 
 - A fit changes coordinates. It moves the whole object: every chain, the

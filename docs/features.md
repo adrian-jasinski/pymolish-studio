@@ -1,6 +1,6 @@
 # What is different
 
-[Docs home](README.md) · Checked with version 4.90.0.
+[Docs home](README.md) · Checked with version 4.90.0; updated for 4.106.0.
 
 This page is for people who know Open-Source PyMOL(TM) and want to know what
 pymolish-studio changed. New to both? Start with
@@ -25,9 +25,11 @@ features are removed. The history, version by version, is in the
 | Size | The percent button in the toolbar sets the size of text and controls, 50 to 300 %; it starts at 150 %. Under WSL a change waits for the next start. A−, A+ and Reset set the text size of each bottom tab on its own. | [Troubleshooting](troubleshooting.md#the-window) |
 | Objects panel | Objects, selections and groups as rows with the A, S, H, L and C menus. Rows are filtered, renamed (F2), deleted (Delete) and moved (right-button drag, or Alt with the arrow keys). | [Structures](structures.md) |
 | Selecting | A toolbar button for what a click selects, and buttons that select the protein, the ligands, the water and more. | [Structures](structures.md) |
-| Presets | A toolbar menu in groups: cartoon, atoms and bonds, surface, binding; transparency; light, theme and floor for the whole scene. Presets keep the colors. Undo takes a preset back. | [Appearance](appearance.md) |
+| Presets | A toolbar menu in groups: cartoon, atoms and bonds, surface, binding; transparency; light, theme and floor for the whole scene. Presets keep the colors. | [Appearance](appearance.md) |
 | Palettes and background | Toolbar buttons for the colors of objects and chains (eleven palettes and your own) and for the background. | [Appearance](appearance.md) |
 | Menus | Right-click menus open at the pointer as normal menus. The A menu is shorter; less used rows are under "more". | |
+| Undo | Undo and Redo buttons (Ctrl-Z, Ctrl-Y) for the last twenty steps: menu rows, typed lines, deleted objects, moved atoms. | [Appearance](appearance.md#undo-a-preset-and-start-over) |
+| Tasks | A Tasks button and window for longer jobs: predict a structure, repair one, make 3D ligands from a list. Each run keeps its report. | [Structures](structures.md#predict-a-structure) |
 | States | A strip under the object list (first, previous, play, next, last, jump, speed) when there is more than one state or movie frame. | [Scenes and movies](scenes-movies.md) |
 
 ## New things to do
@@ -42,7 +44,9 @@ features are removed. The history, version by version, is in the
 | Property table | Objects as rows, properties as columns; import from CSV or Excel, stars, Follow. | [Property table](properties.md) |
 | Scenes and Timeline | A Scenes panel with pictures; a movie as a list of shots with tours, fades and export. | [Scenes and movies](scenes-movies.md) |
 | Many structures | Load a folder, export many objects, fetch by UniProt accession, predicted structures, commands for groups. | [Structures](structures.md) |
-| Clean and repair | Remove waters, ions, ligands or crystallization additives; optimize a ligand (rdkit); fix and relax a protein (PDBFixer, OpenMM). | [Editing and analysis](editing-analysis.md) |
+| Clean and repair | Remove waters, ions, ligands or crystallization additives; optimize a ligand; **Tasks > Prepare Structure...** lists what a structure lacks and repairs a copy. | [Editing and analysis](editing-analysis.md#prepare-a-structure) |
+| Ligands from a list | **Tasks > Prepare Ligands...**: names and SMILES, or an SDF file, become 3D structures with hydrogens, charge states and tautomers. | [Editing and analysis](editing-analysis.md#prepare-ligands) |
+| Predict a structure | **Tasks > Predict Structure...** runs Boltz-2, ESMFold or OpenFold 3 on this computer and loads the models with their confidence scores. | [Structures](structures.md#predict-a-structure) |
 | SMILES | Build a molecule from a SMILES. | [Editing and analysis](editing-analysis.md) |
 | Packed sessions | `.psex`: the content of a `.pse` in a fraction of the size. | [Saving](saving.md) |
 | AI assistant | A Chat tab that runs reviewed commands in the session, and a connector for agents on this computer. | [Assistant](assistant.md) |
@@ -67,14 +71,18 @@ both on Python 3.14, 2026-11-19. Method and all numbers:
 
 ## Getting it
 
-- **Ready-to-run bundles** for Linux, Windows and macOS (arm64) on the
-  [Releases page](https://github.com/adrian-jasinski/pymolish-studio/releases).
-  No Python needed. Unsigned preview builds (4.4.0, 4.5.1).
+- **Ready-to-run builds** on the
+  [Releases page](https://github.com/adrian-jasinski/pymolish-studio/releases):
+  an installer for Windows (4.97.0), a `.deb` for Ubuntu and Debian
+  (4.106.0), and folders to unpack for Linux and Windows. No Python
+  needed. They are not signed yet, so Windows warns at the first start:
+  [Install](install.md) shows what to click. No download for macOS at the
+  moment: [build it](install.md#macos).
 - **The program is called `pymolish`.** In Python it is still
   `import pymol`, so scripts keep working (4.5.5).
 - **Python 3.13 or newer** when you build it yourself (4.12.8; it was
   3.11 since 4.1.0):
-  [Install from source](install.md).
+  [Build from source](build.md).
 
 ## Removed
 

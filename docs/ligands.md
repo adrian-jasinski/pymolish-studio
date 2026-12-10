@@ -183,11 +183,6 @@ itself: click **Refresh** after opening it that way.
 
 ![The Ligand 2D panel beside the viewport: staurosporine with 16 residues, GLU 166 selected, Show in 3D ticked](img/ligand-2d-pocket.png)
 
-[![The Ligand 2D panel beside the pocket, with a play mark](img/demo-ligand.jpg)](media/ligand.mp4)
-
-*Clip, 19 seconds, no sound: Display > Zoom > Next Ligand with Contacts, the 2D button, a click on GLU 166 in the picture, Show in 3D. The steps are written out on this page.
-[Open or download the clip](media/ligand.mp4).*
-
 ### Read the picture
 
 A residue is drawn when one of its heavy atoms is within 4.0 Å of a

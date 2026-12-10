@@ -434,7 +434,8 @@ def testReferenceRecipes(request):
     cmd.bg_color('grey30')
     cmd.set('sphere_scale', 0.8, 'm')  # the user's sizes stay
     rows = dict(_menuRows(menu.presets(cmd, 'enabled')))
-    assert 'preset.from_menu("illustration"' in rows['cartoon > contour cartoon']
+    assert 'preset.from_menu("illustration"' in rows['cartoon > contour cartoon with surface']
+    assert 'preset.from_menu("contour_cartoon"' in rows['cartoon > contour cartoon']
     assert not [label for label in rows if 'illustration' in label]
     count = cmd.count_atoms
     n, lig, polymer = count('m & !solvent'), count('m & organic'), count('m & polymer')
@@ -496,8 +497,13 @@ def testWire():
     preset.wire('all')
     assert cmd.count_atoms('rep cartoon & guide') == cmd.count_atoms('guide')
     assert cmd.get_setting_int('cartoon_debug') == 3
+    assert cmd.get_setting_int('cartoon_cylindrical_helices', '1oky') == 0
+    preset.wired_cylinders('all')
+    assert cmd.get_setting_int('cartoon_debug') == 3
+    assert cmd.get_setting_int('cartoon_cylindrical_helices', '1oky') == 1
     preset.pretty('all')  # the next preset makes the cartoon solid again
     assert cmd.get_setting_int('cartoon_debug') == 0
+    assert cmd.get_setting_int('cartoon_cylindrical_helices', '1oky') == 0
 
 
 def testSpring():
@@ -526,6 +532,10 @@ def testIllustration(request):
     # it picks the look flat: true colors, outlines on transparent things
     assert cmd.get_setting_int('ray_trace_mode') == 1
     assert cmd.get_setting_float('ray_trace_trans_cutoff') == 1
+    preset.contour_cartoon('all')  # the same without the surface
+    assert cmd.count_atoms('rep surface') == 0
+    assert cmd.count_atoms('rep cartoon & guide') == cmd.count_atoms('guide')
+    assert cmd.get_setting_int('ray_trace_mode') == 1
     preset.look('default')
     assert cmd.get_setting_float('ray_trace_trans_cutoff') == pytest.approx(0.05, abs=5e-8)
 
@@ -626,7 +636,8 @@ def test_themes(request):
 
 LIGAND_PRESETS = (
     'technical', 'pretty', 'pretty_solv', 'publication', 'pub_solv',
-    'publication_green', 'glass', 'wire', 'spring', 'illustration',
+    'publication_green', 'glass', 'wire', 'wired_cylinders', 'spring',
+    'illustration', 'contour_cartoon',
     'ligands', 'ligand_sites', 'ligand_sites_hq', 'ligand_sites_trans',
     'ligand_sites_trans_hq', 'ligand_sites_mesh', 'ligand_sites_dots',
     'ligand_cartoon', 'classified', 'interaction', 'surface', 'bond_shell',

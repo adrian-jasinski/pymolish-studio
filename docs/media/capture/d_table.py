@@ -117,7 +117,7 @@ def _scenario():
             len(menus),
             [a.text() for a in menus[0].actions()] if menus else None,
         )
-        shot(OUT + "objects-panel.png", crop=(840, 62, 640, 560))
+        shot(OUT + "objects-panel.png", crop=(977, 62, 363, 560))
         for m in menus:
             m.close()
 

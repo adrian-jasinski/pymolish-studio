@@ -2,6 +2,58 @@
 CHANGE LOG
 =========================================================================
 
+2026-12-09 pymolish-studio
+
+	* 4.106.0
+
+	* Packages for Debian and Ubuntu
+	  - The Linux bundle also comes as a .deb on the Releases page
+	    (`pymolish-<version>-amd64.deb`): /opt/pymolish, the
+	    command `pymolish` and a menu entry. Made by
+	    `packaging/build_deb.sh` in the Linux CI job.
+	  - `debian/` is a source package for a Launchpad PPA, for
+	    Ubuntu 26.04 and newer: it uses the Python, numpy and
+	    PySide6 of the distribution and conflicts with its
+	    `python3-pymol`. `packaging/ppa.sh` writes the signed
+	    source package, `packaging/test_deb.sh` builds it in a
+	    clean container and runs the suite.
+
+2026-12-09 pymolish-studio
+
+	* 4.105.0
+
+	* Presets and Show: wired cylinders, contour cartoon without
+	  surface, two dark themes
+	  - S > cartoon has five styles: default, cylinders, wired
+	    cartoon (was "wire"), wired cylinders and spring. Each
+	    one sets both the wire and the cylinders, so "wired
+	    cartoon" after the preset cylinders no longer keeps the
+	    cylinders, and "default" has neither.
+	    `preset.cartoon_style` takes these names; "wire" still
+	    works.
+	  - Presets > cartoon: "wire" is called "wired cartoon"; new
+	    row "wired cylinders" (`preset.wired_cylinders`).
+	  - Presets > cartoon > contour cartoon now draws no surface
+	    (`preset.contour_cartoon`); the row "contour cartoon
+	    with surface" is what it was (`preset.illustration`).
+	  - Presets > theme: graphite (grey protein on a dark grey
+	    gradient) and forest (light green protein on a dark
+	    green gradient).
+
+2026-12-07 pymolish-studio
+
+	* 4.104.0
+
+	* Tasks: prepared ligands come as a group (plan 42b)
+	  - Prepare Ligands... no longer loads every structure into
+	    one object. The result is a new group (`ligands`, or the
+	    Name given) with one object per ligand, named after it;
+	    the charge states, tautomers, stereoisomers and conformers
+	    of a ligand are the states of its object. The first ligand
+	    is shown and the others are switched off, because all of
+	    them lie at the same place. Load on the Runs page does the
+	    same for an earlier run. ligands.sdf is unchanged.
+
 2026-12-03 pymolish-studio
 
 	* 4.103.0

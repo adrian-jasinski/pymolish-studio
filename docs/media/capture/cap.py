@@ -27,9 +27,20 @@ PLACE = {}
 def gpos(widget, pos):
     """Global position of a point of a widget, as the composite shows it."""
     top = widget.window()
+    return origin() + place(top) + widget.mapTo(top, pos)
+
+
+def place(top):
+    """Where a window is drawn, in window coordinates. A menu that would
+    reach past the right or the lower edge of the window is moved inside, as
+    the edge of a screen does: kept off the screen there is no such edge."""
     if top in PLACE:
-        return origin() + PLACE[top] + widget.mapTo(top, pos)
-    return corner(top) + widget.mapTo(top, pos)
+        return PLACE[top]
+    p = corner(top) - origin()
+    if top.windowType() in (Qt.WindowType.Popup, Qt.WindowType.ToolTip):
+        room = win().size() - top.size()
+        p = QtCore.QPoint(min(p.x(), room.width()), min(p.y(), room.height()))
+    return p
 
 
 def corner(top):
@@ -56,6 +67,16 @@ def win():
     return pymol.gui.get_qtwindow()
 
 
+def dress():
+    """The colors of the pictures in README.md, set as their toolbar rows
+    do: Palette > Pastel and Background > Night."""
+    bar = win().action_toolbar
+    for row in range(bar.palettes.count()):
+        if bar.palettes.item(row).data(Qt.ItemDataRole.UserRole) == "pastel":
+            bar.palettes.setCurrentRow(row)
+    action(bar.background.menu(), "Night").trigger()
+
+
 def grab_parts():
     """The window and every visible popup, as pixmaps with their places."""
     w = win()
@@ -70,8 +91,7 @@ def grab_parts():
             or (flags & Qt.WindowType.Popup == Qt.WindowType.Popup)
             or flags & Qt.WindowType.ToolTip == Qt.WindowType.ToolTip
         ):
-            place = PLACE.get(top, corner(top) - origin)
-            parts.append((place, top.grab()))
+            parts.append((place(top), top.grab()))
     return parts, origin, w.size()
 
 

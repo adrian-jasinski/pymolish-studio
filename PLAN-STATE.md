@@ -2,11 +2,33 @@
 
 [Back to the roadmap](PLAN.md).
 
-**Shipped state, checked 2026-12-03: 4.103.0.** Tasks > Prepare
+**Shipped state, checked 2026-12-09: 4.106.0.** Packages for Debian and
+Ubuntu (5e): the Linux bundle as a .deb for the Releases page, and a
+`debian/` source package for the PPA `adekshlaq/pymolish`, for Ubuntu
+26.04 and 26.10, which uses the Python and PySide6 of the distribution.
+Not uploaded yet. Suite of the installed PPA package in a container of
+each series: 1308 passed, 210 skipped, 1 failed (the docs home test,
+from the README commit of that day). The suite was not run again on this
+machine: no program code changed.
+
+At 4.105.0, S > cartoon names its
+styles apart (default, cylinders, wired cartoon, wired cylinders, spring)
+and each sets wire and cylinders; Presets > cartoon has "wired cartoon",
+"wired cylinders", "contour cartoon" without surface and "contour cartoon
+with surface"; the themes graphite and forest are new. Suite: 1297
+passed, 222 skipped.
+
+At 4.104.0, prepared ligands are
+loaded as a new group with one object per ligand; the charge states,
+tautomers, stereoisomers and conformers of a ligand are the states of its
+object, the first ligand is shown and the others are switched off (42b).
+Suite: 1295 passed, 222 skipped.
+
+At 4.103.0, Tasks > Prepare
 Ligands... (step 42): a Ligands page that takes SMILES lines or the
 molecules of SDF, MOL, MOL2, SMILES and CSV files and makes 3D structures
-with hydrogens, loaded as one object with a state per structure and written
-as `ligands.sdf` with a report. Per ligand: cleanup, largest fragment,
+with hydrogens, loaded as one object with a state per structure (a group
+of objects since 4.104.0) and written as `ligands.sdf` with a report. Per ligand: cleanup, largest fragment,
 filters, charge states for a pH from a table of 27 common groups with
 typical pKa values (not a prediction for the molecule), the drawn tautomer
 and the ones RDKit ranks best, stereoisomers of what was left open, ETKDG
@@ -48,7 +70,20 @@ cartoon, sticks, lines, spheres, surfaces and labels and picks atoms
 Desktop builds are unchanged; suite: 1238 passed, 226 skipped. Since
 2026-12-03 that page has a toolbar, the Objects panel with the menus of
 `pymol.menu` and saving to the browser's downloads (40c, first part; no
-version here, still the 4.98.2 wheel; its own test: 32 checks pass).
+version here; its own test: 32 checks pass). Since 2026-12-04 it is
+live at <https://adrian-jasinski.github.io/pymolish-wasm/> with the
+4.103.0 wheel. On 2026-12-10 the page got the desktop's toolbar icons
+and the 4.106.0 wheel, whose Presets menu has the rows of 4.105.0
+and it starts with 1hpv (a ligand between two chains) in place of 1tii
+and has the Palette and Background buttons of the desktop's toolbar
+(`pymolish-wasm` commit `d8739d3`, pushed; `ca47458` and `f7e50b8`, local;
+its test: 43 checks pass; the Pages run of the push failed for lack of the
+release); the live page stays on 4.103.0 until release v4.106.0 exists.
+Release v4.103.0 was published by hand without a macOS
+bundle (no macOS runner on GitHub that day) and still has none on
+2026-12-07. Since 2026-12-10 CI has no macOS job (commit `152212de`, on
+the user's request): releases hold Linux and Windows files and the
+wheels; the docs send Mac users to the build from source.
 
 At 4.98.0, the Movie button is in the
 row under the object list, after SEQ, no longer in the action toolbar; it
@@ -83,7 +118,7 @@ by CI on Windows and macOS. Questions 121 to 125 are answered and built;
 128 and 129 were answered **A** on 2026-11-26. The glow menu entry of
 answer 128 A shipped in 4.91.0; the glow in saved pictures (15q, 15r,
 answer 139 A) followed in 4.92.0 and 4.93.0, which finished step 15. Solid
-stays the default, with no code change. See [the decisions](PLAN-DONE.md#decisions-128-and-129)
+stays the default, with no code change. See [the decisions](PLAN-ANSWERS.md#decisions-128-and-129)
 and [current work](PLAN.md). The
 documentation (step 38a to 38d, answers 126 A and 127 A) was written and
 captured on 2026-11-26 at 4.90.0: it changed no program code and has no
@@ -165,6 +200,10 @@ since 4.97.0, the unsigned per-user installer (answer 137 A); signing
 | 4.98.0 | Movie button moved from the action toolbar to the row under the object list, after SEQ; the row fills its width, the mouse mode button taking the spare width (a request, step 32). |
 | 4.98.1 | Build: the core as a Pyodide wheel (Emscripten, WebGL 2, GLSL ES 3.00 shaders); CI job `build-Pyodide` with a Node smoke test; the wheel joins the release (40b). |
 | 4.98.2 | No feature on desktops: in WebGL 2 spheres, surfaces and labels draw; the surface transparency sort takes the shaders' matrix instead of asking GL (40b). |
+| 4.106.0 | Packages for Debian and Ubuntu (5e): `packaging/build_deb.sh` and a CI step make `pymolish-<version>-amd64.deb` from the Linux bundle (/opt/pymolish, menu entry); `debian/`, `packaging/ppa.sh` and `packaging/test_deb.sh` make and check the source package for a Launchpad PPA (Ubuntu 26.04, 26.10). No change to the program. |
+| 4.105.0 | S > cartoon: default, cylinders, wired cartoon, wired cylinders, spring, each setting wire and cylinders; Presets > cartoon: "wired cartoon", "wired cylinders", "contour cartoon" without surface and "contour cartoon with surface"; themes graphite and forest. |
+| 4.104.0 | Tasks > Prepare Ligands... (42b): the result is a group with one object per ligand, its structures as states; the first ligand shown, the others switched off. |
+| 4.103.0 | Tasks > Prepare Ligands... (42a): the Ligands page; cleanup, charge states for a pH from a table of 27 groups, tautomers, stereoisomers, conformers; `ligands.sdf` and a report. |
 | 4.102.0 | Tasks > Prepare Structure... (41c): Preparation page, inspection with findings, parts to keep, repair by PDBFixer, optional relaxation, ligands and ions untouched, report and run folder. |
 | 4.101.0 | Predict Structure...: Program is a list of the engines found on this computer (installed, `PATH`, conda environments); a path can still be typed or chosen. The installed copy is now the default before `PATH`. |
 | 4.100.0 | Tasks engines (41b, 41d, 41e): ESMFold v1, OpenFold3, LocalFold in the browser with Import Result...; Install... and `--engines` set engines up on Python 3.13; the PAE picture built once. |

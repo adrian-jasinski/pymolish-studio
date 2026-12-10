@@ -1,5 +1,16 @@
 # 15 — Presets and looks
 
+**Built 2026-12-09, 4.105.0: a request, no plan slice.** S > cartoon has
+the styles default, cylinders, wired cartoon, wired cylinders and spring,
+and each sets wire and cylinders, so that none keeps what the last one
+set. Presets > cartoon: "wire" reads "wired cartoon"; new "wired
+cylinders"; "contour cartoon" draws no surface and "contour cartoon with
+surface" is the row as it was. Two dark themes, graphite and forest.
+Measured: nothing (no times, no sizes). Checked: ray-traced pictures of
+1oky, headless. Left out: a look at the viewport (wire, the gradient
+backgrounds), a light green theme (sage and mint are that), wire for
+spring.
+
 **Planned 2026-11-26 at 4.91.0: glow in saved pictures, [15q and 15r](#request-2026-11-26-evening-glow-in-saved-pictures-15q-15r).** A request after 4.91.0; question 139 is open. Step 15 is open again. Nothing built or versioned; the halo counts below that section's table were measured at 4.91.0.
 
 **Built 2026-11-26, 4.91.0: the glow menu (answer 128 A).** Presets >

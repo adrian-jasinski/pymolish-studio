@@ -1,4 +1,5 @@
-# Native build deps for the Windows and macOS CI runners (Linux uses apt).
+# Native build deps for the Windows CI runner and for ./install on Windows
+# and macOS (Linux uses apt). macOS has no CI job since 2026-12-10.
 # ponytail: no pixi.lock, each run solves fresh like conda did; commit a lock
 # when a conda-forge update breaks the build.
 [workspace]

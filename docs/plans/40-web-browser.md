@@ -2,6 +2,86 @@
 
 [Roadmap](../../PLAN.md) · requested 2026-11-27
 
+## Result 2026-12-10 — toolbar icons, wheel 4.106.0 (not deployed)
+
+On the user's request ("add some icons to the action bar and the presets
+feature to match the current version"), in `pymolish-wasm`, commit
+`d8739d3`. No version here: the core is unchanged. The user pushed it the
+same day; the Pages run 48536941746 failed with "release not found" and
+left the live page as it was.
+
+- **Icons:** Open, None, Undo, Redo, Zoom, Orient and Rock show only the
+  desktop's line icon, 20 px, with the name as tooltip and accessible
+  name; what a click selects and Presets have the icon beside their
+  text; Get, Save and P, L, S, All keep words (the desktop has no icon
+  for them). The drawings are the Lucide SVG files that the wheel already
+  carries (`pymol_path/data/pmg_qt/icons/lucide`, 63 files): `ui.icon`
+  reads them, the page holds no copy. They were SVG all along; the
+  "export from Qt" of question 152 was not needed. An icon is blue under
+  the pointer, and Rock's while the view rocks. Their place is kept
+  while the wheel loads.
+- **Presets:** the menu is `pymol.menu.presets` of the wheel, so the
+  4.106.0 wheel brings the rows of 4.105.0 (wired cartoon, wired
+  cylinders, contour cartoon with and without surface, the themes
+  graphite and forest). The wheel is the one CI built for pull request 18
+  (run 48507238513, 7.68 MB).
+
+- **Structure at the start** (asked the same day: one that shows the
+  presets for a ligand and for protein-protein interaction; commit
+  `ca47458`): 1hpv in place of 1tii. HIV protease, two chains of 99
+  residues with the inhibitor VX-478 (35 atoms) between them; it is in
+  the wheel (`data/tut/1hpv.pdb`, 150 KB against 496 KB), so nothing is
+  fetched. `npm test` then has 37 checks, and the 74 Presets rows run on
+  it too. Not chosen: an entry fetched from the RCSB at the start (needs
+  the network at every start), a file added to `pymolish-wasm`. The row
+  "antibody and antigen" has no antibody to show on it.
+
+- **Palette and Background** (asked the same day; commit `f7e50b8`): two
+  icon-only buttons after Presets, with the desktop's icons. Palette
+  lists the PyMOL order and the eleven palettes of `pymol.palettes`, each
+  row with its first ten colors, and runs `palette <name>, recolor=1`.
+  Background lists the thirteen rows of the desktop (five plain colors,
+  two dark ones, six gradients) with their swatches. The row in use has a
+  check mark. `npm test` then has 43 checks. The list of backgrounds is a
+  copy of `BACKGROUNDS` in `pmg_qt/action_toolbar.py`, which imports Qt
+  (marked `ponytail:` in `ui.py`, like `MENUS`). Left out: palettes of
+  one's own, "Ray trace with this background", "Remember after restart".
+
+Measured in this run (WSL2, headless Chrome 158 with software WebGL):
+`npm test` passes, 36 checks in 27.6 s (two runs); every row of the
+Presets menu that runs a command, 74 of them, ran and drew without an
+error in the log; the gradient of the theme forest is drawn.
+
+Left out: icons in the menus; the tooltips of Undo and Redo that name the
+step, and their greying out; the menus of Zoom and Rock. `png` without a size still writes no file with the 4.106.0
+wheel, and `MENUS` is still in a module that imports Qt, so `ui.py` keeps
+its copy. Not checked: a GPU, other browsers, the deployed page. Deploying
+waits for release v4.106.0 (the Pages workflow downloads the wheel from
+it): merge pull request 18, then push `main` of `pymolish-wasm` or run
+its Pages workflow again.
+
+## Result 2026-12-04 — the page is live
+
+<https://adrian-jasinski.github.io/pymolish-wasm/> serves the page with
+the 4.103.0 wheel. Checked in this run: the Pages workflow of
+`pymolish-wasm` passed (run 47337294026, its third attempt, after the
+release existed); `BASE_URL=https://adrian-jasinski.github.io/pymolish-wasm/ npm test`
+passes against the live page, 32 checks (headless Chrome, software WebGL);
+the landing page shows "Try it in the browser"; the personal page
+<https://adrian-jasinski.github.io/> has a card for it.
+
+How the release came about, against the plan: pull request 17 was merged
+by the user, but master's CI (run 47336539143) never finished, because
+GitHub gave no macOS runner to `build-MacOS (py313)` in four tries of 15
+minutes (a fifth was queued when this was written) ("capacity constraints" for macOS arm64 runners; every other job
+passed). On the user's choice, release v4.103.0 was made by hand with the
+release job's own commands from that run's artifacts: Linux bundle,
+Windows ZIP and installer, three wheels, `SHA256SUMS`. **It has no macOS
+bundle** until that job runs (`gh run rerun 47336539143 --failed`); the
+release job then adds it and rewrites the checksums.
+
+Not checked: the live page on a GPU or in another browser than Chrome.
+
 ## Answer 2026-12-04 — 153 A: a button on the landing page
 
 The user asked to publish the interface on github.io as the main
@@ -89,13 +169,19 @@ Publication (answer 142 A) had not happened on 2026-12-03; the note of
 
 ### Question 152 — what comes next in 40c
 
+**Answered A on 2026-12-07**, with both smaller choices as recommended
+(words on the toolbar; a new wheel with the next core change the page
+needs). The user also reported that the live page works.
+
 - **A (recommended):** what a viewer needs first: state controls under
   the object list (step, play) and the Scenes panel, then Sequence. One
-  panel per commit in `pymolish-wasm`, still on the 4.98.2 wheel.
+  panel per commit in `pymolish-wasm`, on the 4.103.0 wheel since
+  2026-12-04.
 - **B:** the menu bar of the desktop first. It is Qt code, not data: each
   menu is written again by hand.
 - **C:** publish before more panels: push both repositories, release a
-  wheel, turn the Pages workflow on.
+  wheel, turn the Pages workflow on. No longer a choice: done on
+  2026-12-04 (the note at the top).
 
 Two smaller choices, built as recommended until you say otherwise:
 
