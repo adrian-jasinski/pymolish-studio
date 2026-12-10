@@ -75,8 +75,9 @@ live at <https://adrian-jasinski.github.io/pymolish-wasm/> with the
 4.103.0 wheel. On 2026-12-10 the page got the desktop's toolbar icons
 and the 4.106.0 wheel, whose Presets menu has the rows of 4.105.0
 and it starts with 1hpv (a ligand between two chains) in place of 1tii
-(`pymolish-wasm` commits `d8739d3`, pushed, and `ca47458`, local; its
-test: 37 checks pass; the Pages run of the push failed for lack of the
+and has the Palette and Background buttons of the desktop's toolbar
+(`pymolish-wasm` commit `d8739d3`, pushed; `ca47458` and `f7e50b8`, local;
+its test: 43 checks pass; the Pages run of the push failed for lack of the
 release); the live page stays on 4.103.0 until release v4.106.0 exists.
 Release v4.103.0 was published by hand without a macOS
 bundle (no macOS runner on GitHub that day) and still has none on

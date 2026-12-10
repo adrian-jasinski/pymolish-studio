@@ -36,14 +36,24 @@ left the live page as it was.
   the network at every start), a file added to `pymolish-wasm`. The row
   "antibody and antigen" has no antibody to show on it.
 
+- **Palette and Background** (asked the same day; commit `f7e50b8`): two
+  icon-only buttons after Presets, with the desktop's icons. Palette
+  lists the PyMOL order and the eleven palettes of `pymol.palettes`, each
+  row with its first ten colors, and runs `palette <name>, recolor=1`.
+  Background lists the thirteen rows of the desktop (five plain colors,
+  two dark ones, six gradients) with their swatches. The row in use has a
+  check mark. `npm test` then has 43 checks. The list of backgrounds is a
+  copy of `BACKGROUNDS` in `pmg_qt/action_toolbar.py`, which imports Qt
+  (marked `ponytail:` in `ui.py`, like `MENUS`). Left out: palettes of
+  one's own, "Ray trace with this background", "Remember after restart".
+
 Measured in this run (WSL2, headless Chrome 158 with software WebGL):
 `npm test` passes, 36 checks in 27.6 s (two runs); every row of the
 Presets menu that runs a command, 74 of them, ran and drew without an
 error in the log; the gradient of the theme forest is drawn.
 
 Left out: icons in the menus; the tooltips of Undo and Redo that name the
-step, and their greying out; the menus of Zoom and Rock; Background,
-Palette. `png` without a size still writes no file with the 4.106.0
+step, and their greying out; the menus of Zoom and Rock. `png` without a size still writes no file with the 4.106.0
 wheel, and `MENUS` is still in a module that imports Qt, so `ui.py` keeps
 its copy. Not checked: a GPU, other browsers, the deployed page. Deploying
 waits for release v4.106.0 (the Pages workflow downloads the wheel from
