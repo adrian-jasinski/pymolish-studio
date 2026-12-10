@@ -6,7 +6,9 @@
 
 On the user's request ("add some icons to the action bar and the presets
 feature to match the current version"), in `pymolish-wasm`, commit
-`d8739d3`, local, not pushed. No version here: the core is unchanged.
+`d8739d3`. No version here: the core is unchanged. The user pushed it the
+same day; the Pages run 48536941746 failed with "release not found" and
+left the live page as it was.
 
 - **Icons:** Open, None, Undo, Redo, Zoom, Orient and Rock show only the
   desktop's line icon, 20 px, with the name as tooltip and accessible
@@ -24,6 +26,16 @@ feature to match the current version"), in `pymolish-wasm`, commit
   graphite and forest). The wheel is the one CI built for pull request 18
   (run 48507238513, 7.68 MB).
 
+- **Structure at the start** (asked the same day: one that shows the
+  presets for a ligand and for protein-protein interaction; commit
+  `ca47458`): 1hpv in place of 1tii. HIV protease, two chains of 99
+  residues with the inhibitor VX-478 (35 atoms) between them; it is in
+  the wheel (`data/tut/1hpv.pdb`, 150 KB against 496 KB), so nothing is
+  fetched. `npm test` then has 37 checks, and the 74 Presets rows run on
+  it too. Not chosen: an entry fetched from the RCSB at the start (needs
+  the network at every start), a file added to `pymolish-wasm`. The row
+  "antibody and antigen" has no antibody to show on it.
+
 Measured in this run (WSL2, headless Chrome 158 with software WebGL):
 `npm test` passes, 36 checks in 27.6 s (two runs); every row of the
 Presets menu that runs a command, 74 of them, ran and drew without an
@@ -35,7 +47,8 @@ Palette. `png` without a size still writes no file with the 4.106.0
 wheel, and `MENUS` is still in a module that imports Qt, so `ui.py` keeps
 its copy. Not checked: a GPU, other browsers, the deployed page. Deploying
 waits for release v4.106.0 (the Pages workflow downloads the wheel from
-it): merge pull request 18, then push `main` of `pymolish-wasm`.
+it): merge pull request 18, then push `main` of `pymolish-wasm` or run
+its Pages workflow again.
 
 ## Result 2026-12-04 — the page is live
 

@@ -26,8 +26,10 @@ wheel. It has its first interface (40c, first part, in `pymolish-wasm`,
 no version here): a toolbar, the Objects panel with the A, S, H, L, C
 menus of `pymol.menu`, and saving to the browser's downloads. Since
 2026-12-10 `pymolish-wasm` also has the desktop's toolbar icons and the
-4.106.0 wheel with its presets (commit `d8739d3`, local, not pushed): the
-live page gets them once release v4.106.0 exists. Release
+4.106.0 wheel with its presets, and starts with 1hpv, which has a ligand
+and two chains (commit `d8739d3`, pushed by the user that day, and `ca47458`, local):
+its Pages run 48536941746 failed with "release not found", so the live
+page stays as it was until release v4.106.0 exists. Release
 v4.103.0 still has no macOS bundle (checked 2026-12-07). Answered
 questions have their own file since 2026-12-07:
 [PLAN-ANSWERS.md](PLAN-ANSWERS.md).
@@ -130,7 +132,7 @@ in `AGENTS.md`; documentation alone takes no version.
 | 3 | **38 rest** — [Documentation and demos](docs/plans/38-documentation.md) | The MP4 files did not show on GitHub and left the repository on 2026-12-09; six new clips (19 to 31 s, listed in [docs/media/README.md](docs/media/README.md#clips)) wait in `~/pymol_movies/` for the user to put them on YouTube. With the links: link each clip from its guide, the README and the website. Add a finished Chat turn picture/clip after order 2; complete the checklist's manual, platform and new-reader checks. | Each of the six clips opens from its guide by a YouTube link; the Chat picture is in `docs/assistant.md`; outstanding checks are recorded. |
 | 4 | **5d trial** — [Windows installer](docs/plans/05-builds-binaries.md#5d--windows-installer-and-code-signing) | Installer built in 4.97.0; CI installs, upgrades, launches headless and uninstalls it on a runner. Try the downloaded installer by hand on a clean Windows desktop. Signing waits for question 138. | The downloaded installer installs, opens a real window, upgrades and uninstalls on clean Windows with protections on; checksums verify. The expected "unknown publisher" SmartScreen prompt is recorded, not hidden. |
 | 5 | **39 trials** — [Install after cloning](docs/plans/39-source-install.md) | Scripts implemented in 4.96.1. Try complete installations on clean Debian/Ubuntu, Fedora, Windows x64 and Apple silicon, including the Linux Pixi fallback. | Record actual system-package installation, compiler/Pixi bootstrap, core/extras, rerun and a real Qt window on each system. Command simulations and a local Linux build already pass. |
-| 6 | **40c** — [Browser interface](docs/plans/40-web-browser.md#slices-if-chosen) | 40b shipped in 4.98.1 and 4.98.2. First part of 40c built on 2026-12-03 in `pymolish-wasm` (toolbar, Objects panel, menus, downloads; commit `5ba9a52`, pushed). Left, in the order of answer 152 A (2026-12-07): state controls under the object list, the Scenes panel, Sequence, then the menu bar and the other panels, one panel per commit; `png` without a size in the core (not fixed in 4.106.0). The toolbar has the desktop's icons since 2026-12-10, on the 4.106.0 wheel (commit `d8739d3`, not pushed: the Pages workflow of `pymolish-wasm` needs release v4.106.0). Published 2026-12-04 with the 4.103.0 wheel (answers 142 A and 153 A). | Each panel works on the static page with the pinned wheel; `npm test` in `pymolish-wasm` passes. |
+| 6 | **40c** — [Browser interface](docs/plans/40-web-browser.md#slices-if-chosen) | 40b shipped in 4.98.1 and 4.98.2. First part of 40c built on 2026-12-03 in `pymolish-wasm` (toolbar, Objects panel, menus, downloads; commit `5ba9a52`, pushed). Left, in the order of answer 152 A (2026-12-07): state controls under the object list, the Scenes panel, Sequence, then the menu bar and the other panels, one panel per commit; `png` without a size in the core (not fixed in 4.106.0). The toolbar has the desktop's icons since 2026-12-10, on the 4.106.0 wheel, and the page starts with 1hpv (commit `d8739d3`, pushed, and `ca47458`, local; Pages run 48536941746 failed: the workflow needs release v4.106.0). Published 2026-12-04 with the 4.103.0 wheel (answers 142 A and 153 A). | Each panel works on the static page with the pinned wheel; `npm test` in `pymolish-wasm` passes. |
 | 7 | **41** — [Tasks: folding and structure preparation](docs/plans/41-tasks.md) | 41a in 4.99.0; 41b, 41d, 41e in 4.100.0; the engines found and listed in 4.101.0; 41c, the preparation core, in 4.102.0. Next 41f, the local alignment search (answer 149, 2026-12-07): the alignment list of Predict Structure... gets a local search beside the ColabFold server; it asks for the database folder, or shows the command that downloads the databases with the disk space they need, and remembers the folder. Building it needs MMseqs2 runnable in the session, which was refused on 2026-12-02. Then 41g advanced preparation, one part per release (absent residues and caps, site-specific protonation, ligand states inside a complex (free ligands shipped as step 42 in 4.103.0), metals and covalent ligands, whole-complex relaxation; each needs its own dependency choice). Engine and preparation trials on Windows and macOS are open. | Each selected slice passes its input, consent, result-preservation and real-backend checks; unsupported chemistry/platforms are explicit. No scientific engine or new dependency is added by the plan. |
 | 8 | **5e upload and trials** — [Debian and Ubuntu packages](docs/plans/05-builds-binaries.md#5e--packages-for-debian-and-ubuntu) | Both packages built in 4.106.0 and tried in containers only. The user registers a key, signs the Code of Conduct, creates `ppa:adekshlaq/pymolish` and uploads the source packages ([how](docs/build.md#publish-to-the-ppa)); the docs already name that PPA. The .deb of the Releases page appears with the first master CI run that has the "Pack .deb" step. | Launchpad builds the package for 26.04 and 26.10; `apt install pymolish` from the PPA and the .deb of the release each open a real window on a desktop. |
 | any time | **1b** — [Measured performance work](docs/plans/01-performance-gpu.md) | Profile surface triangulation and sticks/lines drawn as triangles on a quiet machine; driver comparisons also need Windows/macOS. | Each change has before/after measurements. |
@@ -215,10 +217,12 @@ The following checks remain:
   pull request 17. Its CI run 48507238513 had passed every job but the
   two macOS ones, which waited for a runner. Merge it: master's CI
   and release v4.106.0 come only after that.
-- Then push `main` of `pymolish-wasm` (one commit, `d8739d3`: toolbar
-  icons, wheel 4.106.0). Its Pages workflow takes the wheel from release
-  v4.106.0, so a push before that release fails and leaves the live page
-  as it is. Look at the icons first if you like: put the wheel in
+- Then push `main` of `pymolish-wasm` (`ca47458`, 1hpv at the start,
+  is local), or run its **GitHub Pages** workflow again. You pushed
+  `d8739d3` (toolbar icons, wheel 4.106.0) and your `0a6b54a` on
+  2026-12-10: the Pages run 48536941746 failed with "release not found",
+  because the workflow takes the wheel from release v4.106.0. The live
+  page was left as it is. Look at the icons first if you like: put the wheel in
   `wheels/` and serve the folder (README of `pymolish-wasm`).
 - Look at the themes graphite and forest and at "wired cylinders" in the
   window: 4.105.0 was checked headless only (ray-traced pictures, which
