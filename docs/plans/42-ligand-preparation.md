@@ -2,6 +2,23 @@
 
 [Roadmap](../../PLAN.md) · requested **2026-12-02**
 
+**42b shipped 2026-12-07 in 4.104.0.** The user tried 4.103.0 ("the
+ligands preparation is working") and asked for the result "as separate
+group with separate object for each ligand", not everything in one object
+as states. Asked which split: one object per ligand. Built: `load` of the
+Tasks window makes a new group, and `ligprep.by_ligand` splits
+`ligands.sdf` by its `ligand` field into one object per ligand with a
+state per structure; the first ligand is shown and the others are switched
+off, because every ligand is built at the same place. The file and the
+report are unchanged; Load on the Runs page does the same for an earlier
+run. Measured in this run, on this WSL2 machine: 24 ligands with 175
+structures (five conformers asked) loaded in 0.007 s as a group and in
+0.008 s as one object; the test of the page passes (22 tests in the file),
+suite 1295 passed, 222 skipped. Left out: one object per structure, a
+choice on the page, a trial by mouse in a visible window, Windows and
+macOS. The defaults of question 151 were answered A the same day (as
+built).
+
 **42a shipped 2026-12-03 in 4.103.0; the step is finished.** Tasks >
 Prepare Ligands... and the page Ligands, `modules/pymol/tasks/ligprep.py`,
 22 tests in `testing/tests/api/tasks_ligprep.py`. Measured in this run, on
@@ -146,14 +163,15 @@ Built as recommended; each is a small change if another is preferred.
 | Choice | Built | Alternatives |
 | --- | --- | --- |
 | Name (answered **A** on 2026-12-03) | **Prepare Ligands...**, page **Ligands** | Ligand Preparation; LigPrep (a Schrödinger product name: avoided) |
-| Result in the session | One object, one state per structure (what `load` does with an SDF file) | One object per structure; one object per ligand |
-| Defaults | pH 7.0 ± 2.0, 32 structures, tautomers and stereoisomers on, one conformer (LigPrep's defaults as remembered, not checked here) | pH 7.4; a narrower range, which gives fewer states |
+| Result in the session (answered 2026-12-07) | Since 4.104.0 a group with one object per ligand, a state per structure. In 4.103.0: one object, one state per structure | One object per structure; a choice on the page |
+| Defaults (answered **A** on 2026-12-07) | pH 7.0 ± 2.0, 32 structures, tautomers and stereoisomers on, one conformer (LigPrep's defaults as remembered, not checked here) | pH 7.4; a narrower range, which gives fewer states |
 
 ## Slices
 
 | Slice | Deliverable | Must pass |
 | --- | --- | --- |
 | **42a** | The page, the menu row, the stages above, run folder and report. | SMILES and SDF in, 3D with hydrogens out; salt removed; charge states of reference molecules at pH 7 (acetic acid, an amine, glycine, a piperazine, imidazole both forms); stated stereo never changed, open stereo varied; a bad line and a metal left out with the reason, the rest prepared; cancel; no network; the window run end to end. |
+| **42b** (4.104.0) | The result as a group, one object per ligand. | Group and objects named, states per ligand, only the first shown, a second Load makes a second group. |
 | later, on request | A loaded object as input (bond orders from a PDB file are not reliable); SD tags of the input carried over; all stereoisomers including the stated centers; Dimorphite-DL as the table; states of a ligand inside its pocket (41g); a `cmd` command. | — |
 
 Measure: time per ligand for small, drug-size and large molecules, the

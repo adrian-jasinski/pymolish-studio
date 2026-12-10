@@ -614,7 +614,8 @@ class TasksWindow:
         form.ligandStatus.setText(
             "Ligand preparation needs RDKit: pip install 'pymolish[chem]'"
             if missing
-            else "The result is one new object with a state per structure. "
+            else "The result is a new group with an object per ligand and a "
+            "state per structure. "
             "Charge states follow typical pKa values of common groups, not a "
             "prediction for the molecule: review them."
         )
@@ -737,16 +738,25 @@ class TasksWindow:
     def load(self, run):
         """Each prediction of a run into a new object, colored by pLDDT,
         which every engine here writes into the B-factor column (0 to 100).
-        Prepared ligands into one object, a state per structure."""
+        Prepared ligands into a new group: an object per ligand, a state
+        per structure, the first ligand shown and the others switched off
+        (they lie on top of each other)."""
         from pymol.fetching import color_plddt
 
         record = run["record"] if run else {}
         if record.get("engine") == ligprep.NAME:
-            name = self.cmd.get_unused_name(
+            group = self.cmd.get_unused_name(
                 record["options"].get("name") or "ligands", 0
             )
-            self.cmd.load(str(Path(run["folder"], ligprep.OUTPUT)), name)
-            run["objects"][ligprep.OUTPUT] = name
+            self.cmd.group(group)
+            text = Path(run["folder"], ligprep.OUTPUT).read_text()
+            for nth, (ligand, records) in enumerate(ligprep.by_ligand(text)):
+                name = self.cmd.get_unused_name(self.cmd.get_legal_name(ligand), 0)
+                self.cmd.load_raw(records, "sdf", name, zoom=-1 if nth == 0 else 0)
+                self.cmd.group(group, name)
+                if nth:
+                    self.cmd.disable(name)
+            run["objects"][ligprep.OUTPUT] = group
             return self.show_run()
         adapter = run and ADAPTERS.get(run["record"].get("engine"))
         if not adapter:

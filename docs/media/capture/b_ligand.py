@@ -23,6 +23,7 @@ def _scenario():
         w.resize(1280, 800)
         w.activateWindow()
         w.raise_()
+        cap.dress()
 
     def open_display():
         rec.caption = "Display > Zoom > Next Ligand with Contacts  (Ctrl-Shift-M)"

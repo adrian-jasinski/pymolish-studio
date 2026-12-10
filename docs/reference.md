@@ -1,6 +1,6 @@
 # Reference
 
-[Docs home](README.md) · Checked with version 4.90.0.
+[Docs home](README.md) · Checked with version 4.90.0; updated for 4.106.0.
 
 Things to look up: how to name atoms, the mouse and the keys, settings,
 how the program starts, and what differs from PyMOL. The commands are on
@@ -85,8 +85,8 @@ What a click selects (an atom, its residue, its chain ...) is the choice of
 the toolbar button that says **Residues** at the start; the same list is
 under Mouse > Selection Mode.
 
-The button under the Objects panel that says **Viewing** opens the Mouse
-menu, with the other modes: 3 Button Editing for moving atoms, 2 Button
+The mouse icon under the Objects panel (its tooltip names the mode, at
+first "3-Button Viewing") opens the Mouse menu, with the other modes: 3 Button Editing for moving atoms, 2 Button
 Viewing for a mouse or trackpad without a middle button, and more.
 `help mouse` and `help button` describe how to change what a button does.
 
@@ -97,7 +97,7 @@ click in it.
 
 | Key | Does |
 | --- | --- |
-| Ctrl-Z, Ctrl-Y | Undo and redo a row of the Presets menu |
+| Ctrl-Z, Ctrl-Y | Undo and redo the last step: a menu row, a typed line, a move of atoms |
 | Ctrl-O, Ctrl-S | Open a file, save the session |
 | Ctrl-A | Select everything as `sele` |
 | Ctrl-C, Ctrl-X, Ctrl-V | Copy, cut and paste the selected atoms |

@@ -1,11 +1,11 @@
 # Getting started
 
-[Docs home](README.md) · Checked with version 4.90.0.
+[Docs home](README.md) · Checked with version 4.90.0; updated for 4.106.0.
 
 From the first start to a saved picture and a saved session, in about ten
-minutes. You need a running pymolish-studio (the
-[README](../README.md#try-it) says how to get one) and, for step 1, an
-internet connection.
+minutes, with the mouse only. You need a running pymolish-studio
+([Install](install.md) says how to get one: one download, no Python) and,
+for step 1, an internet connection.
 
 If you already know PyMOL(TM), read [Coming from PyMOL](#coming-from-pymol)
 first.
@@ -45,7 +45,7 @@ a whole folder, by UniProt accession, predicted structures.
 | Toolbar | under the menu bar | The common actions as buttons; the name of a button shows under the mouse. |
 | Viewport | middle | The molecule. The mouse turns and selects here. |
 | Objects panel | right | One row per object and per selection, with the buttons A, S, H, L and C. Click a row to hide or show it; double-click to zoom on it. |
-| Buttons under the Objects panel | right, below the list | One row over the whole width: icons for the mouse mode, Movie (the Timeline), Chat, Wizard and Cmd, and SEQ (sequence) with its name. The tooltip names each icon. |
+| Buttons under the Objects panel | right, below the list | One row over the whole width: the mouse mode, SEQ (the sequence), then icons for Movie (the Timeline), Chat, Wizard and the command line. The tooltip names each one. |
 | Tabs Command, Sequence, Chat | bottom | Command shows the log: what the program answers. |
 | Command line | last line, after `PyMOL>` | Type a command and press Enter. |
 
@@ -57,9 +57,10 @@ The toolbar, from left to right:
 | Residues | What a click in the viewport selects: atoms, residues, chains ... |
 | P, L, S, ⋯, All | Select the protein, the ligands, the water, more kinds, everything |
 | The crossed circle | Select nothing |
-| Undo, Redo | Take back a row of the Presets menu, and go forward again |
+| Undo, Redo | Take back the last step (a menu row, a typed line, a deleted object, moved atoms), and go forward again |
 | Zoom, Orient, Rock | Fit the view to what is shown; turn it to its long axis; rock or spin |
 | Presets | Ready-made looks, transparency, light, theme and floor |
+| Tasks | Predict a structure, repair one, or make 3D ligands from a list; the runs so far |
 | Palette | The colors of objects and chains |
 | Background | The color behind the molecule |
 | Builder, Scenes, 2D, Sequence alignment, Table | Open the panel of that name |
@@ -105,20 +106,30 @@ for a chain; the [Reference](reference.md#selections) lists the words.
 
 ## 5. Change how it looks
 
-1. Press **Presets** and choose cartoon > publication.
+1. Press **Presets** and choose cartoon > contour cartoon.
 
-The protein is drawn as a smoother cartoon and the waters are hidden. A
-preset is a ready-made combination of how things are drawn; it acts on the
-objects that are switched on and keeps their colors.
+The protein becomes a drawing with dark outlines and the waters are
+hidden. A preset is a ready-made combination of how things are drawn; it
+acts on the objects that are switched on and keeps their colors. Try the
+other rows: cartoon > publication is the classic smooth cartoon, surface >
+glossy wraps the protein in a shiny surface.
 
-2. Press the **Palette** button (the painter's palette) and click "Vivid
+2. Press the **Palette** button (the painter's palette) and click "Pastel
    (dark background)".
 
 The object takes the first color of that palette.
 
-3. Press the **Background** button next to it and choose White.
+3. Press the **Background** button next to it (the paint roller) and
+   choose Night.
 
-**Undo** in the toolbar takes back a row of the Presets menu.
+![The window with hemoglobin as a contour cartoon in pastel colors on the background Night](img/window-look.png)
+
+*The same on hemoglobin (`4hhb`), which has four chains, after one more
+click: **C** on its row > by chain > by chain (elem C) gives each chain its
+own color of the palette.*
+
+Not what you wanted? **Undo** in the toolbar (or Ctrl-Z) takes back the last
+step, up to twenty of them.
 
 For one object, or for a selection, use the five buttons on its row:
 

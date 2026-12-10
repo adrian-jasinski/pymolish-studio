@@ -37,6 +37,8 @@ def _scenario():
     st = {}
     tb = lambda: win().action_toolbar
     pm = lambda: tb().presets.menu()
+    # the tooltip of Undo names the step, so the button is found by its action
+    undo_button = lambda: tb().widgetForAction(tb()._undo[0])
 
     def size():
         w = win()
@@ -90,7 +92,7 @@ def _scenario():
 
     def undo():
         rec.caption = "Undo takes the last row back: the light"
-        cap.click(cap.find_button(tb(), tip="Undo"), rec=rec)
+        cap.click(undo_button(), rec=rec)
 
     def caption(text):
         def f():
@@ -152,7 +154,7 @@ def _scenario():
             (900, pick(["light", "studio"])),
             (2600, undo),
             (2500, caption("Undo again: the transparency")),
-            (300, lambda: cap.click(cap.find_button(tb(), tip="Undo"), rec=rec)),
+            (300, lambda: cap.click(undo_button(), rec=rec)),
             (2500, presets_still),
             (700, presets_still2),
             (900, presets_still3),

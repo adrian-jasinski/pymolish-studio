@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=pymolish-studio
+GenericName=Molecular Viewer
+Comment=View and edit proteins, small molecules, density and trajectories
+Exec=pymolish %F
+Icon=pymolish
+Terminal=false
+Categories=Science;Chemistry;Biology;Education;

@@ -1,7 +1,7 @@
 # Roadmap background and history
 
 [Current roadmap](../../PLAN.md) · [Shipped state](../../PLAN-STATE.md) ·
-[Decisions and completed milestones](../../PLAN-DONE.md)
+[Answered questions](../../PLAN-ANSWERS.md) · [Completed milestones](../../PLAN-DONE.md)
 
 Moved from `PLAN.md` on 2026-11-26 at 4.90.0. Dated notes below describe
 what was known in each run; their open questions and order numbers are
@@ -98,7 +98,7 @@ the requested Objects, palette, Sequence and font controls: step 37,
 plus the existing drag-and-drop slice 23b promoted into execution order.
 Planning only; nothing shipped or measured in the GUI in this update.
 The palette sizes below are requested targets. Choices 91 to 97 were
-answered on 2026-11-25 and are recorded in [PLAN-DONE.md](../../PLAN-DONE.md).
+answered on 2026-11-25 and are recorded in [PLAN-ANSWERS.md](../../PLAN-ANSWERS.md).
 
 Built 2026-11-25, 4.68.1 to 4.75.0, from the request "run the planned
 tasks that can be run now, except 27c and the trial of 31": all of step
@@ -296,7 +296,7 @@ recommended direction, not a claim that an implementation has passed tests.
 
 Both answered **A, recommended**, by the user on 2026-11-26. The glow
 menu entry is pending (15p); Solid stays the default (no program change).
-The decisions are recorded in [PLAN-DONE.md](../../PLAN-DONE.md#decisions-128-and-129).
+The decisions are recorded in [PLAN-DONE.md](../../PLAN-ANSWERS.md#decisions-128-and-129).
 The table preserves the options and measurements available when asked.
 
 | No. | Choice | Options and recommendation |
@@ -309,7 +309,7 @@ The table preserves the options and measurements available when asked.
 Answered and built: **121** (4.86.0), **122** (4.83.0 and 4.88.0), and
 **123**, **124**, **125**, each with its recommended option as the user
 said on 2026-11-26 (4.83.0, 4.84.0, 4.85.0). They are in
-[PLAN-DONE.md](../../PLAN-DONE.md) with the seven choices made while building
+[PLAN-ANSWERS.md](../../PLAN-ANSWERS.md) with the seven choices made while building
 (130 to 136). Three of those are worth a look:
 
 - 134: the outline follows `ray_trace_mode`. A session or script that set
@@ -327,7 +327,7 @@ Earlier decisions: question 105 (the grid surface stays as
 an option, today's surface the default) was answered on 2026-11-25 and
 built in 4.81.0 and 4.82.0; question 115 (a row of "surface look" shows
 the surface itself) was asked and answered in that run. Both are in
-[PLAN-DONE.md](../../PLAN-DONE.md), with the five choices made while building
+[PLAN-ANSWERS.md](../../PLAN-ANSWERS.md), with the five choices made while building
 (116 to 120). Two of those are worth a look:
 
 - 118: the grid surface now leaves out closed cavities under 25 A3, as
@@ -339,7 +339,7 @@ the surface itself) was asked and answered in that run. Both are in
   A light row afterwards replaces the light and leaves the surface.
 
 Choices 91–97 were answered on 2026-11-25 and built the same day (4.69.0
-to 4.75.0); they are in [PLAN-DONE.md](../../PLAN-DONE.md). So are 107 and 108
+to 4.75.0); they are in [PLAN-ANSWERS.md](../../PLAN-ANSWERS.md). So are 107 and 108
 (big downloads of the chat in the background; a switch that turns the
 question for downloads off), asked and answered in the run of 4.77.0,
 and 109 to 111 ("Run without asking": commands and Python, in place of
@@ -348,7 +348,7 @@ of 4.79.0, and 112 (the ChatGPT sign-in inside the provider "OpenAI"),
 asked and answered in the run of 4.80.0.
 
 Seven choices were made while building 4.68.1 to 4.75.0 (98 to 104),
-each the smaller option; they are listed in PLAN-DONE.md with what it
+each the smaller option; they are listed in PLAN-ANSWERS.md with what it
 takes to change them. Three are worth a look:
 
 - 98: the old pymolish plugin is not loaded at all when it is found as a
@@ -366,7 +366,7 @@ Earlier on 2026-11-24 the user chose the recommended option for every
 question that then had no answer; those, the earlier answers, the two
 answers about the sign-in (74 and 75) and the choices made while building
 4.60.1 to 4.68.0 are in
-[PLAN-DONE.md](../../PLAN-DONE.md) under "Decided by the user" and "Chosen while
+[PLAN-ANSWERS.md](../../PLAN-ANSWERS.md) under "Decided by the user" and "Chosen while
 building". The choices say there what it takes to change them.
 
 One of the choices of that run is worth a look, because only the user's

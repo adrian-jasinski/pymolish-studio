@@ -2,6 +2,18 @@
 
 [Roadmap](../../PLAN.md) · requested and researched **2026-11-30**
 
+**2026-12-07, question 149 answered; nothing built, nothing measured.**
+41f is now defined by the user's answer: a search through the web stays
+the ColabFold server (in the alignment list since 4.99.0, behind its
+consent window); a **local search** is added to that list. Choosing it
+asks for the folder of the databases, or shows the command that downloads
+them together with the disk space they need (ColabFold's databases are
+about 1 TB by its documentation: an estimate, not measured here), and the
+folder the user gives is remembered. To settle when it is built: which
+program runs the search (`colabfold_search` on MMseqs2 is the candidate)
+and where it comes from; MMseqs2 could not be run in the session on
+2026-12-02. 41f is the next slice of this step, before 41g.
+
 **2026-12-03, 4.103.0:** the free-ligand half of "ligand
 ionization/tautomers" in 41g shipped as its own step,
 [42](42-ligand-preparation.md) (Tasks > Prepare Ligands...). The states of
@@ -556,7 +568,7 @@ one passing fixture. Cross-platform support is only claimed after trials.
 
 The alternatives below preserve the planning discussion. The user answered
 **143–147 A on 2026-11-30**; none is waiting for an answer. Decisions are also
-recorded in PLAN-DONE.md. 41a shipped in 4.99.0; 41b–g remain open, order 7 in PLAN.md.
+recorded in PLAN-ANSWERS.md. 41a shipped in 4.99.0; 41b–g remain open, order 7 in PLAN.md.
 
 | No. | Choice | Options |
 | --- | --- | --- |

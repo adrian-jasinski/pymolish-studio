@@ -394,9 +394,10 @@ its own (a `Y` version) if wanted:
 
 ### What is left of step 38
 
-- See how the pages of the repository on GitHub play the four MP4 files
-  from their posters; that needs the branch to be pushed. Each poster has
-  a plain link to the file as the fallback.
+- 2026-12-09: the four MP4 files did not show on GitHub. They, their
+  posters and their links left the repository; six clips were made anew
+  for YouTube ([media notes](../media/README.md#clips)). Left: the user
+  puts them on YouTube, then each guide links its clip.
 - A picture of a finished Chat turn and a Chat clip, after a recorded
   conversation with a real provider (step 31, order 2).
 - The statements marked "code" above were not done by hand in the window.

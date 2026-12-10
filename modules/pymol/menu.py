@@ -221,7 +221,8 @@ def mol_show(self_cmd, sele):
     # the cartoon row has a submenu and, as fourth entry, a command of its
     # own: a click shows the default cartoon, the hover menu has the styles
     styles = [[ 1, style, 'preset.cartoon_style("%s","%s",_self=cmd)' % (style, sele) ]
-              for style in ('default', 'wire', 'spring')]
+              for style in ('default', 'cylinders', 'wired cartoon',
+                            'wired cylinders', 'spring')]
     for row in reps:
         if row[1] == 'cartoon':
             row[2:] = [styles, styles[0][2]]
@@ -830,8 +831,10 @@ def presets(self_cmd, sele):
               [ 1, 'cartoon', group('Cartoon:',
                   ('pretty', 'pretty_solv'), ('publication', 'pub_solv'),
                   ('technical', 'technical'), ('b factor putty', 'b_factor_putty'),
-                  ('wire', 'wire'), ('spring', 'spring'), ('cylinders', 'cylinders'),
-                  ('contour cartoon', 'illustration')) ],
+                  ('cylinders', 'cylinders'), ('wired cartoon', 'wire'),
+                  ('wired cylinders', 'wired_cylinders'), ('spring', 'spring'),
+                  ('contour cartoon', 'contour_cartoon'),
+                  ('contour cartoon with surface', 'illustration')) ],
               [ 1, 'atoms and bonds', group('Atoms and Bonds:',
                   ('space filling', 'space_filling'),
                   ('illustrated atoms', 'illustrated_atoms'),

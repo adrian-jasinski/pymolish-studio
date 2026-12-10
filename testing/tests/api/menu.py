@@ -251,8 +251,9 @@ def testPresets(request):
         assert d[name][0][0] == 2  # under a caption
         return [row[1] for row in d[name] if row[0] == 1]
     assert sub('cartoon') == [
-        'pretty', 'publication', 'technical', 'b factor putty', 'wire',
-        'spring', 'cylinders', 'contour cartoon']
+        'pretty', 'publication', 'technical', 'b factor putty', 'cylinders',
+        'wired cartoon', 'wired cylinders', 'spring', 'contour cartoon',
+        'contour cartoon with surface']
     assert sub('atoms and bonds') == [
         'space filling', 'illustrated atoms', 'ball and stick', 'licorice']
     assert sub('surface') == ['glossy', 'candy glass', 'frosted', 'clay',
@@ -260,7 +261,8 @@ def testPresets(request):
     assert sub('binding') == [
         'ligands', 'ligand sites', 'protein interface',
         'protein-protein interaction', 'antibody and antigen']
-    assert sub('theme (colors and background)') == ['clay', 'blue', 'sage', 'mint', 'night']
+    assert sub('theme (colors and background)') == [
+        'clay', 'blue', 'sage', 'mint', 'night', 'graphite', 'forest']
     # every action the flat menu of 4.84 had is still there, and each
     # leaf, however deep, keeps one step for Undo
     leaves = []
@@ -277,11 +279,11 @@ def testPresets(request):
         'default', 'classified', 'technical', 'ball_and_stick', 'space_filling',
         'illustrated_atoms', 'licorice', 'b_factor_putty', 'pretty_solv',
         'pub_solv', 'glass', 'balls_in_glass', 'bond_shell', 'wire', 'spring',
-        'cylinders', 'illustration', 'ligands', 'ligand_cartoon', 'ligand_sites',
+        'cylinders', 'wired_cylinders', 'contour_cartoon', 'illustration', 'ligands', 'ligand_cartoon', 'ligand_sites',
         'ligand_sites_hq', 'ligand_sites_trans', 'ligand_sites_trans_hq',
         'ligand_sites_dots', 'ligand_sites_mesh', 'interface', 'interaction',
         'antibody', 'surface'}
-    assert len(leaves) == 29 + 3 + 16 + 1 + 13 + 5 + 3  # presets, 3 more
+    assert len(leaves) == 31 + 3 + 16 + 1 + 13 + 7 + 3  # presets, 3 more
     # surface looks, transparency, solvent, light, themes, floor
     assert sub('light') == [
         'standard light', 'figure', 'soft', 'flat', 'comic', 'sketch',
@@ -444,21 +446,25 @@ def testShowHide():
 
     # cartoon: the row is "default", the hover has the styles
     styles = rows['cartoon'][2]
-    assert [row[1] for row in styles] == ['default', 'wire', 'spring']
+    assert [row[1] for row in styles] == [
+        'default', 'cylinders', 'wired cartoon', 'wired cylinders', 'spring']
     assert rows['cartoon'][3] == styles[0][2]
 
     def style():
         types = set()
         cmd.iterate('m1 & name CA', 'types.add(cartoon)', space={'types': types})
         return (types, cmd.get_setting_int('cartoon_debug'),
-                cmd.get('cartoon_tube_radius', 'm1'))
+                cmd.get('cartoon_tube_radius', 'm1'),
+                cmd.get_setting_int('cartoon_cylindrical_helices', 'm1'))
 
     default = style()
-    cmd.do(styles[2][2], echo=0)
+    cmd.do(styles[4][2], echo=0)
     assert style()[0] == {4} and float(style()[2]) == pytest.approx(0.8)
     assert cmd.count_atoms('rep cartoon')
-    cmd.do(styles[1][2], echo=0)
-    assert style()[1] == 3 and style()[2] == default[2]
+    # every style says wire and cylinders: none keeps those of the last
+    for i, wire_cylinders in ((1, (0, 1)), (3, (3, 1)), (2, (3, 0))):
+        cmd.do(styles[i][2], echo=0)
+        assert style()[1::2] == wire_cylinders and style()[2] == default[2]
     cmd.do(rows['cartoon'][3], echo=0)
     assert style() == default
     assert cmd.count_atoms('rep sticks')  # show, not "as"

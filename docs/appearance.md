@@ -1,6 +1,6 @@
 # Change how a structure looks
 
-[Docs home](README.md) · Checked with version 4.90.0.
+[Docs home](README.md) · Checked with version 4.90.0; updated for 4.106.0.
 
 From a loaded structure to the picture you want: cartoon, balls and sticks,
 a surface in a material, see-through parts, colors, light, background and a
@@ -63,7 +63,8 @@ acid chains.
 
 S > cartoon and S > ball and stick have a second level: a click on the row
 shows the representation, and the menu that opens beside it has the cartoon
-styles (default, wire, spring) or the ball size and bond thickness.
+styles (default, cylinders, wired cartoon, wired cylinders, spring) or the
+ball size and bond thickness.
 
 ## Pick a preset
 
@@ -107,7 +108,7 @@ preset.from_menu("pub_solv", "1oky")
 
 ## Recipe: cartoon
 
-Presets > cartoon has eight rows. All of them draw ligands as ball and
+Presets > cartoon has ten rows. All of them draw ligands as ball and
 stick.
 
 | Row | Draws | Typed name |
@@ -116,12 +117,17 @@ stick.
 | publication | The same with smooth loops and fancy helices | `pub_solv` |
 | technical | Cartoon, all atoms as lines, polar contacts as dashes | `technical` |
 | b factor putty | A tube that is thicker where the B factor is higher | `b_factor_putty` |
-| wire | The cartoon as a wire mesh | `wire` |
-| spring | One thick round tube; a helix becomes a spring | `spring` |
 | cylinders | publication with helices as cylinders | `cylinders` |
-| contour cartoon | Cartoon inside a faint surface, with outlines | `illustration` |
+| wired cartoon | The cartoon as a wire mesh | `wire` |
+| wired cylinders | The wire mesh with helices as cylinders | `wired_cylinders` |
+| spring | One thick round tube; a helix becomes a spring | `spring` |
+| contour cartoon | Cartoon in flat colors with outlines | `contour_cartoon` |
+| contour cartoon with surface | The same inside a faint surface | `illustration` |
 
-By hand: S > cartoon, or S > cartoon > wire / spring for the two styles.
+By hand: S > cartoon, or S > cartoon > cylinders / wired cartoon / wired
+cylinders / spring for the styles. Each style says all of it: wired cartoon
+after cylinders has no cylinders, and default has neither wire nor
+cylinders.
 
 ```
 as cartoon, polymer
@@ -129,8 +135,8 @@ show ball_and_stick, organic
 ```
 
 technical measures polar contacts into an object named `1oky_pol_conts`;
-the next preset deletes it. contour cartoon also switches the light to
-flat, and the next preset switches it back.
+the next preset deletes it. Both contour cartoon rows also switch the light
+to flat, and the next preset switches it back.
 
 ## Recipe: ball and stick
 
@@ -292,11 +298,6 @@ settings (and the one for sticks) for the whole scene.
 
 *Rendered with Ray. Top: opaque (0%), 25%. Bottom: 50%, 75%.*
 
-[![The window after Presets > surface > glossy, with a play mark](img/demo-appearance.jpg)](media/appearance.mp4)
-
-*Clip, 25 seconds, no sound: Presets > surface > glossy, then transparency > surface > 50%, light > studio, and Undo twice. The steps are written out on this page.
-[Open or download the clip](media/appearance.mp4).*
-
 ## Color atoms and chains
 
 1. Click **C** on the row of the object (or right-click the row > Color).
@@ -445,8 +446,8 @@ set viewport_outline, 0
 preset.look("default")
 ```
 
-The viewport draws no outline in stereo, with Setting > Rendering > OpenGL
-2.0 Shaders off, or in a picture drawn at another size than the window.
+The viewport draws no outline in stereo or with Setting > Rendering >
+OpenGL 2.0 Shaders off.
 Labels get no outline. With soft, a surface is built again when the light
 changes, which takes a moment on a large structure.
 
@@ -459,11 +460,12 @@ figure, comic and sketch; and labels, which get no outline.*
 ## Apply a theme
 
 1. Open **Presets** > theme (colors and background).
-2. Pick clay, blue, sage, mint or night.
+2. Pick clay, blue, sage, mint, night, graphite or forest.
 
 The protein of the objects that are switched on gets one soft color, the
 carbons of the ligands one that stands out, and the scene a two-color
-background that goes with them. night is dark, the other four are light. A
+background that goes with them. night (blue), graphite (grey) and forest
+(green) are dark, the other four are light. A
 theme sets colors and background and nothing else, so it combines with any
 preset and any light. It overwrites the colors you gave the chains.
 
@@ -572,7 +574,7 @@ to File or Copy Image to Clipboard.
 
 | | Draw (fast) | Ray (slow) |
 | --- | --- | --- |
-| Outline of a light | no | yes |
+| Outline of a light, glow | yes | yes |
 | Shadows, also on the floor | no | yes |
 | Check box "transparent background" | not used | used |
 
@@ -580,9 +582,9 @@ to File or Copy Image to Clipboard.
 png look.png, width=1600, height=1200, dpi=300, ray=1
 ```
 
-So a light with an outline shows its line in the viewport and in a
-ray-traced picture, but not in a picture made with Draw (fast). Sizes,
-formats and batch export: [Saving](saving.md).
+So a light with an outline shows its line in the viewport and in both
+kinds of picture; only Ray adds shadows. Sizes, formats and batch export:
+[Saving](saving.md).
 
 ## Choose the surface type
 
@@ -629,7 +631,7 @@ set antialias_shader, 1
 
 Edges in the viewport lose their steps; labels and thin lines get a little
 softer. It is off at first and is not saved in a session. It does not work
-in stereo or for a picture drawn at another size than the window.
+in stereo.
 Ray-traced pictures have their own smoothing and do not need it.
 
 ## Limits and common problems
@@ -655,7 +657,6 @@ Ray-traced pictures have their own smoothing and do not need it.
   Renaming the chains to H and L helps.
 - **protein-protein interaction shows no orange.** The contact area needs
   two chains; 1oky has one.
-- **No outline in an exported picture.** Use Ray, or `png` with `ray=1`.
 - **Zoom shows a tiny molecule after adding a floor.** `zoom` counts the
   floor; use the Zoom button or `zoom visible`.
 - **A session with Solid (grid) or ball and stick opened elsewhere.** Other

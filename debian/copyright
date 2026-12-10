@@ -1,0 +1,8 @@
+pymolish-studio is an independent fork of Open-Source PyMOL.
+Source: https://github.com/adrian-jasinski/pymolish-studio
+
+Open-Source PyMOL is Copyright (c) Schrodinger, LLC; the changes of the fork
+are Copyright (c) Adrian Jasinski and under the MIT license. The complete
+terms, with the notices of the bundled third-party code (contrib/, ov/,
+include/), are in the files LICENSE and LICENSE-MIT of the source, installed
+next to this file in /usr/share/doc/pymolish/.

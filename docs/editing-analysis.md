@@ -1,6 +1,6 @@
 # Build, clean up, measure and compare
 
-[Docs home](README.md) · Checked with version 4.90.0.
+[Docs home](README.md) · Checked with version 4.90.0; updated for 4.106.0.
 
 Build a small molecule, tidy a structure from the Protein Data Bank, measure
 it and compare it with another one. Most of this needs nothing extra. A few
@@ -234,6 +234,13 @@ choose what to keep, and makes a repaired copy with a report. Unlike fix
 structure it never sends a ligand through the repair: ligands and ions come
 over as they are, with their bond orders, and nothing is downloaded.
 
+![The Preparation page of the Tasks window for 1oky: what to keep, the findings, and what to repair](img/tasks-prepare-structure.png)
+
+*Example: the kinase `1oky`. Under Keep are its one chain, 97 waters, three
+glycerols, five sulfates and the drug staurosporine (STU). The findings say
+that four lysines and the last alanine lack atoms, that SEP 241 is not a
+standard residue, and that the chain has a gap between 232 and 239.*
+
 1. **Structure** and **State**: the object to prepare. **Inspect** reads
    the loaded objects again.
 2. **Keep**: every chain, the water, and each ligand and ion. Untick what
@@ -290,6 +297,21 @@ stereoisomers and, if you ask, several conformers of each. It needs rdkit;
 see [packages](#the-packages-and-what-you-see-without-them). Nothing is
 downloaded.
 
+![The Ligands page of the Tasks window with three molecules typed as SMILES and a name](img/tasks-prepare-ligands.png)
+
+Example: paste these three lines into **Ligands** and press **Prepare**.
+
+```
+CC(=O)Oc1ccccc1C(=O)O aspirin
+CC(C)Cc1ccc(cc1)C(C)C(=O)O ibuprofen
+CN1C=NC2=C1C(=O)N(C(=O)N2C)C caffeine
+```
+
+![The window after the run: a group ligands with aspirin shown, ibuprofen and caffeine switched off](img/tasks-ligands-result.png)
+
+*The result: a group `ligands` with one object per molecule. Aspirin is
+shown; click the rows of ibuprofen and caffeine to see them.*
+
 1. **Ligands**: one per line, a SMILES and, after a space, a name.
    **Add File...** appends the molecules of SDF, MOL, MOL2, SMILES or CSV
    files as such lines; the stereochemistry of wedges or of 3D coordinates
@@ -304,10 +326,15 @@ downloaded.
 4. **At most** so many structures per ligand, so many **conformers of
    each**, and a weight above which a ligand is left out.
 5. **Prepare**. The run appears on the Runs page with its report. The
-   result is one new object (`ligands`, or the **Name** you gave) with one
-   state per structure; the title of a state is the ligand's name, with a
-   number when it has several structures. Step through them with the arrow
-   keys, or `split_states ligands` for one object each.
+   result is a new group (`ligands`, or the **Name** you gave) with one
+   object per ligand, named after it. The charge states, tautomers,
+   stereoisomers and conformers of a ligand are the states of its object;
+   the title of a state is the ligand's name, with a number when it has
+   several structures. The first ligand is shown and the others are
+   switched off, because all of them lie at the same place: click a row
+   to show it, or walk the group with `group_next` and `group_previous`.
+   Step through the states of a ligand with the arrow keys, or
+   `split_states` for one object each.
 
 The run folder (under the output folder of the Prediction page) holds
 `input.smi`, `ligands.sdf`, `report.txt`, `run.json` and `log.txt`. Each
@@ -386,7 +413,7 @@ during the runs (longest pause 0.35 s).
 | Package | Needed by | With pip |
 | --- | --- | --- |
 | rdkit | `load_smiles`, `clean`, `assign_stereo`, Tasks > Prepare Ligands... | `pip install 'pymolish[chem]'` |
-| pdbfixer and openmm | `fix_structure`, `minimize` | `pip install 'pymolish[fix]'` |
+| pdbfixer and openmm | Prepare Structure..., `fix_structure`, `minimize` | `pip install 'pymolish[fix]'` |
 
 The downloadable builds include all three. Without a package the command
 changes nothing and prints, for example,

@@ -5,7 +5,9 @@
 the user's request of 2026-11-16) in five new files (`grouping.py`, `batch.py`,
 `fetching.py`, `smiles.py`, `finding.py`), listed in
 [docs/commands.md](../commands.md). The text below is the plan as written
-before the work (plugin 0.1.27, `b970e67`).
+before the work (plugin 0.1.27, `b970e67`). Which of the plugin's commands
+are not here is listed, name by name, in
+[12-commands-not-ported.md](12-commands-not-ported.md) (2026-12-07).
 
 **Port the useful command bodies of the
 [pymolish plugin](https://github.com/adrian-jasinski/pymolish) into the

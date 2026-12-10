@@ -1,0 +1,2 @@
+debian/pymolish.desktop usr/share/applications
+data/pymol/icons/pymolish.png usr/share/pixmaps
