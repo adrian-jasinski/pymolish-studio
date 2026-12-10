@@ -2,6 +2,41 @@
 
 [Roadmap](../../PLAN.md) · requested 2026-11-27
 
+## Result 2026-12-10 — toolbar icons, wheel 4.106.0 (not deployed)
+
+On the user's request ("add some icons to the action bar and the presets
+feature to match the current version"), in `pymolish-wasm`, commit
+`d8739d3`, local, not pushed. No version here: the core is unchanged.
+
+- **Icons:** Open, None, Undo, Redo, Zoom, Orient and Rock show only the
+  desktop's line icon, 20 px, with the name as tooltip and accessible
+  name; what a click selects and Presets have the icon beside their
+  text; Get, Save and P, L, S, All keep words (the desktop has no icon
+  for them). The drawings are the Lucide SVG files that the wheel already
+  carries (`pymol_path/data/pmg_qt/icons/lucide`, 63 files): `ui.icon`
+  reads them, the page holds no copy. They were SVG all along; the
+  "export from Qt" of question 152 was not needed. An icon is blue under
+  the pointer, and Rock's while the view rocks. Their place is kept
+  while the wheel loads.
+- **Presets:** the menu is `pymol.menu.presets` of the wheel, so the
+  4.106.0 wheel brings the rows of 4.105.0 (wired cartoon, wired
+  cylinders, contour cartoon with and without surface, the themes
+  graphite and forest). The wheel is the one CI built for pull request 18
+  (run 48507238513, 7.68 MB).
+
+Measured in this run (WSL2, headless Chrome 158 with software WebGL):
+`npm test` passes, 36 checks in 27.6 s (two runs); every row of the
+Presets menu that runs a command, 74 of them, ran and drew without an
+error in the log; the gradient of the theme forest is drawn.
+
+Left out: icons in the menus; the tooltips of Undo and Redo that name the
+step, and their greying out; the menus of Zoom and Rock; Background,
+Palette. `png` without a size still writes no file with the 4.106.0
+wheel, and `MENUS` is still in a module that imports Qt, so `ui.py` keeps
+its copy. Not checked: a GPU, other browsers, the deployed page. Deploying
+waits for release v4.106.0 (the Pages workflow downloads the wheel from
+it): merge pull request 18, then push `main` of `pymolish-wasm`.
+
 ## Result 2026-12-04 — the page is live
 
 <https://adrian-jasinski.github.io/pymolish-wasm/> serves the page with

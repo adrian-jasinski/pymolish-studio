@@ -72,7 +72,11 @@ Desktop builds are unchanged; suite: 1238 passed, 226 skipped. Since
 `pymol.menu` and saving to the browser's downloads (40c, first part; no
 version here; its own test: 32 checks pass). Since 2026-12-04 it is
 live at <https://adrian-jasinski.github.io/pymolish-wasm/> with the
-4.103.0 wheel. Release v4.103.0 was published by hand without a macOS
+4.103.0 wheel. On 2026-12-10 the page got the desktop's toolbar icons
+and the 4.106.0 wheel, whose Presets menu has the rows of 4.105.0
+(`pymolish-wasm` commit `d8739d3`, not pushed; its test: 36 checks
+pass); the live page stays on 4.103.0 until release v4.106.0 exists.
+Release v4.103.0 was published by hand without a macOS
 bundle (no macOS runner on GitHub that day) and still has none on
 2026-12-07.
 
