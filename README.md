@@ -110,10 +110,10 @@ under **Assets**. No Python and no administrator password needed.
 | Windows 10/11 | `pymolish-…-Windows-X64-setup.exe` | Double-click it and follow the wizard |
 | Ubuntu / Debian | `pymolish-…-amd64.deb` | `sudo apt install ./pymolish-…-amd64.deb` |
 | Other Linux | `pymolish-Linux-X64.tar.gz` | Unpack, run `pymolish/pymolish` |
-| Mac (Apple chip) | `pymolish-macOS-ARM64.tar.gz` | Unpack, [allow it once](docs/install.md#macos) |
+| Mac (Apple chip) | no download at the moment | [Build it with one command](docs/install.md#macos) |
 
-> **The builds are not signed yet**, so Windows and macOS warn at the first
-> start. On Windows a blue box says "Windows protected your PC": click
+> **The builds are not signed yet**, so Windows warns at the first
+> start. A blue box says "Windows protected your PC": click
 > **More info**, then **Run anyway**. This lets the one file run; nothing is
 > switched off.
 

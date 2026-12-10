@@ -19,8 +19,6 @@ as the program prints them in the log (the **Command** tab).
 | You see | Likely cause | Do |
 | --- | --- | --- |
 | Windows shows a blue box "Windows protected your PC" (unknown publisher) | The installer and the program are not signed yet. | Click **More info**, then **Run anyway**. That lets this one file run; Microsoft Defender and SmartScreen stay on. No such button on a work computer: ask your IT support. [Windows installation](install.md#windows). |
-| macOS says "Apple could not verify..." or that pymolish is damaged | The download is not signed by an Apple developer account yet. | Run the `xattr` line of the [macOS steps](install.md#macos) on the folder, or **System Settings > Privacy & Security > Open Anyway**. |
-| macOS warns before the first start | The downloadable builds are previews and are not signed. | Compare the archive with `SHA256SUMS` on the Releases page, then allow the start in the dialog of your system. |
 | Windows Setup says application files are in use | pymolish or a bundled library is still running. | Save your work, close pymolish and retry. Do not force-close an unsaved session. |
 | The window stays black, on WSL | The graphics driver of Windows did not start. | Start with `GALLIUM_DRIVER=llvmpipe pymolish`: it draws on the CPU. [Install](install.md#on-wsl) has the details. |
 | Turning the molecule is slow, on a laptop with two graphics cards under WSL | The slower card is used. | Start with `MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA pymolish` (a part of the card's name). `get_renderer` prints the card in use. |

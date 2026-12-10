@@ -74,9 +74,10 @@ both on Python 3.14, 2026-11-19. Method and all numbers:
 - **Ready-to-run builds** on the
   [Releases page](https://github.com/adrian-jasinski/pymolish-studio/releases):
   an installer for Windows (4.97.0), a `.deb` for Ubuntu and Debian
-  (4.106.0), and folders to unpack for Linux, Windows and macOS (arm64).
-  No Python needed. They are not signed yet, so Windows and macOS warn at
-  the first start: [Install](install.md) shows what to click.
+  (4.106.0), and folders to unpack for Linux and Windows. No Python
+  needed. They are not signed yet, so Windows warns at the first start:
+  [Install](install.md) shows what to click. No download for macOS at the
+  moment: [build it](install.md#macos).
 - **The program is called `pymolish`.** In Python it is still
   `import pymol`, so scripts keep working (4.5.5).
 - **Python 3.13 or newer** when you build it yourself (4.12.8; it was

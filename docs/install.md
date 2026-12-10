@@ -22,16 +22,16 @@ Open the newest release and look under **Assets**.
 | Windows 10 or 11, 64-bit | `pymolish-<version>-Windows-X64-setup.exe` | [Run the installer](#windows) |
 | Ubuntu or Debian | `pymolish-<version>-amd64.deb` | [Install the package](#ubuntu-and-debian) |
 | Any other 64-bit Linux | `pymolish-Linux-X64.tar.gz` | [Unpack and run](#any-other-linux) |
-| Mac with an Apple chip (M1 or newer) | `pymolish-macOS-ARM64.tar.gz` | [Unpack and allow it once](#macos) |
+| Mac with an Apple chip (M1 or newer) | no download at the moment | [Build it with one command](#macos) |
 
 `<version>` stands for the number of the release, for example `4.106.0`.
 Everything the program needs is inside the file: Python, the window toolkit
 and the chemistry libraries.
 
 > **These are preview builds and they are not signed yet.** Signing is a
-> paid certificate that tells Windows and macOS who made a program. Without
-> it both systems show a warning the first time you start pymolish. The
-> sections below show what the warning looks like and which button lets
+> paid certificate that tells Windows who made a program. Without
+> it Windows shows a warning the first time you start pymolish. The
+> section below shows what the warning looks like and which button lets
 > the program through. You allow this one program; you do not switch any
 > protection off.
 
@@ -105,49 +105,21 @@ way. It does not replace a signature.
 
 ## macOS
 
-For Macs with an Apple chip (M1 or newer). There is no build for Intel
-Macs; they need to [build from source](build.md#manual-installation).
+There is no download for Macs at the moment. The service that makes the
+downloads (GitHub Actions) stopped giving the project a Mac to build on,
+so the Mac build was taken out on 2026-12-10.
 
-1. Download `pymolish-macOS-ARM64.tar.gz` from the
-   [Releases page](https://github.com/adrian-jasinski/pymolish-studio/releases).
-2. Open **Terminal** (press Cmd-Space, type `Terminal`, press Return) and
-   paste these three lines:
+On a Mac with an Apple chip (M1 or newer),
+[build from source](build.md#one-command-after-cloning): one command,
+and it fetches what it needs. Intel Macs use the
+[manual steps](build.md#manual-installation).
 
-   ```sh
-   cd ~/Downloads
-   tar -xzf pymolish-macOS-ARM64.tar.gz
-   xattr -dr com.apple.quarantine pymolish
-   ```
-
-   The second line unpacks the download into a folder `pymolish`. The
-   third takes away the mark "downloaded from the internet" from that
-   folder. Without it macOS refuses to start the program, because it is
-   not signed by an Apple developer account yet.
-3. Start it:
-
-   ```sh
-   ~/Downloads/pymolish/pymolish
-   ```
-
-You can move the folder `pymolish` anywhere, for example into
-Applications; start the file `pymolish` inside it.
-
-If macOS still says **"Apple could not verify 'pymolish' is free of
-malware"**: click **Done** (not "Move to Trash"), open **System Settings >
-Privacy & Security**, scroll down to **Security** and click
-**Open Anyway** next to the line about pymolish. Then start it again.
-
-Two things to know:
-
-- These steps follow how macOS treats unsigned downloads. The project has
-  not tried them on a Mac yet. If they do not work for you,
-  [tell us](https://github.com/adrian-jasinski/pymolish-studio/issues) what
-  macOS said.
-- A release can lack the Mac file when the build service had no Mac free
-  (v4.103.0 had none, checked 2026-12-07). Then
-  [build from source](build.md#one-command-after-cloning): one command.
-
-To update, delete the folder and repeat the steps with the newer file.
+The last release with a Mac file is the older
+[v4.97.0](https://github.com/adrian-jasinski/pymolish-studio/releases/tag/v4.97.0)
+(`pymolish-macOS-ARM64.tar.gz`). It is not signed: after unpacking, run
+`xattr -dr com.apple.quarantine pymolish` in Terminal on the unpacked
+folder, or macOS refuses to start it. The project has not tried this on
+a Mac.
 
 ## Linux
 
@@ -261,7 +233,6 @@ extensions have other terms and are neither needed nor distributed here.
 | --- | --- |
 | Windows: a blue box "Windows protected your PC" | **More info** > **Run anyway**. See [Windows](#install). |
 | Windows: no "Run anyway", or the file disappears | Your organization blocks unsigned programs. Ask your IT support. |
-| macOS: "Apple could not verify..." or "is damaged" | Run the `xattr` line of the [macOS steps](#macos) on the folder, then start it again. |
 | Linux: `GLIBC_2.xx not found` | The system is older than Ubuntu 22.04. [Build from source](build.md). |
 | The window opens but stays black | [Troubleshooting](troubleshooting.md#starting) |
 
