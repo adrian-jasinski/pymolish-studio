@@ -31,7 +31,9 @@ and two chains and has the Palette and Background buttons (commit `d8739d3`, pus
 the user that day; `ca47458` and `f7e50b8`, local):
 its Pages run 48536941746 failed with "release not found", so the live
 page stays as it was until release v4.106.0 exists. Release
-v4.103.0 still has no macOS bundle (checked 2026-12-07). Answered
+v4.103.0 still has no macOS bundle (checked 2026-12-07), and CI builds
+none since 2026-12-10: the user had the macOS job removed, because GitHub
+gave it no runner (commit `152212de`). Mac users build from source. Answered
 questions have their own file since 2026-12-07:
 [PLAN-ANSWERS.md](PLAN-ANSWERS.md).
 
@@ -128,7 +130,7 @@ in `AGENTS.md`; documentation alone takes no version.
 
 | Order | Step | What is left | Exit condition |
 | --- | --- | --- | --- |
-| 1 | **27c** — [UI scale on Windows and macOS](docs/plans/27-ui-scale.md) | Push the branch, read the scale-test output in CI, and try a scale change by hand on each system. WSLg already uses the next-start fallback. | Both systems restore the live window within the target of two seconds, or are added to `theme.live_scale_blocker`. |
+| 1 | **27c** — [UI scale on Windows and macOS](docs/plans/27-ui-scale.md) | Push the branch, read the scale-test output in CI (Windows; macOS has no CI job since 2026-12-10), and try a scale change by hand on each system. WSLg already uses the next-start fallback. | Both systems restore the live window within the target of two seconds, or are added to `theme.live_scale_blocker`. |
 | 2 | **31 trial** — [Chat and agent tools](docs/plans/31-ai-agents.md) | Claude Code and ChatGPT work according to the user's 2026-11-26 report. Complete the [remaining provider, task and connector trials](docs/plans/roadmap-checks.md#completion-requirements-for-the-open-trials). | Five tasks recorded for one API-key provider and Claude Code; OpenRouter sign-in and conversation; one other system; one Codex connector call. |
 | 3 | **38 rest** — [Documentation and demos](docs/plans/38-documentation.md) | The MP4 files did not show on GitHub and left the repository on 2026-12-09; six new clips (19 to 31 s, listed in [docs/media/README.md](docs/media/README.md#clips)) wait in `~/pymol_movies/` for the user to put them on YouTube. With the links: link each clip from its guide, the README and the website. Add a finished Chat turn picture/clip after order 2; complete the checklist's manual, platform and new-reader checks. | Each of the six clips opens from its guide by a YouTube link; the Chat picture is in `docs/assistant.md`; outstanding checks are recorded. |
 | 4 | **5d trial** — [Windows installer](docs/plans/05-builds-binaries.md#5d--windows-installer-and-code-signing) | Installer built in 4.97.0; CI installs, upgrades, launches headless and uninstalls it on a runner. Try the downloaded installer by hand on a clean Windows desktop. Signing waits for question 138. | The downloaded installer installs, opens a real window, upgrades and uninstalls on clean Windows with protections on; checksums verify. The expected "unknown publisher" SmartScreen prompt is recorded, not hidden. |
@@ -161,7 +163,8 @@ on conda" with the account `adrian-jasinski` at anaconda.org:
   exists and is empty. conda-forge's `pymol-open-source` holds the same
   Python modules, so the two cannot share an environment.
   - **A (recommended):** a recipe in this repository, built with
-    rattler-build in the three CI jobs and uploaded to the channel
+    rattler-build in the CI build jobs (Linux and Windows; macOS has
+    no job since 2026-12-10) and uploaded to the channel
     `adrian-jasinski` when master changes. Needs an API token of
     anaconda.org as a repository secret, which only the user can make.
     Install: `conda install -c adrian-jasinski -c conda-forge pymolish`.
@@ -196,10 +199,13 @@ The following checks remain:
   release by hand from what master's CI run 47336539143 had built (Linux,
   Windows ZIP and installer, three wheels, checksums). That run ended on
   2026-12-04 after six attempts as failed: the job was cancelled and the
-  release job skipped. To add the macOS bundle run
-  `gh run rerun 47336539143 --failed` until that job gets a runner: the
-  release job then uploads it and writes the checksums again. Until then
-  "Download" on the landing page leads to a release without macOS.
+  release job skipped. On 2026-12-10 you had the macOS job taken out of
+  CI (commit `152212de`): releases from the next one on hold no macOS
+  bundle, and the README, the install guide and the landing page send Mac
+  users to the one-command build (`b55f495b`); the last release with a
+  Mac file is v4.97.0 (read from the Releases page that day). To build
+  macOS in CI again, revert those two commits. The landing page changes
+  when master has them.
 - Publish the PPA (order 8). Your Launchpad account `adekshlaq` has no
   OpenPGP key, no signed Code of Conduct and no PPA (read from Launchpad
   on 2026-12-09), and this machine has no key (`gpg --list-secret-keys`
@@ -213,10 +219,12 @@ The following checks remain:
   it was tried here only in an Ubuntu 26.04 container without a screen,
   with a bundle of an old local build.
 - Branch `feature18` is pushed and pull request 18 is open (checked
-  2026-12-10; the plan commit of that day is local): it holds the
+  2026-12-10; the commits of that day are local, among them `152212de`,
+  which removes the macOS job): it holds the
   plan commits, 4.104.0, 4.105.0 and 4.106.0 on top of master's merge of
   pull request 17. Its CI run 48507238513 had passed every job but the
-  two macOS ones, which waited for a runner. Merge it: master's CI
+  two macOS ones, which waited for a runner. Push the branch: the next
+  run has no macOS job. Then merge it: master's CI
   and release v4.106.0 come only after that.
 - Then push `main` of `pymolish-wasm` (two commits are local: `ca47458`,
   1hpv at the start; `f7e50b8`, Palette and Background). You pushed

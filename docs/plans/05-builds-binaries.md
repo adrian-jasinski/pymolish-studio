@@ -2,6 +2,15 @@
 
 [Roadmap](../../PLAN.md) · 5a/5b complete; 5c shelved; 5d installer shipped (4.97.0), desktop trial open; 5e Debian and Ubuntu packages shipped (4.106.0), upload open
 
+> **2026-12-10, no version:** the `build-MacOS` job left CI on the user's
+> request (commit `152212de`): GitHub gave it no runner in master's run
+> 47336539143 (six attempts) and in run 48507238513 of pull request 18,
+> and the release job waits for every build job. Releases hold no macOS
+> bundle from then on; the last one with it is v4.97.0. Kept: `osx-arm64`
+> in `pixi.toml` and the macOS route of `./install`, for a build on a Mac. Not measured: a run of the new workflow
+> (not pushed in that run). Text below that names three bundles or the
+> macOS job describes the state before that day.
+
 > **2026-12-09, 4.106.0:** [5e](#5e--packages-for-debian-and-ubuntu) is
 > built: a .deb of the Linux bundle and a `debian/` source package for a
 > Launchpad PPA. Measured in clean containers with the packages of the

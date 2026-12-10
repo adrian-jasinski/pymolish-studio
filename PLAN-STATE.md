@@ -81,7 +81,9 @@ its test: 43 checks pass; the Pages run of the push failed for lack of the
 release); the live page stays on 4.103.0 until release v4.106.0 exists.
 Release v4.103.0 was published by hand without a macOS
 bundle (no macOS runner on GitHub that day) and still has none on
-2026-12-07.
+2026-12-07. Since 2026-12-10 CI has no macOS job (commit `152212de`, on
+the user's request): releases hold Linux and Windows files and the
+wheels; the docs send Mac users to the build from source.
 
 At 4.98.0, the Movie button is in the
 row under the object list, after SEQ, no longer in the action toolbar; it
