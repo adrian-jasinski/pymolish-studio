@@ -1623,7 +1623,7 @@ def execapp():
     window.restore_layout()
 
     # fix gnome/wayland dash icon/missing wmclass
-    app.setDesktopFileName("org.pymol.PyMOL")
+    app.setDesktopFileName("pymolish")
 
     @commandoverloaddecorator
     def viewport(w=-1, h=-1, _self=None):
