@@ -54,6 +54,15 @@ MIN_SCALE, MAX_SCALE = 0.5, 3.0
 DEFAULT_SCALE = 1.5
 # the rows of the scale menu; any whole percent can be typed
 SCALES = (0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3)
+_auto_applied = False
+
+
+def auto_scale_for_screen(phys_w, phys_h):
+    """Keep DEFAULT_SCALE on large HiDPI-like panels where OS reports scale 1
+    (e.g. 2560x1600 WSLg), but keep 1.0 on compact screens such as 1366x768."""
+    if phys_w <= 1600 or phys_h <= 900:
+        return 1.0
+    return DEFAULT_SCALE
 
 
 def ui_scale():
@@ -187,11 +196,30 @@ def set_background(values):
 def apply_ui_scale(environ=os.environ):
     """Call before QApplication exists: Qt reads the factor once, at startup.
     A factor the user exported wins over the saved one."""
+    global _auto_applied
+    _auto_applied = False
+    user_env = any(v in environ for v in ("QT_SCALE_FACTOR", "QT_SCREEN_SCALE_FACTORS"))
     scale = ui_scale()
-    if scale != 1 and not any(
-        v in environ for v in ("QT_SCALE_FACTOR", "QT_SCREEN_SCALE_FACTORS")
-    ):
+    if scale != 1 and not user_env:
         environ["QT_SCALE_FACTOR"] = "%g" % scale
+        _auto_applied = not _settings().contains("ui/scale")
+
+
+def fit_initial_ui_scale(app, window):
+    """Adjust an unsaved default scale down to 1.0 on compact screens so the
+    first launch stays usable without overriding user or env choices."""
+    if not _auto_applied:
+        return False
+    screen = window.screen() or app.primaryScreen()
+    if screen is None:
+        return False
+    geo = screen.geometry()
+    dpr = screen.devicePixelRatio()
+    target = auto_scale_for_screen(round(geo.width() * dpr), round(geo.height() * dpr))
+    if target == DEFAULT_SCALE:
+        return False
+    set_ui_scale(target)
+    return set_scale_live(app, window, DEFAULT_SCALE, target)
 
 
 def prefer_x11_on_wsl(environ=os.environ):

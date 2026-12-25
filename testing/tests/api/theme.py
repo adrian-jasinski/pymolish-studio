@@ -101,6 +101,37 @@ def test_default_ui_scale():
         assert theme.ui_scale() == 1.2
 
 
+def test_auto_scale_for_screen():
+    from unittest import mock
+    from pmg_qt import theme
+
+    assert theme.auto_scale_for_screen(1366, 768) == 1.0
+    assert theme.auto_scale_for_screen(1440, 900) == 1.0
+    assert theme.auto_scale_for_screen(1920, 1080) == 1.5
+    assert theme.auto_scale_for_screen(2560, 1600) == 1.5
+
+    screen = mock.Mock(devicePixelRatio=lambda: 1.5)
+    screen.geometry.return_value = mock.Mock(width=lambda: 911, height=lambda: 512)
+    window = mock.Mock(screen=lambda: screen)
+    app = mock.Mock(primaryScreen=lambda: screen)
+
+    with (
+        mock.patch.object(theme, "_auto_applied", True),
+        mock.patch.object(theme, "set_ui_scale") as save,
+        mock.patch.object(theme, "set_scale_live", return_value=True) as live,
+    ):
+        assert theme.fit_initial_ui_scale(app, window) is True
+        save.assert_called_once_with(1.0)
+        live.assert_called_once_with(app, window, 1.5, 1.0)
+
+    with (
+        mock.patch.object(theme, "_auto_applied", False),
+        mock.patch.object(theme, "set_ui_scale") as save,
+    ):
+        assert theme.fit_initial_ui_scale(app, window) is False
+        save.assert_not_called()
+
+
 def test_float_docks_as_dialogs():
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     from pymol.Qt import QtCore, QtWidgets

@@ -1621,6 +1621,7 @@ def execapp():
     window = PyMOLQtGUI()
     window.setWindowTitle("pymolish-studio")
     window.restore_layout()
+    theme.fit_initial_ui_scale(app, window)
 
     # fix gnome/wayland dash icon/missing wmclass
     app.setDesktopFileName("org.pymol.PyMOL")
