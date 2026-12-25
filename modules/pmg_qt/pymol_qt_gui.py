@@ -257,6 +257,10 @@ PyMOL> color ye<TAB>    (will autocomplete "yellow")
         from .timeline import TimelinePanel
         self.timeline_panel = TimelinePanel(cmd, self)
         self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, self.timeline_panel)
+        # Tab Timeline with Command so opening a movie does not push the window
+        # wider than compact displays (e.g. 1366x768).
+        self.tabifyDockWidget(dockWidget, self.timeline_panel)
+        dockWidget.raise_()
         self.timeline_panel.hide()
 
         from .ligand_panel import LigandPanel
