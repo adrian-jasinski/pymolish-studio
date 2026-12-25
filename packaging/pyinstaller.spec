@@ -97,6 +97,10 @@ PRUNE = (
 )
 a.binaries = [b for b in a.binaries if not any(k in b[0] for k in PRUNE)]
 a.datas = [d for d in a.datas if not any(k in d[0] for k in PRUNE)]
+# On Linux, let the host libstdc++.so.6 win: a bundled older copy (e.g.
+# GLIBCXX_3.4.30) breaks newer system Mesa DRI drivers (GLX/EGL failure).
+if sys.platform.startswith("linux"):
+    a.binaries = [b for b in a.binaries if os.path.basename(b[0]) != "libstdc++.so.6"]
 # the PySide6 hook only warns when it cannot import QtCore, and then collects
 # no plugin: such a bundle builds, passes headless and cannot open a window
 assert any(os.path.join("plugins", "platforms") in b[0] for b in a.binaries), (
